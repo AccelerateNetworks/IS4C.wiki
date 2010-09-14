@@ -1,0 +1,3 @@
+Goals
+# better server setup. method to make server aware of what lanes exist
+# remove picture of Wedge Co-op from backend, replace with generic image, and tool to change picture :)
