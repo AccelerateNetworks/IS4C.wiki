@@ -1,0 +1,8 @@
+Discussion about what to include/exclude in .gitignore
+
+To include permanently: 
+* /pos/is4c/ini/ini.php
+
+Other possibilities:
+* *.pyc
+* *~
