@@ -36,37 +36,38 @@ The current implementation does parsing via AJAX calls. I've been happy with per
 
 Parse modules return keyed arrays. The arrays have these keys:
 
-**main_frame**
+* **main_frame**
 Default: false.
 If you want to change pages, set this to a URL. A string here takes top priority. The page changes and the rest of the return is ignored.
 
-**output**
+* **output**
 Default: false.
 If you want to write output to the current screen, put that output here. Should be a string of HTML typically.
 
-**target**
+* **target**
 Default: ".baseHeight"
 Determines where output will be placed on the page. Can be any valid JQuery selector.
 
-**redraw_footer**
+* **redraw_footer**
 Default: false
 If set to true, the bottom of the page (total, you saved, etc) gets updated.
 
-**receipt**
+* **receipt**
 Default: false
 If set to a receipt type (full, cancelled, suspended, etc), a receipt is printed.
 
-**scale**
+* **scale**
 Default: false
 If set, this input is used to re-draw the scale display.
 
-**retry**
+* **retry**
 Default: false
 If set, the input is repeated in 700ms. This exists strictly to provide "wait for scale" without frames.
 
-**udpmsg**
+* **udpmsg**
 Default: false
 If set, the contents of this variable are streamed directly to the NewMagellan driver via UDP. This is more of an experiment. PHP isn't well suited to constantly listening for serial input, but there's no reason output to the scale driver can't be beamed directly instead of placed in a polled file.
 
 **Writing Paycard Modules**
+
 TODO. I'll fill this in when they're happily frame free.
