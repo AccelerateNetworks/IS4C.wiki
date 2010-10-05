@@ -32,9 +32,9 @@ Preparse modules are simpler. The check() function is called for every module, a
 
 Parse modules "finish" input processing, for lack of a better term. The check() function is called for each module in turn until one returns true. The parse() function is called for this module and input processing is now complete. No more modules will be tried.
 
-The current implementation does parsing via AJAX calls. I've been happy with performance, and the background nature of the calls is convenient for taking care of tasks that used to be handled by refreshing various frames. To make this go, parse modules have to return a whole array of information (that's later converted to a JSON object). The default_json() function will create this array with sane default values, but it does add a little more complication than I'm totally happy with, but with appropriate documentation it should be alright.
+The current implementation does parsing via AJAX calls. I've been happy with performance, and the background nature of the calls is convenient for taking care of tasks that used to be handled by refreshing various frames. To make this go, parse modules have to return a whole array of information (that's later converted to a JSON object). The default_json() function will create this array with sane default values, but it does add a little more complication than I'm totally happy with. Hopefully appropriate documentation will make it alright.
 
-Parse modules return are keyed arrays. The arrays have these keys:
+Parse modules return keyed arrays. The arrays have these keys:
 
 **main_frame**
 Default: false.
