@@ -18,11 +18,11 @@ Almost everything is moved into sub directories. Some will be covered in more de
 **Global Values**
 
 * IS4C_PATH: This is the *relative* path to the top of IS4C. This is used to let IS4C reside in a sub-directory.
-* IS4C_LOCAL: This is really just $_SESSION. Long ago I was toying with the idea of using sqllite instead and wrote an abstraction layer so you could switch where data is actually stored. I wasn't happy with sqllite performance but don't see much point changing all the instances back to $_SESSION.
+* IS4C_LOCAL: This is really just _SESSION. Long ago I was toying with the idea of using sqllite instead and wrote an abstraction layer so you could switch where data is actually stored. I wasn't happy with sqllite performance but don't see much point changing all the instances back to _SESSION.
 
 **Writing a GUI module**
 
-The constructor print_page() functions in gui-class-lib/BasicPage.php are the heart of it. All descendent pages work pretty much the same way. The preprocess() function gets called first, typically to handle form and session data. If preprocess return false, nothing gets drawn. The most common use for this is setting a Location header and going to a different page. Otherwise, the print_page() function takes over. The two subclasses InputPage.php and NoInputPage.php just alter whether an input box is automatically included at the top of the page. The add_onload_commands() function can be called multiple times to stack javascript onload actions.
+The constructor and print_page() functions in gui-class-lib/BasicPage.php are the heart of it. All descendent pages work pretty much the same way. The preprocess() function gets called first, typically to handle form and session data. If preprocess return false, nothing gets drawn. The most common use for this is setting a Location header and going to a different page. Otherwise, the print_page() function takes over. The two subclasses InputPage.php and NoInputPage.php just alter whether an input box is automatically included at the top of the page. The add_onload_commands() function can be called multiple times to stack javascript onload actions.
 
 **Writing Parser modules**
 
