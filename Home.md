@@ -2,11 +2,10 @@ CORE-POS is the point of sale oriented project under Co-operative
 Operational Retail Environment (CORE). The code is based heavily 
 on IS4C with a focus on greater modularity and collaboration.
 
+## Terminology
 CORE-POS has two major components: the front end software
 for operating a cash register and the back end software for
 reporting and data management.
-
-# Terminology
 * The back end software is uniformly referred to as **Fannie**.
 * The front end software is sometimes referred to as **IS4C**
   and other times simply as **POS**. While CORE-POS would not
@@ -18,11 +17,12 @@ reporting and data management.
   just the cash register software; **CORE-POS** refers to the
   overarching system.
 
-# Documentation
+## Documentation
+* [[Installation]] 
 * [[User Documentation]]
 * [[Developer Documentation]]
 
-# Resources
+## Resources
 * [Issues](https://github.com/CORE-POS/IS4C/issues) can be used both
   for posting bugs and asking general questions about the project
 * [docs.core-pos.com](http://docs.core-pos.com) generally has an
