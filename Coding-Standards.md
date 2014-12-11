@@ -77,3 +77,15 @@ ORDER BY
 * Queries should specify column names on SELECT and INSERT queries rather than assuming a particular column count and order.
 * Results should be accessed by column name rather than numeric index
 * Reasonable effort should be made to avoid using syntax only supported by one particular dialect of SQL. The SQLManager class provides helper methods for generating appropriate per-dialect syntax for many common situations.
+
+### Testing
+Testing uses [PHPUnit](https://phpunit.de/). The provided bootstrap.php scripts for both Fannie and POS are required to initialize autoloading and minimal environment. Tests would run as:
+```
+$ phpunit --bootstrap bootstrap.php TestFileName.php
+```
+Both Fannie and POS provide tests named InstallTest.php. Running this test will build all database structures and populate them with sample data. These databases are **not** automatically dropped at the conclusion of the test so that subsequent tests can make use of them.
+
+Tests are executed automatically via [Travis CI](https://travis-ci.org/).
+
+### Composer
+Fannie currently has minimal support for composer; POS does not use composer. Packages installed via composer may be used **instead** of equivalent code in the main repo - for example, to test out a newer version of jQuery - but CORE-POS should be functional without installing any composer packages. The primary concern is keeping the [[Installation] process as simple as possible.
