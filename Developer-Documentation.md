@@ -1,4 +1,4 @@
-* [Coding Standards]
-* [Common Architecture]
-* [Fannie Development]
-* [POS Development]
+* [[Coding Standards]]
+* [[Common Architecture]]
+* [[Fannie Development]]
+* [[POS Development]]
