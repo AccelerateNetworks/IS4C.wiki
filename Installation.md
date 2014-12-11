@@ -1,5 +1,5 @@
 * [System Requirements](#system-requirements)
-* [Downloading CORE](#cownloading-core)
+* [Downloading CORE](#downloading-core)
 * [Installing Fannie](#installing-fannie)
 * [Installing POS](#installing-pos)
 

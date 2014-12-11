@@ -1,1 +1,4 @@
-Placeholder to see what filename is
+* [Coding Standards]
+* [Common Architecture]
+* [Fannie Development]
+* [POS Development]
