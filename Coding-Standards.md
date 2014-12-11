@@ -2,7 +2,7 @@
 CORE generally follows the style guidelines for the [PHP Framework Interop Group](http://www.php-fig.org/). New code should follow the [PSR-1](http://www.php-fig.org/psr/psr-1/) coding standard and the [PSR-2](http://www.php-fig.org/psr/psr-2/) style guide. There are two exceptions of note:
 * CORE **does** use class autoloading, but **does not** currently use namespaces or underscores to define directory paths. File names should still match class names and be case-sensitive - e.g., class Foo should be defined in a file named Foo.php.
   * Some use of namespaces has begun on Fannie. However, all namespaced class still provide a wrapper class of the same name in the global namespace.
-* PSR-1 says *Files SHOULD either declare symbols (classes, functions, constants, etc.) or cause side-effects (e.g. generate output, change .ini settings, etc.) but SHOULD NOT do both*. CORE files *should not* cause side effects at all when include()ed; side effects should only occur when files are directly executed. This aids in class autodiscovery. Typically one of these constructs used:
+* PSR-1 says *Files SHOULD either declare symbols (classes, functions, constants, etc.) or cause side-effects (e.g. generate output, change .ini settings, etc.) but SHOULD NOT do both*. CORE files *should not* cause side effects at all when include()ed; side effects should only occur when files are directly executed. This aids in class autodiscovery. Typically one of these constructs is used:
 ```php
 // ANYWHERE
 if (dirname(__FILE__) == dirname($_SERVER['PHP_SELF'])) {
