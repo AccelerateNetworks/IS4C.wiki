@@ -88,4 +88,4 @@ Both Fannie and POS provide tests named InstallTest.php. Running this test will 
 Tests are executed automatically via [Travis CI](https://travis-ci.org/).
 
 ### Composer
-Fannie currently has minimal support for composer; POS does not use composer. Packages installed via composer may be used **instead** of equivalent code in the main repo - for example, to test out a newer version of jQuery - but CORE-POS should be functional without installing any composer packages. The primary concern is keeping the [[Installation] process as simple as possible.
+Fannie currently has minimal support for composer; POS does not use composer. Packages installed via composer may be used **instead** of equivalent code in the main repo - for example, to test out a newer version of jQuery - but CORE-POS should be functional without installing any composer packages. The primary concern is keeping the [[Installation]] process as simple as possible.
