@@ -8,7 +8,7 @@ Both auto load classes provide a static method named **listModules**([string] $b
 ## Plugins
 In both POS and Fannie a **plugin** consists of a collection of classes. Classes within plugins will only be auto loaded if the plugin has been enabled. Plugins interact heavily with the auto loader's **listModules** method. Anywhere listModules is called is somewhere that a plugin can provide an alternate or supplementary class.
 
-## Creating Databases
+## Creating Database Structures
 Both POS and Fannie use a base class named **BasicModel** to define tables and views. The BasicModel class has some command line functionality assist in writing and maintaining other model classes. To generate a new model, run:
 ```
 php BasicModel.php --new TableName
@@ -48,7 +48,7 @@ Lastly, after defining all the $columns, you need to run BasicModel's generator 
 php BasicModel.php TableNameModel.php
 ```
 
-### Updating Databases
+### Updating Database Structures
 Because the model classes contain an extensive table definition, they can analyze the actual database table for discrepancies and suggest updates. Models can create tables, add columns to tables, and rename columns. They will not drop columns from tables although they will notify the user of the discrepancy between the definition and the actual table.
 
 Updates from the command line require a database name to open the correct connection. There is a confirmation prompt before applying any updates. CLI synatx:
@@ -62,3 +62,18 @@ To add a new column, simply define it in the array of columns then re-run the co
 If a method exists named 'hookAddColumnNAME' (where NAME is the name of the new column), that method will be called after creating the column. This can be used to populate data into that column.
 
 Every effort should be made to avoid creating SQL errors in code by changing the database. INSERTs are the most common problem. Using model classes to write records can simplify this otherwise manually checking whether a column exists can work too. Put a dated comment near this kind of code to give an indication when the schema changed. Posting issues before schema changes is encouraged both to give others warning as well as to see if multiple changes can be combined into one [ideally] seamless update.
+
+### SQL Abstraction
+While no one is actively using anything other than MySQL (or MariaDB), both POS and Fannie rely on an abstraction layer class named SQLManager. This class provides functionality to transfer data between servers including in some cases servers using different variants of SQL. The class' methods are generally identical to the old MySQL API. The equivalent of mysql_query is SQLManager::query, equivalent of mysql_num_rows is SQLManager::num_rows, etc. SQLManager also provides helper methods for things like date and time functions that vary widely across SQL implementations.
+
+All database calls should happen via SQLManager. There are no immediate plans to extend support to other databases but this approach has proven useful in bridging the mysql/mysqli/PDO situation and transition.
+
+Prepared statements work like this: the SQLManager::prepare method takes an SQL string with parameter markers and returns a prepared statement. The SQLManager::execute method takes a prepared statement as the first argument and an array of parameter values as the second argument.
+```php
+$ps = $sql->prepare('
+    SELECT upc 
+    FROM products 
+    WHERE department=? 
+        AND tax=?');
+$result = $sql->execute($ps, array(5, 0));
+```
