@@ -1,7 +1,7 @@
-* [System Requirements](#System-Requirements)
-* [Downloading CORE](#Downloading-CORE)
-* [Installing Fannie](#Installing-Fannie)
-* [Installing POS](#Installing-POS)
+* [System Requirements](#system-requirements)
+* [Downloading CORE](#cownloading-core)
+* [Installing Fannie](#installing-fannie)
+* [Installing POS](#installing-pos)
 
 ## System Requirements
 CORE-POS is a web based system. It requires a web server,
