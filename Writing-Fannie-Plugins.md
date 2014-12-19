@@ -53,7 +53,7 @@ if (!class_exists('FannieAPI')) {
 }
 class CalendarMainPage extends FanniePage 
 {
-    public function body_content()
+    public function bodyContent()
     {
         return '<p>Hello World!</p>';
     }
