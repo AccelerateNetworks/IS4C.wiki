@@ -82,8 +82,6 @@ Bootstrap will zero out cellspacing and cellpadding on tables. With tables used 
 
 ## Alerts ##
 Bootstrap does contextual colors well. Adding alert classes generally makes elements colorful. Examples: 
-<div class="alert alert-success">The alert-success color</div>
-<div class="alert alert-danger">The alert-danger color</div>
 ```html
 <div class="alert alert-success">The alert-success color</div>
 <div class="alert alert-danger">The alert-danger color</div>
