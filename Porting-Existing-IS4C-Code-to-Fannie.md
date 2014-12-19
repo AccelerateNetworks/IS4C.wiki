@@ -40,4 +40,4 @@ $dbc = FannieDB::get($FANNIE_OP_DB);
 Fannie's three default database names are stored in $FANNIE_OP_DB, $FANNIE_TRANS_DB, and $FANNIE_ARCHIVE_DB. Note that the value returned is a **SQLManager** object rather than a low-level, driver-specific link. This means you cannot use it with functions like mysql_query. See [[Common Architecture]] for more information on using SQLManager.
 
 ## Use Fannie's Look & Feel ##
-To use Fannie's look & feel, you need to wrap your display code in a class that inherits from **FanniePage**. The [Plugin](Plugin#adding-a-page-to-a-plugin) section describes using the page class.
+To use Fannie's look & feel, you need to wrap your display code in a class that inherits from **FanniePage**. The [Plugin](Writing-Fannie-Plugins#adding-a-page-to-a-plugin) section describes using the page class.
