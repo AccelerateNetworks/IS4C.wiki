@@ -74,7 +74,7 @@ FanniePage is designed to let developers easily maintain consistent look and fee
 * Methods
   * **preprocess**() [returns bool] is the very first method called. If it returns True, the rest of the page will be drawn. If it returns False, nothing else runs. This function is typically used to process form input.
   * **bodyContent**() [returns string] draws the main content of the page.
-  * **javascriptContent**() [returns string] defines any custom javascript. < script > tags should not be included; they're added automatically.
+  * **javascriptContent**() [returns string] defines any custom javascript. &lt; script > tags should not be included; they're added automatically.
   * **css_content**() [returns string] defines any custom CSS. < style > tags should not be included; they're added automatically.
 
 FanniePage also includes some helper methods. They are not meant to be overriden but can be useful in the above methods or any additional custom methods.
