@@ -1,4 +1,4 @@
-The official docs at [http://getbootstrap.com/] are quite good. The sections on CSS, Components, and Javascript are all useful. This is just a collection of quick pointers for starting out. When in doubt consult the real documentation.
+The official docs at http://getbootstrap.com/ are quite good. The sections on CSS, Components, and Javascript are all useful. This is just a collection of quick pointers for starting out. When in doubt consult the real documentation.
 
 ## Forms ##
 Fannie has a whole lot of forms. This is the most basic way to write a form field:
@@ -52,7 +52,7 @@ Otherwise, you can use the grid system to lay out rows and columns precisely. Wi
 </p>
 ```
 
-You can attach text directly to an input using the *input-group* and *input-group-addon classes*. I find it works best if the *input-group* element has no other classes. Often that means an extra <div> layer but conflicting rules can cause really confusing output otherwise.
+You can attach text directly to an input using the *input-group* and *input-group-addon classes*. I find it works best if the *input-group* element has no other classes. Often that means an extra &lt;div> layer but conflicting rules can cause really confusing output otherwise.
 ```html
 <div class="form-group">
     <div class="input-group">
@@ -82,6 +82,8 @@ Bootstrap will zero out cellspacing and cellpadding on tables. With tables used 
 
 ## Alerts ##
 Bootstrap does contextual colors well. Adding alert classes generally makes elements colorful. Examples: 
+<div class="alert alert-success">The alert-success color</div>
+<div class="alert alert-danger">The alert-danger color</div>
 ```html
 <div class="alert alert-success">The alert-success color</div>
 <div class="alert alert-danger">The alert-danger color</div>
