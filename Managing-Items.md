@@ -28,4 +28,4 @@ Vendors are the entities that the store purchases its items from. Vendors are al
 
 Vendors also contain a catalog of items. The vendor's catalog is not the same as the store's items. The store likely does not carry every single item in given a vendor's catalog and the store likely purchases items from more than one vendor. Items in a given vendor catalog are uniquely identified by **SKU** rather than **UPC** because a vendor may have multiple purchasing options for the same UPC (e.g., different case sizes). Vendor catalog UPCs should match the UPCs for items the store sells. For any given store item UPC, each vendor catalog item with the same UPC represent a purchasing option. The store item's vendor setting indicates which vendor is normally used for that item. Each vendor's catalog may also be assigned a set of vendor-specific departments distinct from the store's departments. These vendor-specific departments are used for setting vendor-specific margin targets.
 
-The easiest way to update a vendor catalog is by upl
+The easiest way to update a vendor catalog is by uploading a spreadsheet containing its item data. 
