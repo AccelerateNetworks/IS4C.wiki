@@ -11,19 +11,19 @@ You can authenticate against an LDAP server. I use it with openldap. It could pr
 
 Both LDAP and shadow logins will automatically create users in the database if needed. Password related fields will be blank but permissions are still kept in SQL. The LDAP and/or shadow options only validate names & passwords.
 
-==Permissions==
+## Permissions
 The auth package is structured around the notion of authorization classes. An authorization class is simply something a user is allowed to do - for instance "edit_prices" could be an authorization class.
 
 For finer granularity, there are optional sub-class limits. These are pretty flexible. These don't have to mean the same thing in all contexts, and can be anything that works in a SQL BETWEEN statements. For example, you could use these to give someone permission to edit prices, but only for products in departments 10 through 15. Or you could give someone permission to edit members, but only if their member type is 1.
 
 Sample data is provided to load existing authorization classes that Fannie already uses. This data should be loaded automatically when authentication is turned on, but if it's missing it can be manually loaded from the dashboard interface on the Sample Data tab.
 
-==Groups==
+## Groups
 You can put users in groups and then assign authorization classes to the group. The table structure for this is idiotic but functional. It saves some headaches rolling out a new tool or trying to remember all the authorizations a new employee needs.
 
 Sample data is also provided for groups. These groups represent some common role-based permission sets. Sample Data is found via the dashboard interface. It has its own tab.
 
-==Using Authentication as a Developer==
+## Using Authentication as a Developer
 Classes based on FanniePage can handle many authentication situations very easily using properties of the class:
 * $must_authentication [boolean, default false] - if set to true the user will automatically be prompted to log in
 * $current_user - [string] username is set automatically authentication is required.
@@ -46,7 +46,7 @@ if (!FannieAuth::validateUserQuiet("edit_prices")){
 ```
 This sends the user to a login form, if needed, and once they enter a valid username and password brings them right back to what they were doing. 
 
-==Installation==
+## Installation
 * In the Authentication section ("tab") of the Fannie Install page select "Yes" for Authentican Enabled and click "Re-run".
 * After that, if no Users have been entered yet there will be input boxes for Username and Password for an initial one with "admin" authorization. Click "Re-run".
 * These credentials will let you log in to the Authentication interface at FANNIE/auth/ui/ - however other protected pages may still be closed to a user who only has "admin" authorization.
