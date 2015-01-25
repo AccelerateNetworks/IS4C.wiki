@@ -2,7 +2,7 @@ The backend eventually needs access controls. In my opinion, the "backendsecurit
 
 We need something more nuanced (mandatory access controls if you're into terminology). The system described here is included with fannie. It isn't perfect (frankly, the table structure is just bone-headed) but it works and is reasonably flexible.
 
-==Authenticating Users==
+## Authenticating Users
 The auth package is primarily SQL based. The UI lets you add and remove users, change passwords, etc. The system can be run entirely this way with usernames and (hashed) passwords right in the database. Users generally don't like keeping track of lots of passwords, so I've added a couple alternatives.
 
 You can authenticate against an /etc/shadow file. A small utility, shadowread, is included to let apache read password hashes off the local system. PHP's PAM module requires /etc/shadow to be entirely readable. The shadowread utility uses setuid to essentially grep lines out of /etc/shadow. This setup may well have some security drawbacks; make your own decisions on convenience vs security.
