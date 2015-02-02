@@ -2,6 +2,7 @@
 * [Downloading CORE](#downloading-core)
 * [Installing Fannie](#installing-fannie)
 * [Installing POS](#installing-pos)
+* [Performance Tuning](#performance-tuning)
 
 ## System Requirements
 CORE-POS is a web based system. It requires a web server,
@@ -91,3 +92,24 @@ First [Download CORE](#Download-CORE) as described above.
   values so the single machine fills both roles. In the latter setup, the
   server database name must be different than the lane operational and
   transaction database names.
+
+## Performance Tuning
+CORE should work just fine without any special tuning but this section includes a handful of ideas. Optimizing the performance of PHP, Apache, and MySQL are all well-worn topics and most advice online is good. The only major difference in the case of POS is that network time is not a major consideration so something like gzip compression that uses extra CPU to reduce the request body size may not be a good tradeoff.
+
+### Apache Suggestions
+* Set AllowOverride to None. Disabling .htaccess files means the server doesn't need to search for them before processing a request.
+* Set Options +FollowSymLinks so the server can skip checking whether or not a file is a symlink.
+* Set KeepAlive On. In particular on the lane there's no reason to close connection between requests.
+* Disable the access log to reduce disk I/O (find the line(s) that start with CustomLog and comment them out).
+* Comment out or remove LoadModule directives for modules you aren't using. This reduces Apache's memory usage.
+
+### PHP Suggestions
+* Disable modules you aren't using. The bare minimum is a driver for your database (typically mysqli, PDO, or mysql). POS also requires sockets. Integrated card processing requires cURL and OpenSSL. LDAP is required for LDAP-based authentication. Some spreadsheet report formats may require DOM, XSL, and Pear.
+* Use APC (just enabling the module should enable caching in most configurations)
+* Try FastCGI instead of mod_php (and report back whether or not it helps!)
+
+### MySQL
+* Disable DNS lookups. Either put "skip-name-resolve" in my.cnf so lookups don't occur at all or put common clients in the OS' hosts file so lookups are near instantaneous.
+* Convert tables to InnoDB storage engine. CORE never requires a specific storage engine and will use the server's default when creating tables.
+* Ensure tables have consistent character set and collation. Again CORE will always use the server's default when creating tables. However, if you're moving data between servers with different settings using mysqldump you could end up with mismatches that slow performance.
+* Use a dedicated database server (Fannie only). Hosting Apache and MySQL on separate machines may well improve the performance of both but the database is most often the bottleneck.
