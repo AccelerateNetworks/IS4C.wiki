@@ -1,4 +1,4 @@
-CORE uses object oriented programming extensively. This is a gigantic topic but [Wikipedia](http://en.wikipedia.org/wiki/Object-oriented_programming) isn't bad for a free reference. Concepts of particular importance are:
+CORE uses object oriented programming extensively. This is a gigantic topic but [Wikipedia](http://en.wikipedia.org/wiki/Object-oriented_programming) isn't bad for a free reference. [PHP](http://php.net/manual/en/language.oop5.php)'s specific syntax may also be helpful. Concepts of particular importance are:
 
 ## Classes and Objects
 A class is a defined type packaging together both variables and functions into once cohesive unit. Variables are often referred to as "properties" in OOP and functions are often referred to as "methods". For most practical purposes, each pair of terms is interchangeable. Objects are individual instances of classes. Just as you can create multiple different variables of type integer or string and assign them different values, you can create multiple objects of the same class.
