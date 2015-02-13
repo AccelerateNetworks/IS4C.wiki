@@ -1,9 +1,9 @@
 * Textbook
   * Foundational Tools and Concepts
-    * [Object Oriented Programming]
-    * [AJAX]
-    * [jQuery]
-    * [JSON]
+    * [[Object Oriented Programming]]
+    * [[AJAX]]
+    * [[jQuery]]
+    * [[JSON]]
   * CORE Specific
     * [POS Directory Structure]
     * [Autoloading]
