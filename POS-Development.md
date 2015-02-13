@@ -5,10 +5,11 @@
     * [[jQuery]]
     * [[JSON]]
   * CORE Specific
-    * [POS Directory Structure]
-    * [Autoloading]
-    * [Plugins]
-    * [Input Parsing and Control Flow]
-    * [POS Configuration and State]
-    * [POS Databases]
+    * [[POS Directory Structure]]
+    * [[Autoloading]]
+    * [[Plugins]]
+    * [[Input Parsing and Control Flow]]
+    * [[POS Configuration and State]]
+    * [[POS Databases]]
+    * [[POS Debugging]]
 * Cookbook Recipes
