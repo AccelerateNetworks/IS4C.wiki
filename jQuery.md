@@ -22,7 +22,7 @@ elem = $('#main-table tr.special');
 For the first two functions jQuery is merely concise. The 3rd would be extremely unwieldy with plain JavaScript.
 
 jQuery often uses getter and setter functions with identical names. The setter version takes an argument where as the getter does not. More equivalents:
-```
+```javascript
 var html;
 
 // vanilla javascript
