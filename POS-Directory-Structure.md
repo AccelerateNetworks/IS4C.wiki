@@ -24,6 +24,17 @@ Under **pos/is4c-nf** you will find:
     * **lib/ReceiptBuilding/ReceiptFilter** contains classes that determine which transaction records should be included. This is the second step of itemized receipt generation.
     * **lib/ReceiptBuilding/ReceiptFormat** contains classes that transform a transaction record into a printable string. This is the fifth and final step of itemized receipt generation.
     * **lib/ReceiptBuilding/ReceiptSort** contains classes that sort transaction records into the printing order. This is the third step of itemized receipt generation.
+    * **lib/ReceiptBuilding/ReceiptTag** contain classes that map each transaction record to an appropriate formatting class. This is the fourth step of itemized receipt generation.
+    * **lib/ReceiptBuilding/TenderReports** contain classes for drawing different style tender reports.
+  * **lib/Scanning** contains classes related to items' settings and behavior.
+    * **lib/Scanning/DiscountTypes** contain classes that calculate sale pricing. These correspond directly to settings for the "discounttype" column in the products table.
+    * **lib/Scanning/PriceMethods** contain classes that calculate complex pricing. These correspond directly to settings for the "pricemethod" column in the products table. Price method differs from discount type in that price method largely deals with group pricing (e.g., buy one get one).
+    * **lib/Scanning/SpecialDepts** contains classes that attach special functionality to departments. These generally apply to both individual items and open rings.
+    * **lib/Scanning/SpecialUPCs** contain classes that handle UPCs which do *not* exist in the products table.
+    * **lib/Scanning/VariableWeightReWrites** contain class related to variable weight/price barcodes with UPC prefix "2" and mapping the variable barcodes back to logical items.
+  * **lib/Search/Products** contains classes that perform product searches.
+  * **lib/Tenders** contain classes that control the behavior of a tender when added to the transaction.
+  * **lib/TotalActions** contain classes that "run" each time the transaction is totaled. These may add items to the transaction or check for conditions that merit an error/warning.
 * **locale** contains gettext language files. Internationalization is a very, very long-term project.
 * **log** contains POS' error logs. PHP issues are logged in php-errors.log; SQL issues are logged in queries.log.
 * **parser-class-lib** contains classes used in POS' input processing.
