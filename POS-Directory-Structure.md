@@ -43,6 +43,7 @@ Under **pos/is4c-nf** you will find:
 * **plugins** contains optional functionality. Each plugin is a separate directory under **plugins**. The directory structure within the plugin may be whatever the author prefers.
 * **scale-drivers** contains code for interacting with low-level hardware
   * **scale-drivers/drivers** contains different driver implementations. None of the current drivers are written in PHP. These run as an entirely separate process from the webserver.
+    * **scale-drivers/drivers/NewMagellan** is the "default" driver package and contains the most up-to-date driver files for both scannerscale and integrated PIN pad.
   * **scale-drivers/php-wrappers** contains PHP classes responsible for communication between the webserver and the driver process.
 * **test** contains a handful of debugging scripts. None of these are executed during normal POS operations.
 * **unit-tests** contains PHPUnit-based unit tests for POS.
