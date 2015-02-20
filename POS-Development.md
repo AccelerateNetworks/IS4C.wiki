@@ -14,4 +14,4 @@
     * [[POS Debugging]]
 * Cookbook Recipes
   * [[POS Hello World Recipe]]
-  * [[POS Yes/No Receipt]]
+  * [[POS Yes/No Recipe]]
