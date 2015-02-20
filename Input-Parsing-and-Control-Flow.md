@@ -1,8 +1,8 @@
 Input parsing is integral to POS operations. The majority of functionality involves this sequence:
-1. POS is idle waiting for next input
-2. Cashier (or hardware) enters an input
-3. POS responds to input
-4. POS returns to idle state
+* 1. POS is idle waiting for next input
+* 2. Cashier (or hardware) enters an input
+* 3. POS responds to input
+* 4. POS returns to idle state
 
 In a general sense input parsing handles in many places in POS, but this document is specifically in regard to the *main* screen on POS which is named [for historical reasons] pos2.php. This file is in the pos/is4c-nf/gui-modules directory. The main screen needs to compare inputs against virtually every known command. The structure of input parsing here is more structured than in the rest of POS. The structure permits adding and removing commands in a modular manner and also simplifies common options.
 
