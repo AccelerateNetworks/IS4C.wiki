@@ -34,7 +34,7 @@ The parse() method needs to return a properly structured array. Using default_js
 
 Full example:
 HelloWorldParser.php
-```
+```php
 class HelloWorldParser extends Parser
 {
     public function check($str)
@@ -54,4 +54,4 @@ class HelloWorldParser extends Parser
         return $json;
     }
 }
-```php
+```
