@@ -3,6 +3,7 @@
 * [Installing Fannie](#installing-fannie)
 * [Installing POS](#installing-pos)
 * [Performance Tuning](#performance-tuning)
+* [Windows Notes](#windows-notes)
 
 ## System Requirements
 CORE-POS is a web based system. It requires a web server,
