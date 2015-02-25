@@ -105,7 +105,7 @@ CORE should work just fine without any special tuning but this section includes 
 
 ### PHP Suggestions
 * Disable modules you aren't using. The bare minimum is a driver for your database (typically mysqli, PDO, or mysql). POS also requires sockets. Integrated card processing requires cURL and OpenSSL. LDAP is required for LDAP-based authentication. Some spreadsheet report formats may require DOM, XSL, and Pear.
-* Use APC (just enabling the module should enable caching in most configurations)
+* Use Zend OpCache. This extension is the replacement of APC as of PHP 5.5 and is supposed to be better. It's available as a PECL extension for PHP 5.3+. Installing on a linux system is *probably* "sudo pecl install zendopcache". If "pecl" isn't available, you need to install the base PEAR package for your distro. Whether PHP ini file(s) need to be edited to enable the new extension likely varies by distro.
 * Try FastCGI instead of mod_php (and report back whether or not it helps!)
 
 ### MySQL
@@ -113,3 +113,29 @@ CORE should work just fine without any special tuning but this section includes 
 * Convert tables to InnoDB storage engine. CORE never requires a specific storage engine and will use the server's default when creating tables.
 * Ensure tables have consistent character set and collation. Again CORE will always use the server's default when creating tables. However, if you're moving data between servers with different settings using mysqldump you could end up with mismatches that slow performance.
 * Use a dedicated database server (Fannie only). Hosting Apache and MySQL on separate machines may well improve the performance of both but the database is most often the bottleneck.
+
+## Windows Notes
+Windows setup tends to be more annoying. You need a PHP binaries and Apache binaries that are compatible with each other and with an install Visual C runtime. These are usually listed as VC9, VC11, etc.
+* Apache binaries are found at [Apache Lounge](https://www.apachelounge.com/) rather than Apache's own site. The [Download](https://www.apachelounge.com/download/) page has links on the upper left for different VC versions. VC9 versions of Apache 2.2 have been used in production. Testing with Apache 2.4 should begin soon. You generally want the version with OpenSSL 0.9.8ze. This version has to match the PHP binary's version.
+  * Installing Apache
+    * Download from Apache Lounge and unzip the file. It should contain a directory named "Apache2" or "Apache24" depending which version you chose. Copy this directory to C:\ for simplest configuration.
+    * Run cmd.exe as administrator and go to the bin directory (i.e., C:\Apache2\bin or C:\Apache24\bin)
+    * Run "httpd.exe -k install" to add Apache as a Windows service
+    * Run "net start Apache2.2" or "net start Apache2.4" to start the service
+  * If errors occur, make sure you have the [VC9 Runtime](http://www.microsoft.com/en-us/download/details.aspx?id=29) installed.
+* PHP binaries are found at [windows.php.net](http://windows.php.net/download/). Again you need a matching VC version; you also need the thread-safe version. As of 25Feb2015, none of the latest versions work right (or at least not easily). The left-hand bar has an [archive](http://windows.php.net/downloads/releases/archives/) section with all the older version.
+  * In the archive view, each version has three versions: "nts" (not thread safe), "src" (source), and a third file without anything between the version number and compiler name. This third one is the correct, thread-safe binaries.
+  * For PHP 5.3, every version I've tried up to the latest, 5.3.29 works fine.
+  * For PHP 5.4, versions <= 5.4.25 are alright. The very latest, 5.4.38, has trouble loading the php_curl.dll. I haven't had a chance to exhaustively check versions in between.
+  * Installing PHP
+    * Download a PHP binary and unzip it. Rename this directory "PHP" and place it at C:\ (you don't *have* to put it there, but complex paths can cause problems later on)
+    * Find your Apache config file (e.g., "C:\Apache2\conf\httpd.conf" or "C:\Apache24\conf\httpd.conf")
+    * Find the "DirectoryIndex" line and add "index.php"
+    * Add these lines to enable PHP:
+      * PHPIniDir "C:/PHP"
+      * LoadModule php5_module "C:/PHP5/php5apache2_4.dll"
+      * AddHandler application/x-httpd-php .php
+    * Note: the LoadModule line should use php5apache2_2.dll with Apache 2.2 and php5apache2_4.dll with Apache 2.4.
+    * Go to C:\PHP and copy either php.ini-development or php.ini-production to php.ini. Make additional edits as needed.
+    * Restart the Apache service (see above)
+* MySQL is much simpler. Just download the Windows installer and click next a lot. When the option comes up to include MySQL in the system PATH, choosing yes may be a good idea. I'm not sure if PHP's mysql extensions are statically or dynamically linked.
