@@ -15,3 +15,4 @@
 * Cookbook Recipes
   * [[POS Hello World Recipe]]
   * [[POS Yes/No Recipe]]
+  * [[Print Receipt Slip]]
