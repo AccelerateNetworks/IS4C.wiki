@@ -1,2 +1,3 @@
 * Configuration
-  * [[Receipts]]
+  * [[POS Receipt Configuration]]
+  * [[POS Tender Configuration]]
