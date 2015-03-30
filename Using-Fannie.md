@@ -3,3 +3,4 @@
 * [[Managing Members]]
 * [[Managing Tax Rates]]
 * [[Managing Tenders]]
+* [[Synchronizing Data]]
