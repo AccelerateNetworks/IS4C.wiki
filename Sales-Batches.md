@@ -28,9 +28,20 @@ The last option of note in the item view is Force Batch. Typically sale pricing 
 ### Price Change Batches
 Price change batches are similar to sales batches - they consist of a group of items and alternate prices, but rather than applying a sale price to items, these batches alter the items' regular price. Add and print shelftag options are used mainly with price change batches. The general idea is to get new signage ready for a group of items, then push new prices with the Force Batch option.
 
-
 ### Intentionally Left Out (for now)
 A couple links and options aren't covered above. What/why:
 * Likecodes are groups of items with different UPCs that POS considers identical (think produce). The concept itself isn't well documented yet, but in the batch context they're just an alternative to entering items by upc.
 * Add limit puts a cap on sale prices per transaction i.e., one per customer. This was used for some one-time WFC promotions and I'm not 100% sure it still works. Probably does, but test it first.
 * The Cut option next to items removes an item from a batch and stores it on a background "clipboard". If there are items on your clipboard, you can paste them into another batch. Each user gets their own clipboard, but authentication needs to be turned on for that to work.
+
+### Co+op Deals Tool
+CORE provides special tools for importing Co+op Deals sales under Sales Batches => Co+op Deals Sales (Site Map: Co+op Deals Menu). First, upload a price file. This should be the Co+op Deals commitment file saved as CSV. The default column selections are _probably_ fine, but make sure A/B/TPR, UPC, and Sale Price are lined up with the correct values. After import, you'll get a list of sale items the store carries, sale prices, and super departments. There are four date fields at the bottom for the A and B date ranges as well as a name field (the month is a good thing to put here). Clicking Create Batches will create sales batches for the A items with the A date range, B items with the B date range, and TPR items with a date range from A's start to B's end.
+
+### Vendor Pricing
+Vendor Pricing can be a complicated subject, but in a nutshell it involves importing the vendor's catalog to get cost-of-goods information, then comparing current pricing and margin goals with cost-of-goods to find items above or below margin. The tool for reviewing margin and assembling price change batches is under Sales Batches => Vendor Pricing, then Create Price Change Batch (Site Map: Vendor Price Change).
+
+The first screen requires a vendor choice. Optionally, choose a super department to display only items from that grouping. The _Show all items_ should usually be left as "No". Setting it to "Yes" will include items with the current price matches the margin-based suggested price. Since these prices don't need to change including them just adds extra rows.
+
+The next screen shows items from the vendor with cost, the current retail price, the margin at the current price, a suggested retail price, and the margin that would result from using the suggested retail price. Green lines are currently priced above the margin goal; red lines are currently priced below the margin goal. The _Var_ column indicates variable priced items that do not follow standard margin rules. These rows will always be white.
+
+At the very top of the item list is the name of the batch you're currently editing. This can be located under Sales Batches just like any other batch; the vendor tools are just a special interface for making pricing decisions. Click _Add_ on the right hand side to add an item to the price change batch. The row will turn blue to indicate it's been selected. To take an item out of the price change batch, click _Del_ on the right hand side and it will revert to its previous red or green color.
