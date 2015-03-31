@@ -1,5 +1,6 @@
 * [[Managing Cashiers]]
 * [[Managing Items]]
+* [[Sales Batches]]
 * [[Managing Members]]
 * [[Managing Tax Rates]]
 * [[Managing Tenders]]
