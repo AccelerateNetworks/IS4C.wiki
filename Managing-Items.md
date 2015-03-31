@@ -64,7 +64,7 @@ This section addresses common scenarios and questions pertaining to items. The _
 * How do I require the cashier to enter a quantity for an item?
   * This feature is typically used with product PLUs that aren't weighed. Look up the item on the price change page, then check the QtyFrc box. Click Update Item.
 * How do I pull price updates from a spreadsheet my vendor sent?
-  That needs a longer answer. 
+  * That needs a longer answer. 
 
 ## Vendors ##
 Vendors are the entities that the store purchases its items from. Vendors are also managed via Fannie's **Item Maintenance** menu. The vendor itself contains some optional fields for contact information as well as a field for shipping markup. If provided, this markup is used to calculate the effective, delivered cost of items from the vendor. The default shipping markup is zero.
