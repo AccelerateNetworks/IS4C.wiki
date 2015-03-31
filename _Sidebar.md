@@ -1,4 +1,4 @@
-[[Home]]
-[[Installation]]
-[[User Documentation]]
-[[Developer Documentation]]
+* [[Home]]
+* [[Installation]]
+* [[User Documentation]]
+* [[Developer Documentation]]
