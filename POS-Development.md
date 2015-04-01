@@ -12,6 +12,7 @@
     * [[POS Configuration and State]]
     * [[POS Databases]]
     * [[POS Debugging]]
+    * [[POS Pages]]
 * Cookbook Recipes
   * [[POS Hello World Recipe]]
   * [[POS Yes/No Recipe]]
