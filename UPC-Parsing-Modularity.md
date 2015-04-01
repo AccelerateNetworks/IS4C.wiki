@@ -23,9 +23,9 @@ class WackyPLU extends SpecialUPC
 	
     function handle($upc,$json)
     {
-    $json['main_frame'] = MiscLib::baseURL().'gui-modules/memlist.php';
+        $json['main_frame'] = MiscLib::baseURL().'gui-modules/memlist.php';
     
-    return $json;
+        return $json;
     }
 }
 ```
