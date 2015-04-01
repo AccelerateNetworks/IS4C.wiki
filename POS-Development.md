@@ -9,6 +9,7 @@
     * [[Autoloading]]
     * [[Plugins]]
     * [[Input Parsing and Control Flow]]
+      * [[UPC Parsing Modularity]]
     * [[POS Configuration and State]]
     * [[POS Databases]]
     * [[POS Debugging]]
