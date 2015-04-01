@@ -13,6 +13,8 @@
     * [[POS Databases]]
     * [[POS Debugging]]
     * [[POS Pages]]
+  * Miscellaneous
+    * [[GS1 Databar Support]]
 * Cookbook Recipes
   * [[POS Hello World Recipe]]
   * [[POS Yes/No Recipe]]
