@@ -1,5 +1,6 @@
 * [[Coding Standards]]
 * [[Common Architecture]]
+* [[Internationalization]]
 * [[Unit Testing]]
 * [[Fannie Development]]
 * [[POS Development]]
