@@ -4,6 +4,7 @@
   * [[Using Fannie]]
   * [[Using POS]]
 * [[Developer Documentation]]
+  * [[Git Practices]]
   * [[Coding Standards]]
   * [[Common Architecture]]
   * [[Fannie Development]]
