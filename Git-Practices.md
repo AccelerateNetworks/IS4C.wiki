@@ -7,7 +7,7 @@ The upstream project maintains a couple standard branches.
 * **gh-pages** maintains an online copy of the doxygen-generated documentation on github.io.
 
 ### Pull Requests
-Pull requests are welcome! How you manage & name branches is downstream is entirely up to you. Most pull requests should target the upstream master branch. Any pull requests targeting version branches should contain a single commit. Stability expectations require more cautious changes post-release.
+Pull requests are welcome! How you manage & name branches downstream is entirely up to you. Most pull requests should target the upstream master branch. Any pull requests targeting version branches should contain a single commit. Stability expectations require more cautious changes post-release.
 
 ### Releases
 Currently there's a code freeze on master. One store (WFC) puts the master code into production for a couple days and monitors for errors. Once production use is stable, the last two updates are rebuilding the doxygen-generated documentation and incrementing the VERSION file. This commit is then tagged with a version number and a new version branch is created starting at that particular revision.
