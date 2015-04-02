@@ -1,3 +1,4 @@
+* [[Git Practices]]
 * [[Coding Standards]]
 * [[Common Architecture]]
 * [[Internationalization]]
