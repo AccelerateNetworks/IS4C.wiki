@@ -6,14 +6,14 @@ on IS4C with a focus on greater modularity and collaboration.
 CORE-POS has two major components: the front end software
 for operating a cash register and the back end software for
 reporting and data management.
-* The back end software is uniformly referred to as **Fannie**.
+* The back end software is uniformly referred to as **Office**.
 * The front end software is sometimes referred to as **IS4C**
-  and other times simply as **POS**. While CORE-POS would not
+  and other times simply as **Lane**. While CORE-POS would not
   exist without the code released by **IS4C**, the systems
   have diverged quite a bit. Users who are familiar with
   **IS4C** will recognize parts of CORE-POS but should not
   expect the systems to be identical.
-* By convention, **POS** as a standalone term refers to
+* By convention, **Lane** as a standalone term refers to
   just the cash register software; **CORE-POS** refers to the
   overarching system.
 
