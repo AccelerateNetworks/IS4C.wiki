@@ -1,7 +1,7 @@
 ## PHP
 CORE generally follows the style guidelines for the [PHP Framework Interop Group](http://www.php-fig.org/). New code should follow the [PSR-1](http://www.php-fig.org/psr/psr-1/) coding standard and the [PSR-2](http://www.php-fig.org/psr/psr-2/) style guide. There are two exceptions of note:
 * CORE **does** use class autoloading, but **does not** currently use namespaces or underscores to define directory paths. File names should still match class names and be case-sensitive - e.g., class Foo should be defined in a file named Foo.php.
-  * Some use of namespaces has begun on Fannie. However, all namespaced class still provide a wrapper class of the same name in the global namespace.
+  * Some use of namespaces has begun on Office. However, all namespaced class still provide a wrapper class of the same name in the global namespace.
 * PSR-1 says *Files SHOULD either declare symbols (classes, functions, constants, etc.) or cause side-effects (e.g. generate output, change .ini settings, etc.) but SHOULD NOT do both*. CORE files *should not* cause side effects at all when include()ed; side effects should only occur when files are directly executed. This aids in class autodiscovery. Typically one of these constructs is used:
 ```php
 // ANYWHERE
@@ -11,7 +11,7 @@ if (dirname(__FILE__) == dirname($_SERVER['PHP_SELF'])) {
 }
 
 // OR EQUIVALENTLY
-// BUT ONLY ON FANNIE
+// BUT ONLY ON OFFICE
 
 FannieDispatch::conditionalExec();
 ```
@@ -73,19 +73,19 @@ ORDER BY
     d.dept_no,
     d.dept_name
 ```
-* User input **should** be handled via prepared statements in POS code. User input **must** be handled via prepared statements in Fannie code. Typically question marks are used instead of named placeholders.
+* User input **should** be handled via prepared statements in Lane code. User input **must** be handled via prepared statements in Office code. Typically question marks are used instead of named placeholders.
 * Queries should specify column names on SELECT and INSERT queries rather than assuming a particular column count and order.
 * Results should be accessed by column name rather than numeric index
 * Reasonable effort should be made to avoid using syntax only supported by one particular dialect of SQL. The SQLManager class provides helper methods for generating appropriate per-dialect syntax for many common situations.
 
 ### Testing
-Testing uses [PHPUnit](https://phpunit.de/). The provided bootstrap.php scripts for both Fannie and POS are required to initialize autoloading and minimal environment. Tests would run as:
+Testing uses [PHPUnit](https://phpunit.de/). The provided bootstrap.php scripts for both Office and Lane are required to initialize autoloading and minimal environment. Tests would run as:
 ```
 $ phpunit --bootstrap bootstrap.php TestFileName.php
 ```
-Both Fannie and POS provide tests named InstallTest.php. Running this test will build all database structures and populate them with sample data. These databases are **not** automatically dropped at the conclusion of the test so that subsequent tests can make use of them.
+Both Office and Lane provide tests named InstallTest.php. Running this test will build all database structures and populate them with sample data. These databases are **not** automatically dropped at the conclusion of the test so that subsequent tests can make use of them.
 
 Tests are executed automatically via [Travis CI](https://travis-ci.org/).
 
 ### Composer
-Fannie currently has minimal support for composer; POS does not use composer. Packages installed via composer may be used **instead** of equivalent code in the main repo - for example, to test out a newer version of jQuery - but CORE-POS should be functional without installing any composer packages. The primary concern is keeping the [[Installation]] process as simple as possible.
+Office currently has minimal support for composer; Lane does not use composer. Packages installed via composer may be used **instead** of equivalent code in the main repo - for example, to test out a newer version of jQuery - but CORE-POS should be functional without installing any composer packages. The primary concern is keeping the [[Installation]] process as simple as possible.

@@ -11,7 +11,7 @@ Set up as many types as you need. Stores that only sell to members will require 
 The Discount field sets a percent discount per transaction for members of the given type. Staff and SSI are used primarily for reporting purposes, although custom logic or discounts based on these statuses could be added. SSI traditionally stood for Supplementary Security Income but is now more commonly used to designate any low-income member who receives special discounts or benefits.
 
 ### Membership-related Settings
-Fannie's configuration page (if you've been following this guide, probably http://localhost/fannie/install/) has a few membership options. Click the Members link at the top of the configuration page.
+Office's configuration page (if you've been following this guide, probably http://localhost/fannie/install/) has a few membership options. Click the Members link at the top of the configuration page.
 
 The first is _Names per membership_, near the top of the page. If more than one person's name can be associated with a membership, increase this option accordingly.
 
@@ -31,14 +31,14 @@ Existing modules:
 * MemDates provides start date and end date fields for the membership.
 * MemType adjusts membership type. It also displays the percentage discount associated with that type.
 * Notes is a generic comment box for any miscellaneous information. Older comments are kept for reference via the History link.
-* Suspension is for removing member benefits from an account, either temporarily or permanently. The process automatically saves & restores a couple settings besides membership type to streamline the process and reduce mistakes. The Fannie implementation isn't quite done yet.
+* Suspension is for removing member benefits from an account, either temporarily or permanently. The process automatically saves & restores a couple settings besides membership type to streamline the process and reduce mistakes. The CORE implementation isn't quite done yet.
 
 Minimally, most stores will need ContactInfo or something replacing it to get member names into the system as well as MemType if there is more than one type of account.
 
 ### Importing Existing Memberships
 Many stores already have members and re-entering them all by hand is less than ideal. If you can export your data into some form of spreadsheet and save it as a CSV, mass importing is a quicker option. Select Import Data from the Admin menu (Site Map: Data Import Tools).
 
-First, bring in _Names & Numbers_. Your spreadsheet should contain columns for member number, first name, and last name. If you've defined membership types, you may also include a type column as well. It doesn't matter what order the columns are in or if there are extra columns; you can specify where the relevant data is during the import. If Fannie can't upload data sheets, there will be a giant warning telling you which directory needs write permissions.
+First, bring in _Names & Numbers_. Your spreadsheet should contain columns for member number, first name, and last name. If you've defined membership types, you may also include a type column as well. It doesn't matter what order the columns are in or if there are extra columns; you can specify where the relevant data is during the import. If Office can't upload data sheets, there will be a giant warning telling you which directory needs write permissions.
 
 Next, bring in _Contact Information_. Your spreadsheet must have a column for member number, and may include any combination of the following: street address, second line of street address, city, state, zip code, phone number, alternate phone number, and email address. Same flexibility applies with regard to column order and extra columns.
 

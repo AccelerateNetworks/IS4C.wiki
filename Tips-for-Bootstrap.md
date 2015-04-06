@@ -1,7 +1,7 @@
 The official docs at http://getbootstrap.com/ are quite good. The sections on CSS, Components, and Javascript are all useful. This is just a collection of quick pointers for starting out. When in doubt consult the real documentation.
 
 ## Forms ##
-Fannie has a whole lot of forms. This is the most basic way to write a form field:
+Office has a whole lot of forms. This is the most basic way to write a form field:
 ```html
 <div class="form-group">
     <label>Field Name</label>

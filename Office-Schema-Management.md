@@ -1,4 +1,4 @@
-Tables and views are defined in Fannie using BasicModel subclasses (see [[Common Architecture]]).
+Tables and views are defined in Office using BasicModel subclasses (see [[Common Architecture]]).
 
 ## Creating Tables ##
 Table and view creation happens on the main installation and configuration page, fannie/install/InstallIndexPage.php. The class contains methods named **create_op_dbs**, **create_trans_dbs**, and **create_archive_dbs** for creating structures in the operational, transaction, and archive databases (respectively). Each contains an array of model classes. These structures will be created in the specified order. Tables are typically alphabetic for simplicity but views may need to be defined in a specific order. Creating a new table or view involves creating a model class and adding it to the appropriate array.

@@ -29,7 +29,7 @@ reporting and data management.
   up-to-date version of the project's built-in documentation.
   Eventually all that info should wind up in the wiki.
 * [demo.core-pos.com](http://demo.core-pos.com) has demo versions
-  of both POS and Fannie.
+  of both Lane and Office.
 * [Techhub](http://www.techhub.coop/forum/) has a forum section for 
   CORE-POS. This site is somewhat restrictive though and access must
   be granted through [NCGA](http://www.techhub.coop/forum/).

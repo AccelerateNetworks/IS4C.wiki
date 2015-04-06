@@ -1,7 +1,7 @@
 **Items** are things that the store sells to customers. Items have many properties are identified by a unique **UPC**. PLUs as well as both both EAN and UPC format barcodes are all considered **UPCs** for this purpose. The UPC identifies the item at check out.
 
 ## Check Digits ##
-Many types of barcodes include a **check digit** and most barcode reader hardware can be configured to either include or omit the check digit when scanning items. If the item UPCs entered into Fannie omit check digits then the hardware must also be configured to omit check digits and vice versa. Omitting check digits is the most common and best supported CORE configuration.
+Many types of barcodes include a **check digit** and most barcode reader hardware can be configured to either include or omit the check digit when scanning items. If the item UPCs entered into Office omit check digits then the hardware must also be configured to omit check digits and vice versa. Omitting check digits is the most common and best supported CORE configuration.
 
 ## Categorizing Items ##
 CORE organizes items into a three tier hierarchy of **super departments**, **departments**, and **sub departments**.
@@ -16,10 +16,10 @@ The department minimum and maximum settings pertain to open rings. If cashiers o
 
 The lowest tier, **sub departments**, is also a per-item setting but unlike **departments** it is optional. Each sub department is assigned to a parent department. This level of categorization is strictly for narrowing down long reports and lists of items to find what you're looking for.
 
-Tools for creating and editing all three are in Fannie's **Item Maintenance** menu. Note that **departments** must be created first. All **super departments** must contain at least one child department and all **sub departments**  must belong to a parent department.
+Tools for creating and editing all three are in Office's **Item Maintenance** menu. Note that **departments** must be created first. All **super departments** must contain at least one child department and all **sub departments**  must belong to a parent department.
 
 ## Basic Item Settings ##
-The primary, single item editing interface is found under Fannie's **Item Maintenance** menu **By UPC/SKU or Brand Prefix**. To create a new item, enter its UPC. To edit an existing item, enter its UPC or description or use the drop down option to search by vendor SKU number or a brand's numeric UPC prefix.
+The primary, single item editing interface is found under Office's **Item Maintenance** menu **By UPC/SKU or Brand Prefix**. To create a new item, enter its UPC. To edit an existing item, enter its UPC or description or use the drop down option to search by vendor SKU number or a brand's numeric UPC prefix.
 
 At minimum, an item must have a **department**, **price**, and **description**. Settings for tax, foodstamp (FS), and discount are automatically derived based on the department setting but can be adjusted. Checking **Scale** means the item must be weighed at the register. Checking **QtyFrc** means the cashier will be prompted to enter a quantity. The **Brand** field is for internal reporting and searching. The **Vendor** field indicates which vendor the store normally purchases the item from. New vendors can be added to the list using the plus button. The vendors section contains further information about vendors.
 
@@ -37,11 +37,11 @@ This section addresses common scenarios and questions pertaining to items. The _
   * Go to the price change page. Enter part of the item's description. This will list all item's with a matching description. Click on the one that you want. If only one item has that description, it'll skip straight to editing that item.
 * Why isn't my item the same price at all lanes?
   * There are a few possibilities. First, go to the price change page and look up the item. Now scroll down to the Lane Status section.
-    * If some or all of your lanes aren't listed here, they need to be added to Fannie's configuration. Do so, or contact the IT staff in charge of doing so, then revisit this guide.
+    * If some or all of your lanes aren't listed here, they need to be added to Office's configuration. Do so, or contact the IT staff in charge of doing so, then revisit this guide.
     * If can't connect messages show up for some or all of the lanes, there's a configuration error or network problem. Contact the staff in charge of fixing that, then revisit this guide.
     * If all lanes show prices for the item, just not the correct prices, just click Update Item. This will update all lane prices. If one of the two issues above was not the problem, perhaps notify IT so they can determine where prices got out of sync.
 * Why does the item I entered say "not found" at the lanes
-  * First look up the item on the price change page and scroll down to the lane section. If any lanes are missing or show incorrect information, see the above question why isn't my item the same price at all lanes to resolve problems, then click Update Item to re-send it to the lanes. If lane status appears correct, the next mostly likely issue is check digits (or lack thereof). Write down the exact UPC shown on the lane's item not found error. The item must be entered with this exact UPC. If your scanner includes check digits, include check digits in Fannie. If your scanner omits check digits, omit them in Fannie. EAN-style barcodes cause the most problems here as the check digit is harder to identify.
+  * First look up the item on the price change page and scroll down to the lane section. If any lanes are missing or show incorrect information, see the above question why isn't my item the same price at all lanes to resolve problems, then click Update Item to re-send it to the lanes. If lane status appears correct, the next mostly likely issue is check digits (or lack thereof). Write down the exact UPC shown on the lane's item not found error. The item must be entered with this exact UPC. If your scanner includes check digits, include check digits in Office. If your scanner omits check digits, omit them in Office. EAN-style barcodes cause the most problems here as the check digit is harder to identify.
 * Why does an item ring up with "w/ volume adjust" messages?
   * A volume price scheme may have been added accidentally. Look up the item on the price change page. In the Three for a Dollar section, change the Enabled setting to Disabled.
 * How do I put an item on sale?
@@ -67,7 +67,7 @@ This section addresses common scenarios and questions pertaining to items. The _
   * That needs a longer answer. 
 
 ## Vendors ##
-Vendors are the entities that the store purchases its items from. Vendors are also managed via Fannie's **Item Maintenance** menu. The vendor itself contains some optional fields for contact information as well as a field for shipping markup. If provided, this markup is used to calculate the effective, delivered cost of items from the vendor. The default shipping markup is zero.
+Vendors are the entities that the store purchases its items from. Vendors are also managed via Office's **Item Maintenance** menu. The vendor itself contains some optional fields for contact information as well as a field for shipping markup. If provided, this markup is used to calculate the effective, delivered cost of items from the vendor. The default shipping markup is zero.
 
 Vendors also contain a catalog of items. The vendor's catalog is not the same as the store's items. The store likely does not carry every single item in given a vendor's catalog and the store likely purchases items from more than one vendor. Items in a given vendor catalog are uniquely identified by **SKU** rather than **UPC** because a vendor may have multiple purchasing options for the same UPC (e.g., different case sizes). Vendor catalog UPCs should match the UPCs for items the store sells. For any given store item UPC, each vendor catalog item with the same UPC represent a purchasing option. The store item's vendor setting indicates which vendor is normally used for that item. Each vendor's catalog may also be assigned a set of vendor-specific departments distinct from the store's departments. These vendor-specific departments are used for setting vendor-specific margin targets.
 

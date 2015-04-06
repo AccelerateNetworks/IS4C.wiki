@@ -7,5 +7,5 @@
   * [[Git Practices]]
   * [[Coding Standards]]
   * [[Common Architecture]]
-  * [[Fannie Development]]
-  * [[POS Development]]
+  * [[Office Development]]
+  * [[Lane Development]]

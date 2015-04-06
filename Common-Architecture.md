@@ -1,15 +1,15 @@
-POS and Fannie have a fair number of similarities.
+Lane and Office have a fair number of similarities.
 
 ## Class Auto Loading
-Both rely on class auto loading: POS uses AutoLoader.php; Fannie uses FannieAPI.php. It is generally not necessary to include any other file. Always check whether the class exists before including one of these files. All other classes can simply be referenced as needed and they will be loaded on demand.
+Both rely on class auto loading: Lane uses AutoLoader.php; Office uses FannieAPI.php. It is generally not necessary to include any other file. Always check whether the class exists before including one of these files. All other classes can simply be referenced as needed and they will be loaded on demand.
 
 Both auto load classes provide a static method named **listModules**([string] $base_class [, [boolean] $include_base_class). This method will return an array of all known classes that inherit from the specified base class (the base class itself is excluded from the list by default). Specific search paths for specific base classes may be defined in those methods.
 
 ## Plugins
-In both POS and Fannie a **plugin** consists of a collection of classes. Classes within plugins will only be auto loaded if the plugin has been enabled. Plugins interact heavily with the auto loader's **listModules** method. Anywhere listModules is called is somewhere that a plugin can provide an alternate or supplementary class.
+In both Lane and Office a **plugin** consists of a collection of classes. Classes within plugins will only be auto loaded if the plugin has been enabled. Plugins interact heavily with the auto loader's **listModules** method. Anywhere listModules is called is somewhere that a plugin can provide an alternate or supplementary class.
 
 ## Creating Database Structures
-Both POS and Fannie use a base class named **BasicModel** to define tables and views. The BasicModel class has some command line functionality assist in writing and maintaining other model classes. To generate a new model, run:
+Both Lane and Office use a base class named **BasicModel** to define tables and views. The BasicModel class has some command line functionality assist in writing and maintaining other model classes. To generate a new model, run:
 ```
 php BasicModel.php --new TableName
 OR
@@ -64,7 +64,7 @@ If a method exists named 'hookAddColumnNAME' (where NAME is the name of the new 
 Every effort should be made to avoid creating SQL errors in code by changing the database. INSERTs are the most common problem. Using model classes to write records can simplify this otherwise manually checking whether a column exists can work too. Put a dated comment near this kind of code to give an indication when the schema changed. Posting issues before schema changes is encouraged both to give others warning as well as to see if multiple changes can be combined into one [ideally] seamless update.
 
 ### SQL Abstraction
-While no one is actively using anything other than MySQL (or MariaDB), both POS and Fannie rely on an abstraction layer class named SQLManager. This class provides functionality to transfer data between servers including in some cases servers using different variants of SQL. The class' methods are generally identical to the old MySQL API. The equivalent of mysql_query is SQLManager::query, equivalent of mysql_num_rows is SQLManager::num_rows, etc. SQLManager also provides helper methods for things like date and time functions that vary widely across SQL implementations.
+While no one is actively using anything other than MySQL (or MariaDB), both Lane and Office rely on an abstraction layer class named SQLManager. This class provides functionality to transfer data between servers including in some cases servers using different variants of SQL. The class' methods are generally identical to the old MySQL API. The equivalent of mysql_query is SQLManager::query, equivalent of mysql_num_rows is SQLManager::num_rows, etc. SQLManager also provides helper methods for things like date and time functions that vary widely across SQL implementations.
 
 All database calls should happen via SQLManager. There are no immediate plans to extend support to other databases but this approach has proven useful in bridging the mysql/mysqli/PDO situation and transition.
 

@@ -1,4 +1,4 @@
-As a framework Fannie imposes relatively few rules.
+As a framework Office imposes relatively few rules.
 
 ## One configuration ##
 The configuration file config.php lives at the root of fannie. All settings are stored in this file and all scripts can include it as needed
