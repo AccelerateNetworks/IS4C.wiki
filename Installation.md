@@ -123,26 +123,26 @@ CORE should work just fine without any special tuning but this section includes 
 
 ## Windows Notes
 Windows setup tends to be more annoying. You need a PHP binaries and Apache binaries that are compatible with each other and with an install Visual C runtime. These are usually listed as VC9, VC11, etc.
-* Apache binaries are found at [Apache Lounge](https://www.apachelounge.com/) rather than Apache's own site. The [Download](https://www.apachelounge.com/download/) page has links on the upper left for different VC versions. VC9 versions of Apache 2.2 have been used in production. Testing with Apache 2.4 should begin soon. You generally want the version with OpenSSL 0.9.8ze. This version has to match the PHP binary's version.
+* Apache binaries are found at [Apache Lounge](https://www.apachelounge.com/) rather than Apache's own site. The [Download](https://www.apachelounge.com/download/) page has links on the upper left for different VC versions. VC9 versions of Apache 2.2 have been used in production. Testing with Apache 2.4 should begin soon.
   * Installing Apache
     * Download from Apache Lounge and unzip the file. It should contain a directory named "Apache2" or "Apache24" depending which version you chose. Copy this directory to C:\ for simplest configuration.
     * Run cmd.exe as administrator and go to the bin directory (i.e., C:\Apache2\bin or C:\Apache24\bin)
     * Run "httpd.exe -k install" to add Apache as a Windows service
     * Run "net start Apache2.2" or "net start Apache2.4" to start the service
   * If errors occur, make sure you have the [VC9 Runtime](http://www.microsoft.com/en-us/download/details.aspx?id=29) installed.
-* PHP binaries are found at [windows.php.net](http://windows.php.net/download/). Again you need a matching VC version; you also need the thread-safe version. As of 25Feb2015, none of the latest versions work right (or at least not easily). The left-hand bar has an [archive](http://windows.php.net/downloads/releases/archives/) section with all the older version.
-  * In the archive view, each version has three versions: "nts" (not thread safe), "src" (source), and a third file without anything between the version number and compiler name. This third one is the correct, thread-safe binaries.
+* PHP binaries are found at [windows.php.net](http://windows.php.net/download/). Again you need a matching VC version; you also need the thread-safe version. You also want a PHP version compiled against the same version of OpenSSL as Apache. This is usually 0.9.8 or 1.1.0.
   * For PHP 5.3, every version I've tried up to the latest, 5.3.29 works fine.
-  * For PHP 5.4, versions <= 5.4.25 are alright. The very latest, 5.4.38, has trouble loading the php_curl.dll. I haven't had a chance to exhaustively check versions in between.
+  * For PHP 5.4, versions <= 5.4.25 are alright. Version 5.4.26 through 5.4.38 have trouble loading the php_curl extension. Copy the libssh2.dll included with PHP into Apache's bin directory.
   * Installing PHP
     * Download a PHP binary and unzip it. Rename this directory "PHP" and place it at C:\ (you don't *have* to put it there, but complex paths can cause problems later on)
     * Find your Apache config file (e.g., "C:\Apache2\conf\httpd.conf" or "C:\Apache24\conf\httpd.conf")
     * Find the "DirectoryIndex" line and add "index.php"
     * Add these lines to enable PHP:
-      * PHPIniDir "C:/PHP"
+      * PHPIniDir "C:/PHP5"
       * LoadModule php5_module "C:/PHP5/php5apache2_4.dll"
       * AddHandler application/x-httpd-php .php
     * Note: the LoadModule line should use php5apache2_2.dll with Apache 2.2 and php5apache2_4.dll with Apache 2.4.
-    * Go to C:\PHP and copy either php.ini-development or php.ini-production to php.ini. Make additional edits as needed.
+    * Go to C:\PHP5 and copy either php.ini-development or php.ini-production to php.ini. Make additional edits as needed.
     * Restart the Apache service (see above)
+    * You can install multiple versions of PHP side by side - e.g., C:\PHP5.3.29, C:\PHP5.4.38, C:\PHP5.5.23, etc. Just alter Apache's httpd.conf to point at a particular PHP version and restart the Apache service. This is the safest way to test new versions and roll back if needed. When installing a new version, you probably want to copy the php.ini file from the current version's directory to the new version's directory.
 * MySQL is much simpler. Just download the Windows installer and click next a lot. When the option comes up to include MySQL in the system PATH, choosing yes may be a good idea. I'm not sure if PHP's mysql extensions are statically or dynamically linked.
