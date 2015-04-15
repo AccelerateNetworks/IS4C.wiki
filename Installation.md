@@ -134,7 +134,7 @@ Windows setup tends to be more annoying. You need a PHP binaries and Apache bina
   * For PHP 5.3, every version I've tried up to the latest, 5.3.29 works fine.
   * For PHP 5.4, versions <= 5.4.25 are alright. Version 5.4.26 through 5.4.38 have trouble loading the php_curl extension. Copy the libssh2.dll included with PHP into Apache's bin directory.
   * Installing PHP
-    * Download a PHP binary and unzip it. Rename this directory "PHP" and place it at C:\ (you don't *have* to put it there, but complex paths can cause problems later on)
+    * Download a PHP binary, unzip it, and place it at C:\ (you don't *have* to put it there, but complex paths can cause problems later on)
     * Find your Apache config file (e.g., "C:\Apache2\conf\httpd.conf" or "C:\Apache24\conf\httpd.conf")
     * Find the "DirectoryIndex" line and add "index.php"
     * Add these lines to enable PHP:
