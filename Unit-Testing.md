@@ -4,6 +4,8 @@ Tests are located in the pos/is4c-nf/unit-tests/ and fannie/unit-tests/ director
 
 Examples of running tests:
 ```
+# cd to the IS4C project directory, e.g.:
+cd /var/www/IS4C
 phpunit --bootstrap pos/is4c-nf/unit-tests/bootstrap.php pos/is4c-nf/unit-tests/SearchTest.php
 phpunit --bootstrap fannie/unit-tests/bootstrap.php fannie/unit-tests/ItemsTest.php
 ```
