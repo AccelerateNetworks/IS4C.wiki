@@ -5,7 +5,7 @@ Tests are located in the pos/is4c-nf/unit-tests/ and fannie/unit-tests/ director
 Examples of running tests:
 ```
 phpunit --bootstrap pos/is4c-nf/unit-tests/bootstrap.php pos/is4c-nf/unit-tests/SearchTest.php
-phpunit --bootstrap fannie/unit-tets/bootstrap.php fannie/unit-tests/ItemsTest.php
+phpunit --bootstrap fannie/unit-tests/bootstrap.php fannie/unit-tests/ItemsTest.php
 ```
 
 ## Notable Tests
