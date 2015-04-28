@@ -90,3 +90,16 @@ The FanniePage class provides a javascript function for adding alerts dynamicall
 ```
 showBootstrapAlert('div#some-id', 'success', 'The operation succeeded');
 ```
+
+## Browser-Specific Issues ##
+**Chrome, tables, and input groups**
+Chrome makes odd content sizing choices with input groups in table cells. The input groups end up enormous and force all other inputs to ridiculous narrow sizes. Since input groups in CORE are almost always short numeric values, providing width hints is an OK compromise.
+```html
+<td class="col-sm-1">
+    <div class="input-group">
+        <span class="input-group-addon">$</span>
+        <input type="text" name="money-field" class="form-control price-field" />
+    </div>
+</td>
+```
+The **price-field** CSS class is provided by CORE rather than Bootstrap. This fixes the input at 5.5em which is appropriate for most numeric values and will still at least scale with browser font size choices. The **col-sm-1** CSS class is also necessary. If it's omitted, Chrome will size the input as requested but leave the table cell gigantic with tons of extra white space. On most screen sizes **col-sm-1** is actually too narrow. This seems to work by making the column as narrow as possible with the available CSS classes then letting the content force the column to expand to a more appropriate width.
