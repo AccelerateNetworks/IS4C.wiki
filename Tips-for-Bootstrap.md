@@ -98,7 +98,8 @@ Chrome makes odd content sizing choices with input groups in table cells. The in
 <td class="col-sm-1">
     <div class="input-group">
         <span class="input-group-addon">$</span>
-        <input type="text" name="money-field" class="form-control price-field" />
+        <input type="text" name="money-field" 
+            class="form-control price-field" />
     </div>
 </td>
 ```
