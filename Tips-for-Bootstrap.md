@@ -93,7 +93,7 @@ showBootstrapAlert('div#some-id', 'success', 'The operation succeeded');
 
 ## Browser-Specific Issues ##
 **Chrome, tables, and input groups**
-Chrome makes odd content sizing choices with input groups in table cells. The input groups end up enormous and force all other inputs to ridiculous narrow sizes. Since input groups in CORE are almost always short numeric values, providing width hints is an OK compromise.
+Chrome makes odd content sizing choices with input groups in table cells. The input groups end up enormous and force all other inputs to ridiculous narrow sizes [Example](https://github.com/CORE-POS/IS4C/issues/498). Since input groups in CORE are almost always short numeric values, providing width hints is an OK compromise.
 ```html
 <td class="col-sm-1">
     <div class="input-group">
