@@ -20,6 +20,7 @@ reporting and data management.
 ## Documentation
 * [[Installation]] 
 * [[User Documentation]]
+* [[Admin Documentation]]
 * [[Developer Documentation]]
 
 ## Resources
