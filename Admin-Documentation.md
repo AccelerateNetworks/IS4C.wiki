@@ -1,0 +1,6 @@
+This section discusses configuration, maintenance, and other information about the overall system.
+
+* [[System Architecture]] - where is data stored and how does data move through the system
+* [[Configuration]] - where is configuration information stored and how is it edited
+* [[Scheduled Tasks]] - routine tasks that should almost always be enabled
+* [[Updating CORE]] - how to update CORE itself
