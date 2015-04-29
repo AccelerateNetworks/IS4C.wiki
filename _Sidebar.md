@@ -3,6 +3,7 @@
 * [[User Documentation]]
   * [[Using Office]]
   * [[Using Lane]]
+* [[Admin Documentation]]
 * [[Developer Documentation]]
   * [[Git Practices]]
   * [[Coding Standards]]
