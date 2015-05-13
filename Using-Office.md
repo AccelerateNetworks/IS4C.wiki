@@ -5,4 +5,5 @@
 * [[Managing Members]]
 * [[Managing Tax Rates]]
 * [[Managing Tenders]]
+* [[Running Reports]]
 * [[Synchronizing Data]]
