@@ -1,6 +1,7 @@
 * [[Managing Cashiers]]
 * [[Managing Items]]
   * [[Products and Vendors]]
+  * [[Importing Vendor Catalogs]]
   * [[Margin Based Pricing]]
 * [[Sales Batches]]
 * [[Managing Members]]
