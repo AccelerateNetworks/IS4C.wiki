@@ -9,11 +9,13 @@ The minimum required fields for import are:
 * UPC
 * Description
 * Unit Cost (Reg) **or** Case Cost (Reg) and Case Qty
+
 Optionally there are also fields for
 * Brand (if omitted, brand is entered as the vendor's name)
 * Unit Size (if omitted, blank)
 * Unit Cost (Sale) **or** Case Cost (Sale) (if omitted, zero)
 * Vendor Department (if omitted, one)
+
 Use either unit costs or case costs but not both. The (Sale) columns are for temporary price reductions where as the (Reg) columns are for the vendor's normal pricing. Many vendors will only have regular pricing. UPCs may include spaces and dashes. If UPCs include check digits, be sure to indicate whether or not they should be removed.
 
 When the columns have been specified, proceed with the import. Importing very large catalogs may take several minutes.
