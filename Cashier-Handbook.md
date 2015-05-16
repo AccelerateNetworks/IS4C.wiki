@@ -1,0 +1,23 @@
+- Sign In / Sign Out / Lock
+- The Lane Interface
+  - Input Box
+  - Online / Standalone
+  - Date & Time
+  - Scale Box
+    - ? ? . ? ?
+    - err -0
+  - Terminal State Notifier
+  - Member Info (Blueline)
+  - The Transaction List
+  - Footer Boxes
+    - Could Have Saved / You Saved
+    - % Discount
+    - Special
+    - Foodstamp Total
+    - Amount Due
+- Scanning / Item Entry
+  - Price Check
+  - Manually Entering Items
+    - `1.23``@``[PLU]``[ENTER]`
+    - `52``TARE``[ENTER]` `[PLU]``[ENTER]`
+  - Price Overrides
