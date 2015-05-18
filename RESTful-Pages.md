@@ -24,4 +24,21 @@ A regular ```GET Page.php``` request would be handled by the first route. A ```G
 ### Handling Routes
 Each route is handled by one or two class methods. The method names must follow convention so that the routing system can locate the appropriate method(s) for a given route. The first method called is a **handler** method. Following the example from above, the handler methods should be named ```get_handler```, ```get_id_handler```, ```get_id_name_handler```, and ```post_handler```. The handler method must return true or false. It is similar to FanniePage::preprocess() or BasicPage::preprocess().
 
-The second method is called a **view** method. The view method follows a similar naming convention and the example view methods would be ```get_view```, ```get_id_view```, ```get_id_name_view``` and ```post_view```. The view method is called if the handler method returns true **or** is the handler method is omitted entirely. A route that does not have a handler or view method will result in an error (HTTP 400 - Bad Request).
+The second method is a **view** method. The view method follows a similar naming convention and the example view methods would be ```get_view```, ```get_id_view```, ```get_id_name_view``` and ```post_view```. The view method is called if the handler method returns true **or** is the handler method is omitted entirely. A route that does not have a handler or view method will result in an error (HTTP 400 - Bad Request).
+
+### Other Notes
+When routes include parameters, an instance variable of the same name and value is created automatically. If the request is ```GET Page.php?id=1``` then you can expect ```$this->id = 1```.
+
+FannieRESTfulPage defines several common routes by default. Pages do not need to implement them all - in fact, most do not - but the following routes are available "out of the box":
+```
+get
+get<id>
+post
+post<id>
+put
+put<id>
+delete
+delete<id>
+```
+
+The PUT and DELETE methods can be simulated using the special query parameter **_method**. A request ```GET Page.php?id=1&_method=PUT``` will be treated as a PUT request and match route ```put<id>```. This hack is partially borrowed from Rails. CORE's use of parameters in routes rather than stricly URLs makes using PUT and DELETE correctly difficult.
