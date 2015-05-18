@@ -8,3 +8,4 @@ This is a collection of other Office developer topics:
 * [[Office Scheduled Tasks]]
 * [[Tips for Bootstrap]]
 * [[Office Schema Management]]
+* [[RESTful Pages]]
