@@ -24,7 +24,7 @@ Buyers can view a list of all pending orders. Orders can be filtered by super de
 
 Statuses are not currently configurable. The two New statuses must exist to support the "call to confirm" selection. Called/waiting ties into automatic closing (see Miscellaneous below). The others could be configured or edited without much issue.
 
-Initial back end processing involves converting any Notes to actual items and/or verifying pricing on entered items, contacting customers as needed, and placing orders with vendors. When items arrive, an employee must Print Tags. Tags are a quarter sheet of paper size with basic order info and a scannable barcode. An order with both status=Arrived and printed=yes is ready for pick up.
+Initial back end processing involves converting any Notes to actual items and/or verifying pricing on entered items, contacting customers as needed, and placing orders with vendors. When items arrive, an employee must Print Tags. Tags are a quarter sheet of paper size with basic order info and a scannable barcode. Tags are taped to items to assist cashiers in ringing them up as well as the employees who need to locate items in back stock and bring them to the front end. An order with both status=Arrived and printed=yes is ready for pick up.
 
 ### Pricing Rules
 This whole section should be considered WFC specific.
