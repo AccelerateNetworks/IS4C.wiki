@@ -41,7 +41,7 @@ Orders can be cloned, but there's currently no mechanism for an automatically re
 
 On orders with more than one item, individual items can be split into separate orders. This often happens if items on a single order belong to different buyers, or if items on a single order have different supplier availability.
 
-Items will shift from pending orders to completed orders over night but only if the clerk scans the order tag. An order is not considered closed until all its items have been picked up. An order with multiple items can sometimes appear simultaneously in both pending and closed orders with some line items on each.
+Items will shift from pending orders to completed orders over night but only if the clerk scans the order tag. An order is not considered completely closed until all its items have been picked up. An order with multiple items can sometimes appear simultaneously in both pending and closed orders with some line items on each.
 
 Orders with status Called/waiting will automatically close after 30 days. Pending orders with *any* status will automatically close after 90 days.
 
