@@ -28,7 +28,7 @@ Initial back end processing involves converting any Notes to actual items and/or
 
 ### Pricing Rules
 This whole section should be considered WFC specific.
-* If an item is one sale for everyone, members and non-members both pay sale price times case size.
+* If an item is on sale for everyone, members and non-members both pay sale price times case size.
   * Exception: does not apply to close out sales on items that are being discontinued.
 * If an item is on a member-only sale, members pay sale price times case size.
 * For all non-sale items, non-members simply by regular price times case size. Members get 15% off.
