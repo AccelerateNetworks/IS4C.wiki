@@ -7,7 +7,7 @@ An order must include one or more items. An item entry is taken as a "case" alth
 * By entering a UPC or vendor SKU. Items in vendor catalogs but *not* normally stocked may be ordered this way.
   * HABA items always prompt for a quantity because case sizes are often very small. *This needs to be configurable*.
 * By entering a non-numeric UPC. The user will be prompted to choose a department. This option is rarely used.
-* By entering a Note in the larger input field.
+* By entering a Note in the larger input field describing what the customer wants.
 
 The order must include a POS department number somewhere. This can be one of the line-item entries, or the department selection adjacent to the Note field. Categorizing the order ensures some particular person is responsible for it on the back end.
 
