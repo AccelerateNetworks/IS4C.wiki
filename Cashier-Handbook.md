@@ -21,3 +21,4 @@
     - `1.23``@``[PLU]``[ENTER]`
     - `52``TARE``[ENTER]` `[PLU]``[ENTER]`
   - Price Overrides
+- Troubleshooting Issues
