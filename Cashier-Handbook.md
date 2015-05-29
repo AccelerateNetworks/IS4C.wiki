@@ -4,7 +4,7 @@
 - There are 2 levels of permissions for all register functions.
   - __Cashier__ logins are allowed to do basic cashiering functions such as ring in items and accept tenders
   - __Manager__ logins are required for any operation that is designated as admin-only.  These functions are configurable via the Lane Installer Interface and may include cancels, suspend/resumes, printing of tender reports, issuing refunds, applying line-item discounts, or voiding above a specified dollar amount.
-- __Training Mode__ may be used for training/testing purposes.  The POS _will_ record activity under training mode _however_ __all__ transactions rung under training mode will be ignored by __ALL__ reports, and tender reports.  Additionally, Attempts made to authorize payment cards while signed into training mode will result in an error.
+- __Training Mode__ may be used for training/testing purposes.  The POS _will_ record activity under training mode _however_ all transactions rung under training mode will be ignored by ALL reports, and tender reports.  Additionally, Attempts made to authorize payment cards while signed into training mode will result in an error.
   - To access training mode sign in using the password __9999__
   - Please Note: The CASHIER will display "Training Mode" and the top of the screen will display a red bar indicating that the lane is logged in to training mode.  This is a visual alert to cashiers to prevent accidentally ringing out actual customers while logged into training mode.
 ![](http://docs.core-pos.com/i/Lane_training-mode.png)
@@ -32,18 +32,23 @@
 - __Cashier__ displays the name of the currently logged in cashier.  This is the cashier who will be associated with any transactions being rung through the register.
 
 #### The Transaction List
+![](http://docs.core-pos.com/i/Lane_transaction-list_letters.png)
 - Letter codes
-  - F = Foodstampable
-  - T = Taxable
-  - VD = Voided
-  - R = Refunded
+  - __F__ = Foodstampable
+  - __T__ = Taxable
+  - __VD__ = Voided
+  - __R__ = Refunded
 
 #### Footer Boxes
-  - Could Have Saved / You Saved
-  - % Discount
-  - Special
-  - Foodstamp Total
-  - Amount Due
+The footerboxes are configurable and can vary from store to store, but these are the default footerboxes and what they indicate:
+![](http://docs.core-pos.com/i/Lane_footerboxes.png)
+- __Could Have Saved / You Saved__ displays the total savings to the shopper from sale items, discounts, manufacturers coupons, etc.  "Could have saved" applies to member-only sale item purchased by a non-member, i.e. "If you were a member you could have saved $X.XX"
+- __XX% Discount__ Lies dormant until member number has been entered or a transaction-wide discount has been applied, at which point it updates to display the percentage of the transaction-wide discount and the dollar amount
+- __Mbr Special__ total savings from member-only sales
+- __Special__ total savings from everyone sales
+- __Amount Due__ displays the running total for the entire transaction.  Can alternately display the Foodstampable subtotal.
+Available via CORE Plugin
+- __Foodstamp Total__ displays a running Foodstampable subtotal, without having to hit `EBT SUBTOTAL`.
 
 ### Scanning / Item Entry
 - Price Check
@@ -53,11 +58,15 @@
 - Price Overrides
 
 ### Troubleshooting Issues
-- Printer - 
-- Scannerscale
+- __Printer__
+  - Is it out of paper?
+  - Is the paper roll seated properly?
+  - Are there any red or flashing lights on the front of the printer?
+  - Is the "slip light" on?
+- __Scannerscale__
   - ? ? . ? ?
   - err -0
-- PIN Pads - PIN Pads have 2 options for resetting in the event of a freeze or other inoperable behavior.
+- __PIN Pads__ - PIN Pads have 2 options for resetting in the event of a freeze or other inoperable behavior.
   - __Reset Terminal (Quick)__ will cause the terminal to reset itself.  This is the same reset that occurs after a transaction closes out.
   - __Reboot Terminal (Slow)__ will cause the terminal to completely reboot.  This will result in a hardware beep, and a delay, before the terminal returns to the ready state and again displays "Swipe Now" on screen.
 ![](http://docs.core-pos.com/i/Lane_Card-Menu.png)
