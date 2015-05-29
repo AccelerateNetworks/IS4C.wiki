@@ -50,36 +50,8 @@ pos_row_id               |BIGINT UNSIGNED|Indexed
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
 trans_num                |VARCHAR(25)    |
 
-View: dlog
-
-Columns:
-    tdate datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department int
-    quantity double
-    unitPrice dbms currency
-    total dbms currency
-    tax int
-    foodstamp int
-    ItemQtty double
-    memType int
-    staff int
-    numflag int
-    charflag int
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-    trans_num varchar
-
 Depends on:
-    dtransactions (table)
+* dtransactions (table)
 
 Use:
 This view presents simplified access to
@@ -128,51 +100,6 @@ card_no                  |INT            |Indexed
 trans_id                 |INT            |
 pos_row_id               |BIGINT UNSIGNED|Indexed 
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
-
-Table: dtransactions
-
-Columns:
-    datetime datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    description varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department smallint
-    quantity double
-    scale tinyint
-    cost currency
-    unitPrice currency
-    total currency
-    regPrice currency
-    tax smallint
-    foodstamp tinyint
-    discount currency
-    memDiscount currency
-    discounttable tinyint
-    discounttype tinyint
-    voided tinyint
-    percentDiscount tinyint
-    ItemQtty double
-    volDiscType tinyint
-    volume tinyint
-    VolSpecial currency
-    mixMatch varchar
-    matched smallint
-    memType tinyint
-    staff tinyint
-    numflag int
-    charflag varchar
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-
-Depends on:
-    none
 
 Use:
 This is IT CORE's transaction log. A rather important table.
@@ -375,36 +302,8 @@ pos_row_id               |BIGINT UNSIGNED|Indexed
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
 trans_num                |VARCHAR(25)    |
 
-View: dlog
-
-Columns:
-    tdate datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department int
-    quantity double
-    unitPrice dbms currency
-    total dbms currency
-    tax int
-    foodstamp int
-    ItemQtty double
-    memType int
-    staff int
-    numflag int
-    charflag int
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-    trans_num varchar
-
 Depends on:
-    dtransactions (table)
+* dtransactions (table)
 
 Use:
 This view presents simplified access to
@@ -424,22 +323,9 @@ percentageStoreSales     |DECIMAL(10,5)  |
 percentageSuperDeptSales |DECIMAL(10,5)  |
 percentageDeptSales      |DECIMAL(10,5)  |
 
-Table: productSummaryLastQuarter
-
-Columns:
-    productSummaryLastQuarterID int
-    upc varchar
-    qtyThisWeek
-    totalThisWeek
-    qtyLastQuarter
-    totalLastQuarter
-    percentageStoreSales
-    percentageSuperDeptSales
-    percentageDeptSales
-
 Depends on:
-    productWeeklyLastQuarter
-    weeksLastQuarter
+* productWeeklyLastQuarter
+* weeksLastQuarter
 
 Use:
 Provides per-item sales for the previous quarter.
@@ -471,20 +357,6 @@ percentageStoreSales     |DECIMAL(10,5)  |
 percentageSuperDeptSales |DECIMAL(10,5)  |
 percentageDeptSales      |DECIMAL(10,5)  |
 
-Table: productWeeklyLastQuarter
-
-Columns:
-    productWeeklyLastQuarterID int
-    upc varchar
-    quantity double
-    total double
-    percentageStoreSales
-    percentageSuperDeptSales
-    percentageDeptSales
-
-Depends on:
-    none
-
 Use:
 Per-item sales numbers for a given week. As always,
 quantity is the number of items sold and total is
@@ -503,16 +375,6 @@ hash_key                 |VARCHAR(32)    |PK
 report_data              |TEXT           |
 expires                  |DATETIME       |
 
-Table: reportDataCache
-
-Columns:
-    hash_key varchar
-    report_data text
-    expires datetime
-
-Depends on:
-    none
-
 Use:
 Caches reporting datasets
         
@@ -522,16 +384,6 @@ Name                     |Type           |Info
 weekLastQuarterID        |INT            |PK Increment 
 weekStart                |DATETIME       |
 weekEnd                  |DATETIME       |
-
-Table: weeksLastQuarter
-
-Columns:
-    weekLastQuarterID int
-    weekStart datetime
-    weekEnd datetime
-
-Depends on:
-    none
 
 Use:
 Keep track of weeks in the last quarter.

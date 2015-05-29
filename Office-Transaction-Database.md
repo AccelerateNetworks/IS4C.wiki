@@ -52,22 +52,6 @@ lastMonthCharges         |MONEY          |
 lastMonthPayments        |MONEY          |
 lastMonthBalance         |MONEY          |
 
-Table: AR_EOM_Summary
-
-Columns:
-    card_no int
-    memName varchar
-    priorBalance money
-    threeMonthCharges money
-    threeMonthPayments money
-    threeMonthBalance money
-    twoMonthCharges money
-    twoMonthPayments money
-    twoMonthBalance money
-    lastMonthCharges money
-    lastMonthPayments money
-    lastMonthBalance money
-
 Use:
 List of customer start/end AR balances
 over past few months
@@ -87,21 +71,6 @@ trans_no                 |INT            |
 trans_id                 |INT            |
 filetype                 |CHAR(3)        |
 filecontents             |BLOB           |
-
-Table: CapturedSignature
-
-Columns:
-    capturedSignatureID int
-    tdate datetime
-    emp_no int
-    register_no int
-    trans_no int
-    trans_id int
-    filetype varchar
-    filecontents binary data
-
-Depends on:
-    none
 
 Use:
 This table contains digital images of customer signatures.
@@ -126,28 +95,12 @@ rings                    |INT            |
 Cancels                  |INT            |
 card_no                  |INT            |
 
-Table: CashPerformDay
-
-Columns:
-    proc_date datetime
-    emp_no int
-    trans_num char
-    startTime datetime
-    endTime datetime
-    transInterval int
-    items int
-    rings int
-    cancels int
-    card_no int
-
-Depends on:
-    none
-
 Use:
 Stores cashier performance metrics to
 speed up reporting. 
         
 ### CcReceiptView
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 tranType                 |VARCHAR(255)   |
@@ -167,14 +120,10 @@ transID                  |INT            |
 datetime                 |DATETIME       |
 sortorder                |INT            |
 
-View: ccReceiptView
-
-Columns:
-
 Depends on:
-    efsnetRequest
-    efsnetResponse
-    efsnetRequestMod
+* efsnetRequest
+* efsnetResponse
+* efsnetRequestMod
 
 Use:
 View of transaction timing to generate
@@ -221,14 +170,8 @@ charflag                 |VARCHAR(2)     |Default=''
 card_no                  |INT            |Indexed 
 trans_id                 |INT            |
 
-Table: CompleteSpecialOrder
-
-Columns:
-    order_id int
-    dtransactions columns
-
 Depends on:
-    PendingSpecialOrder
+* PendingSpecialOrder
 
 Use:
 This table is for a work-in-progress special
@@ -275,45 +218,6 @@ xBalance                 |VARCHAR(8)     |
 xToken                   |VARCHAR(64)    |
 xProcessorRef            |VARCHAR(24)    |
 xAcquirerRef             |VARCHAR(100)   |
-
-Table: PaycardTransaction
-
-Columns:
-    paycardTransactionID int
-    dateID int
-    empNo int
-    registerNo int
-    transNo int
-    transID int
-    previousPaycardTransactionID int
-    processor varchar
-    refNum varchar
-    live tinyint
-    cardType varchar
-    transType varchar
-    amount double
-    PAN varchar
-    issuer varchar
-    name varchar
-    manual tinyint
-    requestDatetime datetime
-    responseDatetime datetime
-    seconds float
-    commErr int
-    httpCode int
-    validResponse tinyint
-    xResultCode varchar
-    xApprovalNumber varchar
-    xResponseCode varchar
-    xResultMessage varchar
-    xTransactionID varchar
-    xBalance varchar
-    xToken varchar
-    xProcessorRef varchar
-    xAcquirerRef varchar
-
-Depends on:
-    none
 
 Use:
 This table records information about integrated
@@ -435,15 +339,6 @@ charflag                 |VARCHAR(2)     |Default=''
 card_no                  |INT            |Indexed 
 trans_id                 |INT            |
 
-Table: PendingSpecialOrder
-
-Columns:
-    order_id int
-    dtransactions columns
-
-Depends on:
-    none
-
 Use:
 This table is for a work-in-progress special
 order tracking system. Conceptually, it will
@@ -461,12 +356,6 @@ Name                     |Type           |Info
 dept_ID                  |INT            |PK 
 map_to                   |INT            |PK 
 
-Table: SpecialOrderDeptMap
-
-Columns:
-    dept_ID int
-    map_to int
-
 Optional table for mapping product departments
 to alternate departments. Essentially, put
 entries into historic "special order" departments
@@ -480,17 +369,8 @@ entry_type               |VARCHAR(20)    |
 entry_date               |DATETIME       |
 entry_value              |TEXT           |
 
-Table: SpecialOrderHistory
-
-Columns:
-    specialOrderHistoryID int
-    order_id int
-    entry_type varchar
-    entry_date datetime
-    entry_value text
-
 Depends on:
-    PendingSpecialOrder
+* PendingSpecialOrder
 
 Use:
 This table is for a work-in-progress special
@@ -520,29 +400,12 @@ phone                    |VARCHAR(30)    |
 altPhone                 |VARCHAR(30)    |
 email                    |VARCHAR(50)    |
 
-Table: SpecialOrders
-
-Columns:
-    specialOrderID int (auto increment)
-    statusFlag int
-    subStatus int
-    notes text
-    noteSuperID int
-    firstName varchar
-    lastName varchar
-    street varchar
-    city varchar
-    state varchar
-    zip varchar
-    phone varchar
-    altPhone varchar
-    email varchar
-
 This table just exists as an accumulator
 so that IDs in PendingSpecialOrder and
 CompletedSpecialOrder never conflict
         
 ### TenderTapeGeneric
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 tdate                    |DATETIME       |
@@ -552,18 +415,8 @@ trans_no                 |INT            |
 trans_subtype            |VARCHAR(2)     |
 tender                   |MONEY          |
 
-View: TenderTapeGeneric
-
-Columns:
-    tdate datetime
-    emp_no int
-    register_no int
-    trans_no int
-    trans_subtype (calculated)
-    total (calculated)
-
 Depends on:
-    dlog (view)
+* dlog (view)
 
 Use:
 This view lists all a cashier's 
@@ -587,22 +440,13 @@ payments                 |MONEY          |Default=0
 tdate                    |DATETIME       |
 trans_num                |VARCHAR(50)    |
 
-Table: ar_history
-
-Columns:
-    card_no int
-    charges dbms currency
-    payments dbms currency
-    tdate datetime
-    trans_num varchar
-
 Depends on:
-    transarchive (table), i.e. dlog_15 (table)
-    was: dlog (view)
+* transarchive (table), i.e. dlog_15 (table)
+* was: dlog (view)
 
 Depended on by:
-  table ar_history_backup and its descendents
-  view ar_history_sum and its descendents
+* table ar_history_backup and its descendents
+* view ar_history_sum and its descendents
 
 Use:
   This table stores charges and payments on
@@ -624,21 +468,12 @@ payments                 |MONEY          |Default=0
 tdate                    |DATETIME       |
 trans_num                |VARCHAR(50)    |
 
-Table: ar_history_backup
-
-Columns:
-    card_no int
-    charges dbms currency
-    payments dbms currency
-    tdate datetime
-    trans_num varchar
-
 Depends on:
-    dlog (view)
-    ar_history (table)
+* dlog (view)
+* ar_history (table)
 
 Depended on by:
-Table AR_EOM_Summary
+* Table AR_EOM_Summary
 
 Use:
 Stores an extra copy of ar_history
@@ -655,22 +490,15 @@ charges                  |MONEY          |
 payments                 |MONEY          |
 balance                  |MONEY          |
 
-Table: ar_history_sum
-
-Columns:
-    card_no int
-    charges dbms currency
-    payments dbms currency
-    balance dbms currency
-
 Depends on:
-    ar_history (table)
+* ar_history (table)
 
 Use:
   Summary of all charges and payments per customer
   (One row per customer.)
         
 ### ar_history_today
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -679,18 +507,9 @@ payments                 |MONEY          |
 tdate                    |DATETIME       |
 trans_num                |VARCHAR(50)    |
 
-View: ar_history_today
-
-Columns:
-    card_no int
-    Charges dbms currency
-    Payments dbms currency
-    tdate datetime
-    trans_num varchar
-
 Depends on:
-    dlog (view)
-    AR departments in Fannie config.
+* dlog (view)
+* AR departments in Fannie config.
 
 Use:
   In-store charge account activity summary for
@@ -699,6 +518,7 @@ Use:
    for a "live" view of account status
         
 ### ar_history_today_sum
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -706,22 +526,15 @@ charges                  |MONEY          |
 payments                 |MONEY          |
 balance                  |MONEY          |
 
-View: ar_history_today_sum
-
-Columns:
-    card_no int
-    charges dbms currency
-    payments dbms currency
-    balance dbms currency
-
 Depends on:
-    dlog (view)
+* dlog (view)
 
 Use:
 Total charges and payments for the current day
 by member number
         
 ### ar_live_balance
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |PK 
@@ -730,19 +543,10 @@ totpayments              |MONEY          |
 balance                  |MONEY          |
 mark                     |TINYINT        |
 
-View: ar_live_balance
-
-Columns:
-    card_no int
-    totcharges (calculated)
-    totpayments (calculated)
-    balance (calculated)
-    mark (calculated)
-
 Depends on:
-    core_op.custdata (table)
-    ar_history_sum (table)
-    ar_history_today_sum (view)
+* core_op.custdata (table)
+* ar_history_sum (table)
+* ar_history_today_sum (view)
 
 Use:
 This view lists real-time store charge
@@ -793,36 +597,8 @@ pos_row_id               |BIGINT UNSIGNED|Indexed
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
 trans_num                |VARCHAR(25)    |
 
-View: dlog
-
-Columns:
-    tdate datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department int
-    quantity double
-    unitPrice dbms currency
-    total dbms currency
-    tax int
-    foodstamp int
-    ItemQtty double
-    memType int
-    staff int
-    numflag int
-    charflag int
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-    trans_num varchar
-
 Depends on:
-    dtransactions (table)
+* dtransactions (table)
 
 Use:
 This view presents simplified access to
@@ -873,32 +649,8 @@ pos_row_id               |BIGINT UNSIGNED|Indexed
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
 trans_num                |VARCHAR(25)    |
 
-Table: dlog_15
-
-Columns:
-    tdate datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department int
-    quantity double
-    unitPrice dbms currency
-    total dbms currency
-    tax int
-    foodstamp int
-    ItemQtty double
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-    trans_num
-
 Depends on:
-    dlog_90_view (view)
+* dlog_90_view (view)
 
 Use:
 This is just a look-up table. It contains the
@@ -953,32 +705,8 @@ pos_row_id               |BIGINT UNSIGNED|Indexed
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
 trans_num                |VARCHAR(25)    |
 
-View: dlog_90_view
-
-Columns:
-    tdate datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department int
-    quantity double
-    unitPrice dbms currency
-    total dbms currency
-    tax int
-    foodstamp int
-    ItemQtty double
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-    trans_num varchar
-
 Depends on:
-    transarchive (table)
+* transarchive (table)
 
 Use:
 This view applies the same restrictions
@@ -1032,51 +760,6 @@ card_no                  |INT            |Indexed
 trans_id                 |INT            |
 pos_row_id               |BIGINT UNSIGNED|Indexed 
 store_row_id             |BIGINT UNSIGNED|Indexed Increment 
-
-Table: dtransactions
-
-Columns:
-    datetime datetime
-    register_no int
-    emp_no int
-    trans_no int
-    upc varchar
-    description varchar
-    trans_type varchar
-    trans_subtype varchar
-    trans_status varchar
-    department smallint
-    quantity double
-    scale tinyint
-    cost currency
-    unitPrice currency
-    total currency
-    regPrice currency
-    tax smallint
-    foodstamp tinyint
-    discount currency
-    memDiscount currency
-    discounttable tinyint
-    discounttype tinyint
-    voided tinyint
-    percentDiscount tinyint
-    ItemQtty double
-    volDiscType tinyint
-    volume tinyint
-    VolSpecial currency
-    mixMatch varchar
-    matched smallint
-    memType tinyint
-    staff tinyint
-    numflag int
-    charflag varchar
-    card_no int
-    trans_id int
-    pos_row_id int
-    store_row_id int
-
-Depends on:
-    none
 
 Use:
 This is IT CORE's transaction log. A rather important table.
@@ -1258,32 +941,6 @@ sentTr1                  |TINYINT        |
 sentTr2                  |TINYINT        |
 efsnetRequestID          |INT            |Indexed 
 
-Table: efsnetRequest
-
-Columns:
-    date int
-    cashierNo int
-    laneNo int
-    transNo int
-    transID int
-    datetime datetime
-    refNum varchar
-    live tinyint
-    mode varchar
-    amount double
-    PAN varchar
-    issuer varchar
-    name varchar
-    manual tinyint
-    sentPAN tinyint
-    sentExp tinyint
-    sentTr1 tinyint
-    sentTr2 tinyint 
-    efsnetRequestID int
-
-Depends on:
-    none
-
 Use:
 This table logs information that is
 sent to a credit-card payment gateway.
@@ -1342,30 +999,8 @@ xResponseCode            |VARCHAR(4)     |
 xResultCode              |VARCHAR(8)     |
 xResultMessage           |VARCHAR(100)   |
 
-Table: efsnetRequestMod
-
-Columns:
-    date int
-    cashierNo int
-    laneNo int
-    transNo int
-    transID int
-    datetime datetime
-    origRefNum varchar
-    origAmount double
-    origTransactionID varchar
-    mode varchar
-    altRoute tinyint
-    seconds float
-    commErr int
-    httpCode int
-    validResponse smallint
-    xResponseCode varchar
-    xResultCode varchar
-    xResultMessage varchar
-
 Depends on:
-    efsnetRequest (table)
+* efsnetRequest (table)
 
 Use:
 This table logs information that is
@@ -1417,29 +1052,8 @@ xTransactionID           |VARCHAR(12)    |
 xApprovalNumber          |VARCHAR(20)    |
 efsnetRequestID          |INT            |Indexed 
 
-Table: efsnetResponse
-
-Columns:
-    date int
-    cashierNo int
-    laneNo int
-    transNo int
-    transID int
-    datetime datetime
-    refNum varchar
-    seconds float
-    commErr int
-    httpCode int
-    validResponse smallint
-    xResponseCode varchar
-    xResultCode varchar
-    xResultMessage varchar
-    xTransactionID varchar
-    xApprovalNumber varchar
-    efsnetRequestID int
-
 Depends on:
-    efsnetRequest (table)
+* efsnetRequest (table)
 
 Use:
 This table logs information that is
@@ -1473,18 +1087,9 @@ token                    |VARCHAR(100)   |PK
 processData              |VARCHAR(255)   |
 acqRefData               |VARCHAR(255)   |
 
-Table: efsnetTokens
-
-Columns:
-    expireDay datetime
-    refNum varchar
-    token varchar
-    processData varchar
-    acqRefData
-
 Depends on:
-    efsnetRequest (table)
-    efsnetResponse (table)
+* efsnetRequest (table)
+* efsnetResponse (table)
 
 Use:
 This table logs tokens used for modifying
@@ -1509,65 +1114,47 @@ payments                 |MONEY          |
 startdate                |DATETIME       |
 mostRecent               |DATETIME       |
 
-Table: equity_history_sum
-
-Columns:
-    card_no int
-    payments dbms currency
-    startdate datetime
-
 Depends on:
-    stockpurchases (table)
+* stockpurchases (table)
 
 Use:
   Summary of all equity transactions
   (One row per customer.)
         
 ### equity_live_balance
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 memnum                   |INT            |PK 
 payments                 |MONEY          |
 startdate                |DATETIME       |
 
-View: equity_live_balance
-
-Columns:
-    memnum int
-    payments (calculated)
-    startdate datetime
-
 Depends on:
-    core_op.meminfo (table)
-    equit_history_sum (table)
-    stockSum_today (view)
+* core_op.meminfo (table)
+* equity_history_sum (table)
+* stockSum_today (view)
 
 Use:
 This view lists real-time equity
 balances by membership
         
 ### houseCouponThisMonth
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
 upc                      |VARCHAR(13)    |
 quantity                 |FLOAT          |
 
-View: houseCouponThisMonth
-
-Columns:
-    card_no  int
-    upc  varchar
-    quantity float
-
 Depends on:
-    dlog (view)
-    dlog_90_view (view)
+* dlog (view)
+* dlog_90_view (view)
 
 Use:
 List of custom coupons redeemed, per member
         
 ### memChargeBalance
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 CardNo                   |INT            |
@@ -1575,17 +1162,9 @@ availBal                 |MONEY          |
 balance                  |MONEY          |
 mark                     |INT            |
 
-View: memChargeBalance
-
-Columns:
-    CardNo int
-    availBal (calculated) 
-    balance (calculated)
-    mark (calculated)
-
 Depends on:
-    core_op.custdata (table)
-    ar_live_balance (view of t.dtransactions -> .v.dlog)
+* core_op.custdata (table)
+* ar_live_balance (view of t.dtransactions -> .v.dlog)
 
 Use:
 This view lists real-time store charge
@@ -1595,21 +1174,15 @@ This view gets pushed to the lanes as a table
 The "mark" column indicates an account
         
 ### stockSumToday
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
 totPayments              |MONEY          |
 startdate                |DATETIME       |
 
-View: stockSumToday
-
-Columns:
-    card_no int
-    totPayments (calculated)
-    startdate datetime
-
 Depends on:
-    dlog (view)
+* dlog (view)
 
 Use:
 This view lists equity activity
@@ -1628,17 +1201,8 @@ tdate                    |DATETIME       |
 trans_num                |VARCHAR(50)    |
 dept                     |INT            |
 
-Table: stockpurchases
-
-Columns:
-    card_no int
-    stockPurchase dbms currency
-    tdate datetime
-    trans_num varchar
-    dept int
-
 Depends on:
-    dlog (table)
+* dlog (table)
 
 Use:
 This table equity related transaction info.
@@ -1687,13 +1251,8 @@ charflag                 |VARCHAR(2)     |Default=''
 card_no                  |INT            |Indexed 
 trans_id                 |INT            |
 
-Table: suspended
-
-Columns:
-    identical to dtransactions
-
 Depends on:
-    dtransactions (table)
+* dtransactions (table)
 
 Use:
 This table exists so that transactions that
@@ -1746,13 +1305,8 @@ charflag                 |VARCHAR(2)     |Default=''
 card_no                  |INT            |Indexed 
 trans_id                 |INT            |
 
-View: suspendedtoday
-
-Columns:
-    identical to dtransactions
-
 Depends on:
-    suspended (table)
+* suspended (table)
 
 Use:
 This view omits all entries in suspended
@@ -1806,13 +1360,8 @@ trans_id                 |INT            |
 pos_row_id               |BIGINT UNSIGNED|Indexed 
 store_row_id             |BIGINT UNSIGNED|PK Indexed Increment 
 
-Table: transarchive
-
-Columns:
-    identical to dtransactions
-
 Depends on:
-    dtransactions (table)
+* dtransactions (table)
 
 Use:
 This is a look-up table. Under WFC's day
@@ -1826,24 +1375,18 @@ cron/nightly.dtrans.php appends all of dtransactions
  and deletes records older than 90 days.
         
 ### unpaid_ar_balances
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
 old_balance              |MONEY          |
 recent_payments          |MONEY          |
 
-View: unpaid_ar_balances
-
-Columns:
-    card_no int
-    old_balance (calculated)
-    recent_payments (calculated)
-
 Depends on:
-    ar_history (table)
+* ar_history (table)
 
 Depended on by:
-  unpaid_ar_today (view)
+* unpaid_ar_today (view)
 
 Use:
 This view lists A/R balances older than
@@ -1854,6 +1397,7 @@ general idea is to notify customers that they
 have a balance overdue at checkout
         
 ### unpaid_ar_today
+**View**
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -1861,21 +1405,13 @@ old_balance              |MONEY          |
 recent_payments          |MONEY          |
 mark                     |INT            |
 
-View: unpaid_ar_today
-
-Columns:
-    card_no int
-    old_balance (calculated)
-    recent_payments (calculated)
-    mark (calculated)
-
 Depends on:
-    ar_history (table)
-    unpaid_ar_balances (view of t.ar_history)
-    ar_history_today_sum (view of t.dtransactions via v.dlog)
+* ar_history (table)
+* unpaid_ar_balances (view of t.ar_history)
+* ar_history_today_sum (view of t.dtransactions via v.dlog)
 
 Depended on by:
-  cron/LanePush/UpdateUnpaidAR.php
+* cron/LanePush/UpdateUnpaidAR.php
    to update each lane opdata.unpaid_ar_today.recent_payments
 
 Use:
@@ -1893,17 +1429,6 @@ tdate                    |DATETIME       |Indexed
 description              |VARCHAR(40)    |
 trans_num                |VARCHAR(20)    |
 total                    |MONEY          |
-
-Table: voidTransHistory
-
-Columns:
-    tdate datetime
-    description varchar
-    trans_num varchar
-    total money
-
-Depends on:
-    none
 
 Use:
 Store transaction numbers for voided transactions
