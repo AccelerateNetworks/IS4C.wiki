@@ -101,6 +101,7 @@ speed up reporting.
         
 ### CcReceiptView
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 tranType                 |VARCHAR(255)   |
@@ -406,6 +407,7 @@ CompletedSpecialOrder never conflict
         
 ### TenderTapeGeneric
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 tdate                    |DATETIME       |
@@ -499,6 +501,7 @@ Use:
         
 ### ar_history_today
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -519,6 +522,7 @@ Use:
         
 ### ar_history_today_sum
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -535,6 +539,7 @@ by member number
         
 ### ar_live_balance
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |PK 
@@ -1123,6 +1128,7 @@ Use:
         
 ### equity_live_balance
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 memnum                   |INT            |PK 
@@ -1140,6 +1146,7 @@ balances by membership
         
 ### houseCouponThisMonth
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -1155,6 +1162,7 @@ List of custom coupons redeemed, per member
         
 ### memChargeBalance
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 CardNo                   |INT            |
@@ -1175,6 +1183,7 @@ The "mark" column indicates an account
         
 ### stockSumToday
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -1376,6 +1385,7 @@ cron/nightly.dtrans.php appends all of dtransactions
         
 ### unpaid_ar_balances
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |
@@ -1398,6 +1408,7 @@ have a balance overdue at checkout
         
 ### unpaid_ar_today
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |

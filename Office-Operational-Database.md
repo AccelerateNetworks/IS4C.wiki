@@ -119,6 +119,7 @@ a barcode
         
 ### MasterSuperDepts
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 superID                  |INT            |
@@ -1669,6 +1670,7 @@ sake of humans they have names. Those go here.
         
 ### superMinIdView
 **View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 superID                  |INT            |
