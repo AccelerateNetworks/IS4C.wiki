@@ -59,13 +59,24 @@ Available via CORE Plugin
 
 ### Troubleshooting Issues
 - __Printer__
-  - Is it out of paper?
-  - Is the paper roll seated properly?
+  - Is it out of paper?  Replace it!
+  - Is the paper roll seated properly?  Re-seat it!
   - Are there any red or flashing lights on the front of the printer?
-  - Is the "slip light" on?
-- __Scannerscale__
-  - ? ? . ? ?
-  - err -0
+    - Is the "slip light" on?  If so, feed the check endorser any old piece of paper for it to endorse to clear the error.
+  - Turn the printer off.  Then on.  Try again.
+- __Cash Drawer__
+  - Not opening?  See the Printer troubleshooting steps above.
+  - Still not opening?  Make sure that the key was removed while in an up/down position.  Otherwise the drawer may be locked, or the electronic drawer kicking mechanism might be turned off.
+- __Scannerscale__ Has the weight readout in the scale box frozen?  The scale is non-responsive?
+  - There are some errors that will display in the scale box
+    - `_ _ _ _` means the scale is in the process of settling itself, just wait.
+    - `err -0` means that the scale is registering a weight below 0.00 lbs.
+    - `? ? . ? ?` means the POS is receiving messages from the scannerscale that it doesn't understand.
+  - Logging out of the POS and then logging back in has proven to resolve some scannerscale issues.
+  - Re-tare the scannerscale.  Use the `>0<` button on the front of the scannerscale unit itself.  Make sure the scale platter is empty when performing this step.
+  - Use the `WAKEUP` command to reset the scannerscale via the POS.
+  - Powercycle the scannerscale - Power off the unit, either by unplugging or flipping the power switch on your register counter.  Wait a few seconds.  Power the unit back on.  Wait until you hear a single loud "beep".  Test the scale and scanning capabilities.
+  - If none of these are successful contact your POS technical support provider immediately.  
 - __PIN Pads__ - PIN Pads have 2 options for resetting in the event of a freeze or other inoperable behavior.
   - __Reset Terminal (Quick)__ will cause the terminal to reset itself.  This is the same reset that occurs after a transaction closes out.
   - __Reboot Terminal (Slow)__ will cause the terminal to completely reboot.  This will result in a hardware beep, and a delay, before the terminal returns to the ready state and again displays "Swipe Now" on screen.
