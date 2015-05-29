@@ -4,6 +4,9 @@
     * [[AJAX]]
     * [[jQuery]]
     * [[JSON]]
+  * Database
+    * [[Lane Operational Database]]
+    * [[Lane Transaction Database]]
   * CORE Specific
     * [[POS Directory Structure]]
     * [[Autoloading]]
