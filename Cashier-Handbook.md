@@ -47,15 +47,33 @@ The footerboxes are configurable and can vary from store to store, but these are
 - __Mbr Special__ total savings from member-only sales
 - __Special__ total savings from everyone sales
 - __Amount Due__ displays the running total for the entire transaction.  Can alternately display the Foodstampable subtotal.
+
 Available via CORE Plugin
 - __Foodstamp Total__ displays a running Foodstampable subtotal, without having to hit `EBT SUBTOTAL`.
 
 ### Scanning / Item Entry
+- __Scanning items__ Items can be pushed or dragged across the front of the scannerscale in _almost_ any orientation to be scanned.  Avoind lifting items up off the counter surface as this can lead to repetitive stress injuries.  The POS will emit a single "beep" upon successfully grabbing the barcode and adding it to the transaction list.
+![](http://docs.core-pos.com/i/scannerscale_barcode-scanning.png)
+- __Weighing items__ Place items in the center of the scale platter (the horizontal surface of the scannerscale) and enter the PLU for the item followed by `[ENTER]`.
+  - Make sure that the item is completely on the scale platter.
+  - Make sure that nothing else is also on the scale platter (like your thumb!)
+  - For weighing large items or oddly shaped items:
+![](http://docs.core-pos.com/i/scannerscale_large-item-weighing.png)
+- __Entering a Tare Weight__
+- __Searching for items__
+- Voiding items
+- Refunding items
 - Price Check
 - Manually Entering Items
   - `1.23``@``[PLU]``[ENTER]`
   - `52``TARE``[ENTER]` `[PLU]``[ENTER]`
 - Price Overrides
+
+### Transaction Operations
+- Tendering a transaction
+- Canceling a transaction
+- Suspending a transaction
+- Resuming a transaction
 
 ### Troubleshooting Issues
 - __Printer__
