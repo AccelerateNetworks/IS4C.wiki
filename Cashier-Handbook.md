@@ -1,3 +1,11 @@
+### Table of contents
+- [[Sign In / Sign Out / Lock|Cashier-Handbook#sign-in-sign-out-lock]]
+- [[The Lane Interface|Cashier-Handbook#the-lane-interface]]
+- [[Scanning / Item Entry|Cashier-Handbook#scanning-item-entry]]
+- [[Membership Functions|Cashier-Handbook#membership-functions]]
+- [[Transaction Operations|Cashier-Handbook#transaction-operations]]
+- [[Troubleshooting Issues|Cashier-Handbook#troubleshooting-issues]]
+
 ### Sign In / Sign Out / Lock
 ![](http://docs.core-pos.com/i/Lane_Signin.png)
 - All register functions require that a unique cashier password be entered first.  All entries made on a lane are tied to the employee number associated with this login.
