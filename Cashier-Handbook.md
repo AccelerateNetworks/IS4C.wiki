@@ -74,6 +74,7 @@ Available via CORE Plugin
   ![](http://docs.core-pos.com/i/Lane_tare-weight.png)
 - __Searching for items__ CORE-POS eliminates the need for cumbersome, painful-to-maintain flipbooks by allowing the cashiers to search for PLU'd items by name.  To search for an item simply press the `SEARCH` button.  
 ![](http://docs.core-pos.com/i/Lane_Search-box.png)
+
 Now you can enter in the name or part of the name of the item you are looking for.  Helpful tip:  Search for less, not more.  Due to variation in item descriptions you may inadvertantly filter out the particular item you are looking for.  e.g. Search for "MELON", not "WATERMELON", not "MELONS".
 ![](http://docs.core-pos.com/i/Lane_Search-results.png)
 - __Voiding items__ Voiding means to remove an item from the transaction list.  To void the last item rung in you can simply press the `VOID` button.  To void any other item, use your UP and DOWN arrow keys to select the item, once highlighted, press `VOID`
@@ -85,6 +86,7 @@ Now you can enter in the name or part of the name of the item you are looking fo
   - Once the refund has been applied to the transaction list it will look like this:
   ![](http://docs.core-pos.com/i/Lane_refund-result.png)
 - __Price Check__ is used to verify the price of an item _without_ immediately adding it to the transaction.  Hit the `PRICE CHECK` button to use.  Scan an item or enter a PLU to check the price.
+
 ![](http://docs.core-pos.com/i/Lane_price-check.png)
   - After price check your options are:
     - `[CLEAR]` to return to the transaction
@@ -96,7 +98,7 @@ Now you can enter in the name or part of the name of the item you are looking fo
 - __Price Overrides__
 
 ### Membership Functions
-_Every_ transaction in CORE-POS requires that a member number be entered _before_ the transaction can be subtotaled.  This is true even for non-members.  They just get their own non-member number.
+_Every_ transaction in CORE-POS requires that a member number be entered _before_ the transaction can be subtotaled.  This is true even for non-members.  They just get their own non-member number. 
 
 For non-members you can simply hit the `NON MEM` button on the register keyboard.
 
@@ -105,15 +107,50 @@ There are 3 primary ways to enter a member number:
 - Scan a member card with a barcode
 - `MEMBER` button, search by last name
 ![](http://docs.core-pos.com/i/Lane_member-search.png)
-![](http://docs.core-pos.com/i/Lane_member-search-results.png)
+  - You may enter a member number here, or a search term.
+    - ex. `SMITH`, `SMI`, or `1234`
+  - The next screen will display the results of your search.  Use the UP and DOWN arrows to select the correct member name and number, hit `[ENTER]` to select.
+  ![](http://docs.core-pos.com/i/Lane_member-search-results.png)
+  - In cases where there is more than one person associated with a member number the register will display all the names associated with that member number
+  ![](http://docs.core-pos.com/i/Lane_member-verify.png)
+
 If no member number has been entered the register will alert the cashier for the member number when they try to tender out a payment method.
+
 ![](http://docs.core-pos.com/i/Lane_no-member-number.png)
+- Hit `SUBTOTAL` to proceed to the member number entry form
+
+
 
 ### Transaction Operations
-- Tendering a transaction
-- Canceling a transaction
-- Suspending a transaction
-- Resuming a transaction
+- __Coupons__ Coupons are a way to decrease the amount due, and as such they are treated by CORE-POS as a tender type.  In other words, a method of payment.
+  - __Manufacturers Coupons__ are any coupons for savings on packaged items you sell.  These come printed with scannable barcodes and the savings will automatically apply to the relevant items.  
+    - Manufacturers Coupons can be scanned at any point in the transaction _after_ the relevant item has been added to the transaction list.  This functionality differs from most other tender types, which require subtotaling first.
+    - If a coupon is scanned for which no relevant items currently exist in the transaction you will receive an error message.  
+    ![](http://docs.core-pos.com/i/Lane_Coupon-product-not-found.png)
+    - A coupon cannot be applied more times than is allowed based on the relevant items in the transaction, an error message will alert the cashier when this is attempted
+    ![](http://docs.core-pos.com/i/Lane_Coupon-already-applied.png)
+    - Certain Manufacturers coupons only apply to multiples of the same item or item family.  The POS will alert the cashier if the requirements for the coupon have not yet been met.  For example, a coupon which applies $1.00 in saving when 3 of an item are purchased:
+    ![](http://docs.core-pos.com/i/Lane_Coupon-requires-3-items.png)
+  - __Manual Coupons__ are similar to Manufacturers Coupons, but must be hand-entered.  The most likely scenario for using a Manual Coupon would be a cashier is handed a Manufacturers Coupon that doesn't scan for some reason.  Either because the barcode is damaged/unreadable, or it is invalid (this happens with roughly 5% of all manufacturers coupons).
+    - Entering a Manual Coupon requires first subtotaling the transaction by hitting `SUBTOTAL`, or by [[entering the member number|Cashier-Handbook#membership-functions]], or hitting `NON MEM` for non-member shoppers.
+    - To apply a Manual Coupon enter the coupon amount and hit the `COUPON` button
+      - ex. `150` `COUPON` to apply a $1.50 Manual Coupon
+  - __House Coupons__ are similar to manufacturers coupons but they are redeemable _only_ in your store.  They are created by the POS and may have either scannable barcode, PLUs, or neither.
+    - To view a list of available House Coupons hit the `HOUSE COUPON` button.
+    ![](http://docs.core-pos.com/i/Lane_House-coupon-menu.png)
+- __Tendering a transaction__
+  - __Cash__
+  - __Checks__
+    - Cashback
+    - Endorsing / Franking
+  - __EBT / SNAP / Foodstamps__
+  - __External Card Processing__
+  - __Integrated Card Processing__
+- __Canceling a transaction__ requires a managers password.  Make sure this is really what you want to do.  Cancelled transactions cannot be un-cancelled.
+- __Suspending a transaction__ allows you to "pause" a transaction at any point to be resumed at a later time, or at a different cash register.  Useful when customers left their wallet in the car, or at home.  Or if a customer needs to grab a few more items, you can suspend and proceed with ringing out other customers until they return.
+  - The suspend function is available via the Managers Menu, hit the `MGR MENU` button.  Use the DOWN arrow to select "Suspend Transaction" from the menu, and hit `[ENTER]`.  This will cause a suspended transaction receipt to print out of the printer and immediately starts a new transaction.  Keep the receipt with the customers groceries, it has info that can be useful when it come time to resume the transaction.
+- __Resuming a transaction__ is available via the Managers Menu.  Selecting this menu option will result in a selection menu.  Use the UP and DOWN arrows to select the transaction to resume based on the transaction ID number, or the subtotal.
+![](http://docs.core-pos.com/i/Lane_Resume-transaction.png)
 
 ### Troubleshooting Issues
 - __Printer__
