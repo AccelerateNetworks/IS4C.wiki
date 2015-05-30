@@ -58,16 +58,48 @@ Available via CORE Plugin
   - Make sure that the item is completely on the scale platter.
   - Make sure that nothing else is also on the scale platter (like your thumb!)
   - For weighing large items or oddly shaped items:
-![](http://docs.core-pos.com/i/scannerscale_large-item-weighing.png)
-- __Entering a Tare Weight__
-- __Searching for items__
-- Voiding items
-- Refunding items
-- Price Check
-- Manually Entering Items
+  ![](http://docs.core-pos.com/i/scannerscale_large-item-weighing.png)
+  - If a weighed PLU is entered but nothing is on the scale the resister will prompt you to place the item on the scale.  The item will automatically be added to the transaction as soon as a weight is registered.
+  ![](http://docs.core-pos.com/i/Lane_scale-no-weight.png)
+- __Entering a Tare Weight__ Primarily for bulk or deli items, to subtract the weight of the container from the weight that the scale reports.
+  - `45` `TARE` where `45` is the tare weight to be subtracted.  Tare weights are in hundredths of a pound, so a tare weight of 1.5 pounds would be entered as `150` `TARE`.  A tare weight od 0.01 pounds would be entered as `1` `TARE`.
+  ![](http://docs.core-pos.com/i/Lane_tare-weight.png)
+- __Searching for items__ CORE-POS eliminates the need for cumbersome, painful-to-maintain flipbooks by allowing the cashiers to search for PLU'd items by name.  To search for an item simply press the `SEARCH` button.  
+![](http://docs.core-pos.com/i/Lane_Search-box.png)
+Now you can enter in the name or part of the name of the item you are looking for.  Helpful tip:  Search for less, not more.  Due to variation in item descriptions you may inadvertantly filter out the particular item you are looking for.  e.g. Search for "MELON", not "WATERMELON", not "MELONS".
+![](http://docs.core-pos.com/i/Lane_Search-results.png)
+- __Voiding items__ Voiding means to remove an item from the transaction list.  To void the last item rung in you can simply press the `VOID` button.  To void any other item, use your UP and DOWN arrow keys to select the item, once highlighted, press `VOID`
+- __Refunding items__ A refund is a return of a previously purchased item for cashback or credit.  To refund any item press the `REFUND` button and then scan or ring in the item to be refunded.  You will be presented with a prompt asking for a reason for the refund.  Use the UP or DOWN arrow keys to select the reason and hit `[ENTER]`
+![](http://docs.core-pos.com/i/Lane_refund-options.png)
+  - Available refund reasons include: Overcharge, Spoiled, Did not like, Did not need, Other
+  - Refund reason "Other".  Cashiers may enter any additional refund reason by selecting "Other" from the list of options and typing in a brief explanation.  Hit `[ENTER]` to finish and add the refund to the transaction list.
+  ![](http://docs.core-pos.com/i/Lane_refund-other.png)
+  - Once the refund has been applied to the transaction list it will look like this:
+  ![](http://docs.core-pos.com/i/Lane_refund-result.png)
+- __Price Check__ is used to verify the price of an item _without_ immediately adding it to the transaction.  Hit the `PRICE CHECK` button to use.  Scan an item or enter a PLU to check the price.
+![](http://docs.core-pos.com/i/Lane_price-check.png)
+  - After price check your options are:
+    - `[CLEAR]` to return to the transaction
+    - `[ENTER]` to add the item to the current transaction and then return to the transaction
+    - Scan another item to do more price checks
+- __Manually Entering Items__
   - `1.23``@``[PLU]``[ENTER]`
   - `52``TARE``[ENTER]` `[PLU]``[ENTER]`
-- Price Overrides
+- __Price Overrides__
+
+### Membership Functions
+_Every_ transaction in CORE-POS requires that a member number be entered _before_ the transaction can be subtotaled.  This is true even for non-members.  They just get their own non-member number.
+
+For non-members you can simply hit the `NON MEM` button on the register keyboard.
+
+There are 3 primary ways to enter a member number:
+- `<<Member #>>` `MEMBER` button
+- Scan a member card with a barcode
+- `MEMBER` button, search by last name
+![](http://docs.core-pos.com/i/Lane_member-search.png)
+![](http://docs.core-pos.com/i/Lane_member-search-results.png)
+If no member number has been entered the register will alert the cashier for the member number when they try to tender out a payment method.
+![](http://docs.core-pos.com/i/Lane_no-member-number.png)
 
 ### Transaction Operations
 - Tendering a transaction
