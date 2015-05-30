@@ -4,6 +4,7 @@
 - [[Scanning / Item Entry|Cashier-Handbook#scanning--item-entry]]
 - [[Membership Functions|Cashier-Handbook#membership-functions]]
 - [[Transaction Operations|Cashier-Handbook#transaction-operations]]
+- [[Hardware Components|Cashier-Handbook#hardware-components]]
 - [[Troubleshooting Issues|Cashier-Handbook#troubleshooting-issues]]
 
 ### Sign In / Sign Out / Lock
@@ -140,9 +141,24 @@ If no member number has been entered the register will alert the cashier for the
     ![](http://docs.core-pos.com/i/Lane_House-coupon-menu.png)
 - __Tendering a transaction__
   - __Cash__
-  - __Checks__
-    - Cashback
-    - Endorsing / Franking
+  - __Checks__ _IMPORTANT:_ Check acceptance policies vary from store to store.  Please study and abide by the check acceptance policy at your store.
+    - Entering a Check tender requires first subtotaling the transaction by hitting `SUBTOTAL`, or by [[entering the member number|Cashier-Handbook#membership-functions]], or hitting `NON MEM` for non-member shoppers.
+    - To apply a Check tender enter the check amount and hit the `COUPON` button, alternatively, you can simply hit the `CHECK` button to tender the transaction for exact change
+      - ex. `2384` `CHECK` to apply a $23.84 Check tender
+      - ex. `CHECK` to tender for exact change
+      ![](http://docs.core-pos.com/i/Lane_Check-no-tender.png)
+    - Check Acceptance Guidelines: A valid check __must__ contain all of the following:
+      - Todays Date
+      - The numeric check value and the hand-written check value must match
+      - A signature
+      - Phone Number and/or Drivers License ID - Not strictly necessary but its always a good practice.  In the event of a bad check.
+    - Cashback.  If your store offers cashback on checks you may tender these by entering the total amount of the check, including cashback, before hitting the `CHECK` button.  Do not use the `CHECK` button with no amount in this case, cashback on checks must be hand-entered.
+    - Endorsing / Franking.  In most cases checks get endorsed at the point-of-purchase.  This imprints each check with a datetime stamp, transaction ID, and amounts, as well as bank info useful when making bank deposits.  Endorsement at the point-of-purchase also means that customer funds availability is assessed from the time the purchase was made.  And not a day or two later when the bank deposit happens.  
+      - The register will prompt you to insert the check into the receipt printer.  Press `[ENTER]` when the check is in place.  The printer will snatch up the check, and endorse it.  Removing the check from the top of the printer will cause the receipt to print, and the draw to open if cashback is entered.
+      - Proper check alignment:
+      ![](http://docs.core-pos.com/i/Printer_Check-endorse-align.png)
+      - The register prompt:
+      ![](http://docs.core-pos.com/i/Lane_Checks-insert.png)
   - __EBT / SNAP / Foodstamps__
   - __External Card Processing__
   - __Integrated Card Processing__
@@ -152,6 +168,13 @@ If no member number has been entered the register will alert the cashier for the
 - __Resuming a transaction__ is available via the Managers Menu.  Selecting this menu option will result in a selection menu.  Use the UP and DOWN arrows to select the transaction to resume based on the transaction ID number, or the subtotal.
 ![](http://docs.core-pos.com/i/Lane_Resume-transaction.png)
 
+### Hardware Components
+- __Printer__
+  - Loading / replacing paper roll
+  ![](http://docs.core-pos.com/i/Printer_loading-paper.png)
+- __Scannerscale__
+  - `>0<`
+  - Volume
 ### Troubleshooting Issues
 - __Printer__
   - Is it out of paper?  Replace it!
@@ -159,6 +182,8 @@ If no member number has been entered the register will alert the cashier for the
   - Are there any red or flashing lights on the front of the printer?
     - Is the "slip light" on?  If so, feed the check endorser any old piece of paper for it to endorse to clear the error.
   - Turn the printer off.  Then on.  Try again.
+  - Printer indicators and parts
+  ![](http://docs.core-pos.com/i/Printer_Indicators.png)
 - __Cash Drawer__
   - Not opening?  See the Printer troubleshooting steps above.
   - Still not opening?  Make sure that the key was removed while in an up/down position.  Otherwise the drawer may be locked, or the electronic drawer kicking mechanism might be turned off.
