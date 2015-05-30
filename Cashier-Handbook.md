@@ -168,13 +168,17 @@ If no member number has been entered the register will alert the cashier for the
 - __Resuming a transaction__ is available via the Managers Menu.  Selecting this menu option will result in a selection menu.  Use the UP and DOWN arrows to select the transaction to resume based on the transaction ID number, or the subtotal.
 ![](http://docs.core-pos.com/i/Lane_Resume-transaction.png)
 
+
 ### Hardware Components
 - __Printer__
   - Loading / replacing paper roll
   ![](http://docs.core-pos.com/i/Printer_loading-paper.png)
 - __Scannerscale__
-  - `>0<`
-  - Volume
+  - `>0<` Tare or Zero button
+  - Volume - Depress button to cycle through volume levels
+    - Press-and-hold to cycle through tone frequencies.
+
+
 ### Troubleshooting Issues
 - __Printer__
   - Is it out of paper?  Replace it!
