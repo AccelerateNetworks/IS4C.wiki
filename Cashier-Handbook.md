@@ -1,7 +1,7 @@
 ### Table of contents
-- [[Sign In / Sign Out / Lock|Cashier-Handbook#sign-in-sign-out-lock]]
+- [[Sign In / Sign Out / Lock|Cashier-Handbook#sign-in--sign-out--lock]]
 - [[The Lane Interface|Cashier-Handbook#the-lane-interface]]
-- [[Scanning / Item Entry|Cashier-Handbook#scanning-item-entry]]
+- [[Scanning / Item Entry|Cashier-Handbook#scanning--item-entry]]
 - [[Membership Functions|Cashier-Handbook#membership-functions]]
 - [[Transaction Operations|Cashier-Handbook#transaction-operations]]
 - [[Troubleshooting Issues|Cashier-Handbook#troubleshooting-issues]]
