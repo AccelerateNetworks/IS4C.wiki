@@ -10,18 +10,18 @@
 ### Sign In / Sign Out / Lock
 ![](http://docs.core-pos.com/i/Lane_Signin.png)
 - All register functions require that a unique cashier password be entered first.  All entries made on a lane are tied to the employee number associated with this login.
-- There are 2 levels of permissions for all register functions.
+- __Permissions__ There are 2 levels of permissions for all register functions.
   - __Cashier__ logins are allowed to do basic cashiering functions such as ring in items and accept tenders
   - __Manager__ logins are required for any operation that is designated as admin-only.  These functions are configurable via the Lane Installer Interface and may include cancels, suspend/resumes, printing of tender reports, issuing refunds, applying line-item discounts, or voiding above a specified dollar amount.
 - __Training Mode__ may be used for training/testing purposes.  The POS _will_ record activity under training mode _however_ all transactions rung under training mode will be ignored by ALL reports, and tender reports.  Additionally, Attempts made to authorize payment cards while signed into training mode will result in an error.
   - To access training mode sign in using the password __9999__
   - Please Note: The CASHIER will display "Training Mode" and the top of the screen will display a red bar indicating that the lane is logged in to training mode.  This is a visual alert to cashiers to prevent accidentally ringing out actual customers while logged into training mode.
 ![](http://docs.core-pos.com/i/Lane_training-mode.png)
-- Any time a cashier steps away from a register for any reason they should be using the `LOCK` function to lock their screen.  This is a basic security precaution and should be a part of any cashier training program.
+- __Lock__ Any time a cashier steps away from a register for any reason they should be using the `LOCK` function to lock their screen.  This is a basic security precaution and should be a part of any cashier training program.
 ![](http://docs.core-pos.com/i/Lane_Lock.png)
   - To unlock the screen upon returning to the register, simply re-enter your cashier password.
   - Cashiers with Manager-level permissions have the ability to unlock ANY cashiers screen.  Non-manager cashiers do not have this capability.
-- Signing out, while practice varies from store to store, the intention is that cashiers sign out of their lane only once, at the end of their shift (or possibly on their lunch break as well).  To sign out use the `SIGN OUT` function.  Often this is performed by holding `SHIFT` + `LOCK`.
+- __Sign Out__ While practice varies from store to store, the intention is that cashiers sign out of their lane only once, at the end of their shift (or possibly on their lunch break as well).  To sign out use the `SIGN OUT` function.  Often this is performed by holding `SHIFT` + `LOCK`.
 
 ### The Lane Interface
 
@@ -63,6 +63,9 @@ Available via CORE Plugin
 ### Scanning / Item Entry
 - __Scanning items__ Items can be pushed or dragged across the front of the scannerscale in _almost_ any orientation to be scanned.  Avoind lifting items up off the counter surface as this can lead to repetitive stress injuries.  The POS will emit a single "beep" upon successfully grabbing the barcode and adding it to the transaction list.
 ![](http://docs.core-pos.com/i/scannerscale_barcode-scanning.png)
+- __Multiple Items__ Use the `@` button to ring in multiples of the same item. eg. `3` `@` `<<SCANNED BARCODE>>' will add 3 of the scanned item to the transaction.  Using the `@` button will add the multiple to a single line.
+![](http://docs.core-pos.com/i/Lane_Ring-multiples.png)
+  - `REPEAT` Will re-enter the last item rung into the transaction.  `REPEAT` may be used--ahem--repeatedly.  Each item entered using the `REPEAT` button will appear on its own line in the transaction list.
 - __Weighing items__ Place items in the center of the scale platter (the horizontal surface of the scannerscale) and enter the PLU for the item followed by `[ENTER]`.
   - Make sure that the item is completely on the scale platter.
   - Make sure that nothing else is also on the scale platter (like your thumb!)
@@ -87,16 +90,19 @@ Now you can enter in the name or part of the name of the item you are looking fo
   - Once the refund has been applied to the transaction list it will look like this:
   ![](http://docs.core-pos.com/i/Lane_refund-result.png)
 - __Price Check__ is used to verify the price of an item _without_ immediately adding it to the transaction.  Hit the `PRICE CHECK` button to use.  Scan an item or enter a PLU to check the price.
-
 ![](http://docs.core-pos.com/i/Lane_price-check.png)
   - After price check your options are:
     - `[CLEAR]` to return to the transaction
     - `[ENTER]` to add the item to the current transaction and then return to the transaction
     - Scan another item to do more price checks
 - __Manually Entering Items__
-  - `1.23``@``[PLU]``[ENTER]`
-  - `52``TARE``[ENTER]` `[PLU]``[ENTER]`
-- __Price Overrides__
+  - In some cases you may need to hand-enter a weight for an item.  In this rare circumstance, you must use the decimal point `.` button while entering the weight.
+    - ex. `1.23``@``2002``[ENTER]` Would ring in 1.23 lbs. of PLU 2002, whatever that may be.
+  - `<< UPC >>` `[ENTER]` If a barcode doesn't scan for any reason you can hand-enter the UPC in the input box, followed by the `[ENTER]` button.  Remember!  Always ignore the final UPC digit in any hand-entry of barcodes, anywhere in the POS.
+  ![](http://docs.core-pos.com/i/UPC-no-checkdigit.png)
+- __Price Overrides__ adjust the price of an item already rung into the transaction.  Requires a manager login.  
+  - To override a POS price, use the UP and DOWN arrows to select the item from the transaction to override.  Press the `PRICE OVER` button.  Enter a managers login.  Now enter the shelf price and hit `[ENTER]`
+  ![](http://docs.core-pos.com/i/Lane_Price-override.png)
 
 ### Membership Functions
 _Every_ transaction in CORE-POS requires that a member number be entered _before_ the transaction can be subtotaled.  This is true even for non-members.  They just get their own non-member number. 
