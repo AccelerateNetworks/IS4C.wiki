@@ -71,9 +71,9 @@ Available via CORE Plugin
   - If a weighed PLU is entered but nothing is on the scale the resister will prompt you to place the item on the scale.  The item will automatically be added to the transaction as soon as a weight is registered.
   ![](http://docs.core-pos.com/i/Lane_scale-no-weight.png)
 - __Entering a Tare Weight__ Primarily for bulk or deli items, to subtract the weight of the container from the weight that the scale reports.
-  - `45` `TARE` where `45` is the tare weight to be subtracted.  Tare weights are in hundredths of a pound, so a tare weight of 1.5 pounds would be entered as `150` `TARE`.  A tare weight od 0.01 pounds would be entered as `1` `TARE`.
+  - `45` `TARE` where `45` is the tare weight to be subtracted.  Tare weights are in hundredths of a pound, so a tare weight of 1.5 pounds would be entered as `150` `TARE`.  A tare weight of 0.01 pounds would be entered as `1` `TARE`.
   ![](http://docs.core-pos.com/i/Lane_tare-weight.png)
-- __Searching for items__ CORE-POS eliminates the need for cumbersome, painful-to-maintain flipbooks by allowing the cashiers to search for PLU'd items by name.  To search for an item simply press the `SEARCH` button.  
+- __Searching for items__ CORE-POS eliminates the need for cumbersome, painful-to-maintain flip-books by allowing the cashiers to search for PLU'd items by name.  To search for an item simply press the `SEARCH` button.  
 ![](http://docs.core-pos.com/i/Lane_Search-box.png)
 
 Now you can enter in the name or part of the name of the item you are looking for.  Helpful tip:  Search for less, not more.  Due to variation in item descriptions you may inadvertantly filter out the particular item you are looking for.  e.g. Search for "MELON", not "WATERMELON", not "MELONS".
@@ -139,8 +139,15 @@ If no member number has been entered the register will alert the cashier for the
   - __House Coupons__ are similar to manufacturers coupons but they are redeemable _only_ in your store.  They are created by the POS and may have either scannable barcode, PLUs, or neither.
     - To view a list of available House Coupons hit the `HOUSE COUPON` button.
     ![](http://docs.core-pos.com/i/Lane_House-coupon-menu.png)
-- __Tendering a transaction__
+- __Tendering a transaction__ All dollar amount entered into the POS are entered as pennies.  In other words, _never_ use the decimal point `.` when entering in a tender amount.  Ex. `1000` `CASH` would tender out $10.00 in cash, `5` `CASH` would tender out $0.05 in cash.
+A negative tender, as in the case of a refund, can be entered by pressing the appropriate tender key, with no amount preceding it.
+  - __Tender Menu__ in some cases, there will not be a dedicated keyboard button for every tender type, to use any of these additional tender types you may use the `TENDER MENU` button if available.  If the tender amount is _not_ for exact change you must enter the tender amount before pressing the `TENDER MENU` button
+  ![](http://docs.core-pos.com/i/Lane_Tender-menu.png)
   - __Cash__
+    - Entering any tender requires first subtotaling the transaction by hitting `SUBTOTAL`, or by [[entering the member number|Cashier-Handbook#membership-functions]], or hitting `NON MEM` for non-member shoppers.
+    - To apply a Cash tender enter the amount of cash given and hit the `CASH` button, alternatively, you can simply hit the `CASH` button to tender the transaction for exact change
+      - ex. `2000` `CASH` to apply a $20.00 Cash tender
+      - ex. `CASH` to tender for exact change
   - __Checks__ _IMPORTANT:_ Check acceptance policies vary from store to store.  Please study and abide by the check acceptance policy at your store.
     - Entering a Check tender requires first subtotaling the transaction by hitting `SUBTOTAL`, or by [[entering the member number|Cashier-Handbook#membership-functions]], or hitting `NON MEM` for non-member shoppers.
     - To apply a Check tender enter the check amount and hit the `COUPON` button, alternatively, you can simply hit the `CHECK` button to tender the transaction for exact change
@@ -159,7 +166,17 @@ If no member number has been entered the register will alert the cashier for the
       ![](http://docs.core-pos.com/i/Printer_Check-endorse-align.png)
       - The register prompt:
       ![](http://docs.core-pos.com/i/Lane_Checks-insert.png)
-  - __EBT / SNAP / Foodstamps__
+    - Checkwriting restrictions.  Certain check-acceptance policies prohibit non-members, or individuals with bad-check outstanding, from using personal checks at the register.  In these cases you will be given a message with the reason why the check tender has been prevented.
+    ![](http://docs.core-pos.com/i/Lane_Checks-non-members.png)
+  - __EBT / SNAP / Foodstamps__  Before a foodstamp tender can be accepted the cashier must first use the EBT Subtotal function to get a subototal for only the items in the transaction that are foodstamp-eligible.
+    - Use the `EBT TOTAL` button to get the subtotal for the foodstampable portion of the transaction.  The POS will prompt to select whether the benefits are EBT Food or EBT Cash.
+    ![](http://docs.core-pos.com/i/Lane_EBT-select.png)
+    - After selecting Food or Cash, you will be returned to the transaction list, the Amt Due footerbox now displays the foodstamp-eligible subtotal.
+![](http://docs.core-pos.com/i/Lane_EBT-subtotal.png)
+    - To apply an EBT tender enter the amount and hit the `EBT` button, alternatively, you can simply hit the `EBT` button to tender the transaction for exact change
+      - ex. `2493` `EBT` to apply a $24.93 Check tender
+      - ex. `EBT` to tender for exact change
+    ![](http://docs.core-pos.com/i/Lane_EBT-no-amount.png)
   - __External Card Processing__
   - __Integrated Card Processing__
 - __Canceling a transaction__ requires a managers password.  Make sure this is really what you want to do.  Cancelled transactions cannot be un-cancelled.
@@ -167,6 +184,7 @@ If no member number has been entered the register will alert the cashier for the
   - The suspend function is available via the Managers Menu, hit the `MGR MENU` button.  Use the DOWN arrow to select "Suspend Transaction" from the menu, and hit `[ENTER]`.  This will cause a suspended transaction receipt to print out of the printer and immediately starts a new transaction.  Keep the receipt with the customers groceries, it has info that can be useful when it come time to resume the transaction.
 - __Resuming a transaction__ is available via the Managers Menu.  Selecting this menu option will result in a selection menu.  Use the UP and DOWN arrows to select the transaction to resume based on the transaction ID number, or the subtotal.
 ![](http://docs.core-pos.com/i/Lane_Resume-transaction.png)
+- __Printing Tender Report__ is available via the managers menu.  Depending on cash-handling and accountability procedures at your store, tender reports may be configured to report on all transaction rung on this till, or all transactions rung by the currently logged-in cashier, or even all transactions rung on this till by the currently logged in cashier.  Standard shift-change procedure includes running your own tender report when you are done with your shift.  The tender report contains all necessary totals for counting down your till. 
 
 
 ### Hardware Components
