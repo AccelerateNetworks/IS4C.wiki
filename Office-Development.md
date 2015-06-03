@@ -8,6 +8,7 @@ Office Database Information:
 * [[Office Archive Database]] store transaction information in the long term.
 
 This is a collection of other Office developer topics:
+* [[Office HTML and CSS Style Guide]]
 * [[Office Framework & Rules]]
 * [[Office Authentication]]
 * [[Office Scheduled Tasks]]
