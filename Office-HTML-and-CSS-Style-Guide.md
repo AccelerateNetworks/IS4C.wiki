@@ -1,4 +1,4 @@
-CORE uses Bootstrap for Office pages. See [[Bootstrap Tips]] for some basic pointers.
+CORE uses Bootstrap for Office pages. See [[Tips for Bootstrap]] for some basic pointers.
 
 Pages shall include the standard header and footer. The easiest way to do this is by by subclassing FanniePage and setting the $themed property to true. Other approaches may work at developer discretion. Exceptions to this rule will be maintained here and fairly limited.
 * The reprint receipt does not include a menu or footer. Justification: this is frequently printed.
