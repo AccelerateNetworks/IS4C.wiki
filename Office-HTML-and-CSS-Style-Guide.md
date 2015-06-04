@@ -12,6 +12,7 @@ HTML should not use inline styles (i.e., a style attribute on a tag). CSS should
 * Bootstrap
 * fannie/src/css/core.css
 * fannie/src/css/configurable.php
+
 CORE reserves the right to put into place more formal processes for updating project stylesheets in the interest of consistency.
 
 ### Forms
