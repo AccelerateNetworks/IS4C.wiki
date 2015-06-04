@@ -19,7 +19,7 @@ Form ```<input>```s and ```<select>```s should use the Bootstrap CSS class *form
 
 Forms can be displayed in a single column, a single row, two columns, or a table. A single column layout is best for forms with a small number of inputs. The label and inputs should be grouped together in a *form-group* ```<div>``` such that the label appears above the input and left-aligned. If significant scrolling is required to view all inputs, single column is not a good choice.
 
-A single row form should use the **form-inline** style with labels appearing the left of their inputs. This type of form is appropriate for a small number of inputs appearing above or below a large block of content such as a table of data.
+A single row form should use the *form-inline* CSS class with labels appearing the left of their inputs. This type of form is appropriate for a small number of inputs appearing above or below a large block of content such as a table of data.
 
 A two column layout is a common choice for report forms. A two column layout has two columns of inputs with each column defined using Bootstrap's grid width CSS classes. Within each column are label and input pairs. Each pair should be one line with labels right-aligned. All inputs within the column should be the same width and alignment. Sizing the label and input elements using grid width classes is the best way to do that.
 
