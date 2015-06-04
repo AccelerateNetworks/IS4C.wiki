@@ -7,6 +7,7 @@ Many types of barcodes include a **check digit** and most barcode reader hardwar
 ## Categorizing Items ##
 CORE organizes items into a three tier hierarchy of **super departments**, **departments**, and **sub departments**.
 
+![](http://docs.core-pos.com/i/Fannie_-_Item_Maintenance-departments.png)
 The highest tier, **super departments**, only contains **departments**. An item cannot be assigned directly to a super department; it must instead be assigned to a department that belongs to that super department. Super departments are primarily an organizational and reporting feature that act as a shorthand for referring to a set of related departments.
 
 There are two quirks to be aware of with **super departments**. First, super department number zero is reserved for non-sale departments. Definitions may vary a bit but things accounting would not consider real sales such as issuing gift cards, taking donations, or making corrections could fit in super department zero. The second quirk is that a department may belong to more than one super department. This can be a useful feature for quick access to common reports, however in some circumstances secondary super departments are ignored. For example, if a department belongs to a super department "Deli" as well as a super department "Cheese", on a report of store-wide sales by super department only one of the two will appear to avoid counting those sales twice. By convention, the super department with the lowest number is shown.
