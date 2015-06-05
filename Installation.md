@@ -99,6 +99,7 @@ First [Download CORE](#Download-CORE) as described above.
   values so the single machine fills both roles. In the latter setup, the
   server database name must be different than the lane operational and
   transaction database names.
+* Adding hardware peripherals. Scanner scale and card terminals are managed by the [[New Magellan]] driver.
 
 ## Performance Tuning
 CORE should work just fine without any special tuning but this section includes a handful of ideas. Optimizing the performance of PHP, Apache, and MySQL are all well-worn topics and most advice online is good. The only major difference in the case of POS is that network time is not a major consideration so something like gzip compression that uses extra CPU to reduce the request body size may not be a good tradeoff.
