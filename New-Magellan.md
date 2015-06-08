@@ -86,15 +86,16 @@ WINDOWS INSTALL NOTES
 Indicate which ports, i.e. which peripheral devices are being monitored.
 Edit ports.conf and uncomment (remove the leading "#" from) and change,
 or add, as necessary the lines such as:
+```
 # <name of port> <name of handler class>
 #	
-# typical linux config, scanner/scale
+# typical windows config, scanner/scale
 COM1 SPH_Magellan_Scale
 
 But leave lines for devices you aren't using commented:
-# typical linux config, USB IDtech
+# typical windows config, USB IDtech
 #USB SPH_SignAndPay_USB
-
+```
 Once ports.conf is correct for the attached hardware,
 double-click pos.exe. A .bat file is included for running
 pos.exe automatically on start-up. Editing the filesystem path
@@ -105,11 +106,13 @@ installed.
 LINUX INSTALL NOTES
 ================================
 
-# Make sure the directory ss-output exists is writable by the driver and PHP:
-$ ls -l ss-output
-# If it doesn't exist:
+Make sure the directory ss-output exists is writable by the driver and PHP:
+```$ ls -l ss-output```
+If it doesn't exist:
+```
 $ mkdir ss-output
 $ sudo chmod -R 777 ss-output
+```
 
 Check the assignment of MAGELLAN_OUTPUT_DIR in SPH_Magellan_Scales.cs
 and drivers for other devices you plan to use.
@@ -120,12 +123,15 @@ If it isn't, open SPH_Magellan_Scale.cs and the other files in a text
 editor and change it.
 
 Compile the driver;  the executable pos.exe is not part of the distribution:
+```
 $ make clean
 $ make
+```
 
 Indicate which ports, i.e. which peripheral devices are being monitored.
 Edit ports.conf and uncomment (remove the leading "#" from) and change,
 or add, as necessary the lines such as:
+```
 # <name of port> <name of handler class>
 #	
 # typical linux config, scanner/scale
@@ -134,11 +140,12 @@ or add, as necessary the lines such as:
 But leave lines for devices you aren't using commented:
 # typical linux config, USB IDtech
 #/dev/hidraw0	SPH_SignAndPay_USB
+```
 
 You can run the driver in the foreground:
-$ sudo mono pos.exe
+```$ sudo mono pos.exe```
 If it starts OK it will immediately say:
-Reading serial data
+```Reading serial data```
 
 Use a script like posdriver-sph-debian to launch in the background.
 (posdriver-sph is for Redhat)
@@ -146,10 +153,10 @@ posdriver-sph-debian can be configured to run pos.exe in verbose mode.
 Possibly configure (which posdriver script to run) and use posd.sh
 to manage the launcher.
 If you do, begin with:
-$ posd.sh install
+```$ posd.sh install```
 
 If you are running pos.exe in verbose mode you can use:
-$ tail -f /var/run/posdriver-sph-debian/pos.log
+```$ tail -f /var/run/posdriver-sph-debian/pos.log```
 or the utility tail_nmd_log.sh (tnl) to monitor it.
 
 For further help search the techhub forum for "NewMagellan".
