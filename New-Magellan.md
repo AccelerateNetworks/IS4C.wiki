@@ -168,9 +168,13 @@ Reading serial data
 and there may be another line of scale or scanner data such as S110000
 
 Now scan a barcode. It should be echoed to the window running pos.exe. E.g.:
-```03120044618```
+```
+03120044618
+```
 Then put something on the scale. Expect to see something like:
-```S110023```
+```
+S110023
+```
 where "23" is the weight, 23/100ths of a pound in this case.
 Remove the thing from the scale and two more lines will probably appear:
 ```
