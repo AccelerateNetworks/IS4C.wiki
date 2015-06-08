@@ -79,6 +79,12 @@ First [Download CORE](#Download-CORE) as described above.
   requires. This may take a little while to complete. Any errors with
   specific tables or views will be noted on screen.
 
+## Linking: Office => Lane
+To link lane(s) to Office, go to the Office install/config page. Enter the number of lanes and save. Now fill in the IP address(es), MySQL username(s), MySQL password(s), and database name(s) for the connected lanes. Note that the lane firewall must allow connections to MySQL on port 3306 and the MySQL user account on the lane must be configured to allow remote access.
+
+## Linking: Lane => Office
+To link a lane back to Office, go to the lane's install/config page. Enter Office's IP and MySQL credentials in the *Server* database section. Use Office's *transactional* database name for the lane's server database name setting. Note that the firewall on Office must allow connections to MySQL on port 3306 and the MySQL user account on the server must be configured to allow remote access.
+
 ## Installing Lane
 First [Download CORE](#Download-CORE) as described above. 
 * Locate the directory named **pos/is4c-nf** in the downloaded folder. 
