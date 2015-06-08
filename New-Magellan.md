@@ -116,7 +116,7 @@ $ sudo chmod -R 777 ss-output
 
 Check the assignment of MAGELLAN_OUTPUT_DIR in SPH_Magellan_Scales.cs
 and drivers for other devices you plan to use.
-$ grep "MAGELLAN_OUTPUT_DIR =" *.cs
+```$ grep "MAGELLAN_OUTPUT_DIR =" *.cs```
 It should be "ss-output/", the same as the directory above, in all cases.
 
 If it isn't, open SPH_Magellan_Scale.cs and the other files in a text
@@ -168,15 +168,17 @@ Reading serial data
 and there may be another line of scale or scanner data such as S110000
 
 Now scan a barcode. It should be echoed to the window running pos.exe. E.g.:
-03120044618
+```03120044618```
 Then put something on the scale. Expect to see something like:
-S110023
+```S110023```
 where "23" is the weight, 23/100ths of a pound in this case.
 Remove the thing from the scale and two more lines will probably appear:
+```
 S141
 S1100000
 RECV FROM SCALE: S143
 PASS TO POS: S110000
+```
 the second indicating the scale is back to zero.
 To stop the driver type:
 ^C
@@ -191,9 +193,10 @@ The driver launch script posdriver-sph is set to not non-verbose mode for
 production use because the logfile can grow very large.  You can change
 it to verbose for debugging.  Be sure to re-install the version you
 want to run at boot, possibly with:
-$ posd swap
+```$ posd swap```
 
 A second attempt to run the driver in the foreground may get a message like:
+```
 $ sudo mono pos.exe -v
 
 Unhandled Exception: System.NullReferenceException: Object reference not set to an instance of an object
@@ -209,6 +212,7 @@ Unhandled Exception: System.NullReferenceException: Object reference not set to 
   at System.IO.SynchronizedWriter.WriteLine (System.String value) [0x00000] 
   at System.Console.WriteLine (System.String value) [0x00000] 
   at SPH.SPH_Magellan_Scale.Read () [0x00000] 
+```
 
 I don't know what to do about this.
 Doing again gets the same message.
@@ -216,6 +220,7 @@ Start the driver in the background, do a couple scans, stop it;
 then running it in foreground may work again.
 
 Open another terminal window and go to ss-ouput.
+```
 $ls -l will show something like:
 -rwxrwxrwx 1 nobody   nogroup     8 2012-10-27 17:14 13930410
 -rw-r--r-- 1 root     root        8 2012-10-27 17:34 15184740
@@ -223,6 +228,7 @@ $ls -l will show something like:
 -rw-r--r-- 1 root     root       12 2012-10-27 17:35 15210526
 -rw-r--r-- 1 root     root        8 2012-10-27 17:35 15216206
 -rw-r--r-- 1 root     root        5 2012-10-27 17:35 15217402
+```
 
 Files contain output like that echoed to the screen, without the LABELS:.
 There may be no files if the driver has been doing effective housekeeping,
@@ -234,6 +240,7 @@ scan and scale events are, if the -v option was used, also logged to
 a file named in the driver start script, begin with, posdriver-sph, for example:
 /var/run/posdriver-sph/pos.log
 You can watch this as it accumulates with:
+```
 $ tail -f /var/run/posdriver-sph/pos.log
 Reading serial data
 Received: rePoll
@@ -248,3 +255,4 @@ RECV FROM SCALE: S1440029
 PASS TO POS: S110029
 RECV FROM SCALE: S1440029
 ...
+```
