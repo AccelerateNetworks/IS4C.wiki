@@ -1,82 +1,82 @@
-* [CustomerAccountSuspensions](#CustomerAccountSuspensions)
-* [HouseVirtualCoupons](#HouseVirtualCoupons)
-* [MasterSuperDepts](#MasterSuperDepts)
-* [ProdCostHistory](#ProdCostHistory)
-* [ProductOriginsMap](#ProductOriginsMap)
-* [PurchaseOrder](#PurchaseOrder)
-* [PurchaseOrderItems](#PurchaseOrderItems)
-* [PurchaseOrderSummary](#PurchaseOrderSummary)
-* [ServiceScaleItemMap](#ServiceScaleItemMap)
-* [ServiceScales](#ServiceScales)
-* [ShelfTagQueues](#ShelfTagQueues)
-* [ShrinkReasons](#ShrinkReasons)
-* [SpecialDeptMap](#SpecialDeptMap)
-* [Stores](#Stores)
-* [VendorBreakdowns](#VendorBreakdowns)
-* [autoCoupons](#autoCoupons)
-* [batchBarcodes](#batchBarcodes)
-* [batchCutPaste](#batchCutPaste)
-* [batchList](#batchList)
-* [batchMergeTable](#batchMergeTable)
-* [batchType](#batchType)
+* [CustomerAccountSuspensions](#customeraccountsuspensions)
+* [HouseVirtualCoupons](#housevirtualcoupons)
+* [MasterSuperDepts](#mastersuperdepts)
+* [ProdCostHistory](#prodcosthistory)
+* [ProductOriginsMap](#productoriginsmap)
+* [PurchaseOrder](#purchaseorder)
+* [PurchaseOrderItems](#purchaseorderitems)
+* [PurchaseOrderSummary](#purchaseordersummary)
+* [ServiceScaleItemMap](#servicescaleitemmap)
+* [ServiceScales](#servicescales)
+* [ShelfTagQueues](#shelftagqueues)
+* [ShrinkReasons](#shrinkreasons)
+* [SpecialDeptMap](#specialdeptmap)
+* [Stores](#stores)
+* [VendorBreakdowns](#vendorbreakdowns)
+* [autoCoupons](#autocoupons)
+* [batchBarcodes](#batchbarcodes)
+* [batchCutPaste](#batchcutpaste)
+* [batchList](#batchlist)
+* [batchMergeTable](#batchmergetable)
+* [batchType](#batchtype)
 * [batches](#batches)
-* [cronBackup](#cronBackup)
-* [custAvailablePrefs](#custAvailablePrefs)
-* [custPreferences](#custPreferences)
-* [custReceiptMessage](#custReceiptMessage)
+* [cronBackup](#cronbackup)
+* [custAvailablePrefs](#custavailableprefs)
+* [custPreferences](#custpreferences)
+* [custReceiptMessage](#custreceiptmessage)
 * [custdata](#custdata)
-* [custdataBackup](#custdataBackup)
-* [customReceipt](#customReceipt)
-* [customReports](#customReports)
-* [dateRestrict](#dateRestrict)
+* [custdataBackup](#custdatabackup)
+* [customReceipt](#customreceipt)
+* [customReports](#customreports)
+* [dateRestrict](#daterestrict)
 * [departments](#departments)
-* [disableCoupon](#disableCoupon)
+* [disableCoupon](#disablecoupon)
 * [employees](#employees)
-* [houseCouponItems](#houseCouponItems)
-* [houseCoupons](#houseCoupons)
-* [likeCodes](#likeCodes)
-* [memContact](#memContact)
-* [memContactPrefs](#memContactPrefs)
-* [memDates](#memDates)
-* [memberCards](#memberCards)
-* [memberNotes](#memberNotes)
+* [houseCouponItems](#housecouponitems)
+* [houseCoupons](#housecoupons)
+* [likeCodes](#likecodes)
+* [memContact](#memcontact)
+* [memContactPrefs](#memcontactprefs)
+* [memDates](#memdates)
+* [memberCards](#membercards)
+* [memberNotes](#membernotes)
 * [meminfo](#meminfo)
 * [memtype](#memtype)
-* [originCountry](#originCountry)
-* [originCustomRegion](#originCustomRegion)
-* [originStateProv](#originStateProv)
+* [originCountry](#origincountry)
+* [originCustomRegion](#origincustomregion)
+* [originStateProv](#originstateprov)
 * [origins](#origins)
 * [parameters](#parameters)
 * [patronage](#patronage)
-* [prodDepartmentHistory](#prodDepartmentHistory)
-* [prodExtra](#prodExtra)
-* [prodFlags](#prodFlags)
-* [prodPhysicalLocation](#prodPhysicalLocation)
-* [prodPriceHistory](#prodPriceHistory)
-* [prodUpdate](#prodUpdate)
-* [productBackup](#productBackup)
-* [productUser](#productUser)
+* [prodDepartmentHistory](#proddepartmenthistory)
+* [prodExtra](#prodextra)
+* [prodFlags](#prodflags)
+* [prodPhysicalLocation](#prodphysicallocation)
+* [prodPriceHistory](#prodpricehistory)
+* [prodUpdate](#produpdate)
+* [productBackup](#productbackup)
+* [productUser](#productuser)
 * [products](#products)
 * [reasoncodes](#reasoncodes)
-* [scaleItems](#scaleItems)
+* [scaleItems](#scaleitems)
 * [shelftags](#shelftags)
 * [subdepts](#subdepts)
-* [superDeptEmails](#superDeptEmails)
-* [superDeptNames](#superDeptNames)
-* [superMinIdView](#superMinIdView)
+* [superDeptEmails](#superdeptemails)
+* [superDeptNames](#superdeptnames)
+* [superMinIdView](#superminidview)
 * [superdepts](#superdepts)
 * [suspension_history](#suspension_history)
 * [suspensions](#suspensions)
 * [taxrates](#taxrates)
 * [tenders](#tenders)
-* [upcLike](#upcLike)
-* [usageStats](#usageStats)
-* [vendorContact](#vendorContact)
-* [vendorDeliveries](#vendorDeliveries)
-* [vendorDepartments](#vendorDepartments)
-* [vendorItems](#vendorItems)
-* [vendorSKUtoPLU](#vendorSKUtoPLU)
-* [vendorSRPs](#vendorSRPs)
+* [upcLike](#upclike)
+* [usageStats](#usagestats)
+* [vendorContact](#vendorcontact)
+* [vendorDeliveries](#vendordeliveries)
+* [vendorDepartments](#vendordepartments)
+* [vendorItems](#vendoritems)
+* [vendorSKUtoPLU](#vendorskutoplu)
+* [vendorSRPs](#vendorsrps)
 * [vendors](#vendors)
 
 ### CustomerAccountSuspensions
@@ -96,19 +96,8 @@ savedDiscount            |SMALLINT       |
 savedChargeLimit         |MONEY          |
 savedMailFlag            |TINYINT        |
 
-Table: CustomerAccountSuspensions
-
-Columns:
-    username varchar
-    postdate datetime
-    post text
-    cardno int
-    reasoncode int
-
-Depends on:
-    none
-
 Use:
+Proposed replacement for suspensions. Not in use yet.
         
 ### HouseVirtualCoupons
 Name                     |Type           |Info
@@ -119,18 +108,9 @@ description              |VARCHAR(100)   |
 start_date               |DATETIME       |
 end_date                 |DATETIME       |
 
-Table: houseVirtualCoupons
-
-Columns:
-    card_no int
-    coupID int
-    description varchar
-    start_date datetime 
-    end_date datetime   
-
 Depends on:
-    houseCoupons
-    houseCouponItems
+* houseCoupons
+* houseCouponItems
 
 Use:
 Assign house coupons to members so
@@ -138,22 +118,15 @@ they can be applied without scanning
 a barcode
         
 ### MasterSuperDepts
+**View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 superID                  |INT            |
 super_name               |VARCHAR(50)    |
 dept_ID                  |INT            |
 
-View: MasterSuperDepts
-
-Columns:
-    superID int
-    super_name var_char
-    dept_ID int
-
-Depends on:
-    SuperMinIdView (view)
-    superDeptNames (table)
+**View**        
 
 Use:
 A department may belong to more than one superdepartment, but
@@ -178,16 +151,9 @@ originID                 |INT            |PK
 upc                      |VARCHAR(13)    |PK 
 active                   |TINYINT        |Default=1
 
-Table: ProductOriginsMap
-
-Columns:
-    upc int
-    originID int
-    active tinyint
-
 Depends on:
-    origins
-    products
+* origins
+* products
 
 Use:
 Maps products to multiple origins. A product
@@ -209,21 +175,6 @@ userID                   |INT            |
 vendorOrderID            |VARCHAR(25)    |
 vendorInvoiceID          |VARCHAR(25)    |
 standingID               |INT            |
-
-Table: PurchaseOrder
-
-Columns:
-    orderID int
-    vendorID int
-    creationDate datetime
-    placed tinyint
-    placedDate datetime
-    userID int
-    vendorOrderID varchar
-    vendorInvoiceID varchar
-
-Depends on:
-    none
 
 Use:
 Stores general an order from a vendor.
@@ -252,25 +203,9 @@ brand                    |VARCHAR(50)    |
 description              |VARCHAR(50)    |
 internalUPC              |VARCHAR(13)    |
 
-Table: PurchaseOrderItems
-
-Columns:
-    orderID int
-    sku varchar
-    quantity int
-    unitCost money
-    caseSize int
-    receivedDate datetime
-    receivedQty int
-    receivedTotalCost money
-    unitSize varchar
-    brand varchar
-    description varchar
-    internalUPC varchar
-
 Depends on:
-    PurchaseOrder (table)
-    vendorItems (table) 
+* PurchaseOrder (table)
+* vendorItems (table) 
 
 Use:
 Contains items to be purchased as part
@@ -304,18 +239,9 @@ numCredits               |INT            |
 oldest                   |DATETIME       |
 newest                   |DATETIME       |
 
-Table: PurchaseOrderSummary
-
-Columns:
-    vendorID INT
-    sku VARCHAR
-    totalReceived INT
-    casesReceived INT
-    oldest DATETIME
-    newest DATETIME
-
 Depends on:
-    PurchaseOrder, PurchaseOrderItems
+* PurchaseOrder
+* PurchaseOrderItems
 
 Use:
 Stores total quantities ordered for recent
@@ -337,15 +263,9 @@ Name                     |Type           |Info
 serviceScaleID           |INT            |PK 
 upc                      |VARCHAR(13)    |PK 
 
-Table: ServiceScaleItemMap
-
-Columns:
-    serviceScaleID int
-    upc varchar
-
 Depends on:
-    ServiceScales
-    scaleItems
+* ServiceScales
+* scaleItems
 
 Use:
 Join table to record which items are
@@ -360,16 +280,8 @@ scaleType                |VARCHAR(50)    |
 scaleDeptName            |VARCHAR(25)    |
 superID                  |INT            |
 
-Table: ServiceScales
-
-Columns:
-    serviceScaleID int
-    description varchar
-
-Depends on:
-    none
-
 Use:
+List service scales and network info.
         
 ### ShelfTagQueues
 Name                     |Type           |Info
@@ -403,23 +315,6 @@ opDB                     |VARCHAR(20)    |
 push                     |TINYINT        |Default=1
 pull                     |TINYINT        |Default=1
 
-Table: Stores
-
-Columns:
-    storeID int
-    description varchar
-    dbHost VARCHAR(50)
-    dbDriver VARCHAR(15)
-    dbUser VARCHAR(25)
-    dbPassword VARCHAR(25)
-    transDB VARCHAR(20)
-    opDB VARCHAR(20)
-    push int
-    pull int
-
-Depends on:
-    none
-
 Use:
 List of known stores. By convention
 storeID zero should NOT be used; it represents
@@ -447,18 +342,14 @@ Name                     |Type           |Info
 coupID                   |INT            |PK 
 description              |VARCHAR(30)    |
 
-Table: autoCoupons
-
-Columns:
-    coupID int
-    description varchar
-
 Depends on:
-    houseCoupons
-    houseCouponItems
+* houseCoupons
+* houseCouponItems
 
 Use:
 Apply coupons to transactions automatically
+**Deprecated. The houseCoupons table has the same
+functionality built in**.
         
 ### batchBarcodes
 Name                     |Type           |Info
@@ -474,21 +365,8 @@ vendor                   |VARCHAR(50)    |
 pricePerUnit             |VARCHAR(50)    |
 batchID                  |INT            |PK 
 
-Table: batchBarcodes
-
-Columns:
-    upc bigint or varchar, dbms dependent
-    description varchar(30)
-    normal_price dbms currency
-    brand varchar(50)
-    sku varchar(14)
-    size varchar(50)
-    units varchar(15)
-    vendor varchar(50)
-    batchID int
-
 Depends on:
-    batches (table)
+* batches (table)
 
 Use:
 This table has information for generating shelf tags
@@ -508,15 +386,8 @@ upc                      |VARCHAR(13)    |PK
 uid                      |INT            |PK 
 tdate                    |DATETIME       |
 
-Table: batchCutPaste
-
-Columns:
-    batchID int
-    upc varchar(13)
-    uid int
-
 Depends on:
-    batchList (table)
+* batchList (table)
 
 Use:
 This table is a clipboard for batches. uid is the logged in user, 
@@ -536,19 +407,8 @@ active                   |TINYINT        |
 pricemethod              |SMALLINT       |Default=0
 quantity                 |SMALLINT       |Default=0
 
-Table: batchList
-
-Columns:
-    listID int (auto increment)
-    upc varchar(13)
-    batchID int
-    salePrice dbms currency
-    active bit
-    pricemethod int
-    quantity int
-
 Depends on:
-    batches (table)
+* batches (table)
 
 Use:
 This table has a list of items in a batch.
@@ -569,18 +429,6 @@ upc                      |VARCHAR(13)    |PK
 description              |VARCHAR(30)    |
 batchID                  |INT            |PK 
 
-Table: batchMergeTable
-
-Columns:
-    startDate datetime
-    endDate datetime
-    upc varchar or int, dbms dependent
-    description varchar
-    batchID int
-
-Depends on:
-    none
-
 Use:
 This is a speedup table for reports. It's
 populated (daily) by a scheduled task.
@@ -595,16 +443,6 @@ Name                     |Type           |Info
 batchTypeID              |INT            |PK 
 typeDesc                 |VARCHAR(50)    |
 discType                 |INT            |
-
-Table: batchType
-
-Columns:
-    batchTypeID int
-    typeDesc varchar
-    discType int
-
-Depends on:
-    none
 
 Use:
 This table contains types of batches that
@@ -625,21 +463,8 @@ priority                 |INT            |
 owner                    |VARCHAR(50)    |
 transLimit               |TINYINT        |Default=0
 
-Table: batches
-
-Columns:
-    batchID int
-    startDate datetime
-    endDate datetime
-    batchName varchar
-    batchType int
-    discountType int
-    priority int
-    owner varchar
-    transLimit int
-
 Depends on:
-    batchType
+* batchType
 
 Use:
 This table contains basic information
@@ -655,15 +480,6 @@ Name                     |Type           |Info
 modified                 |DATETIME       |
 file_contents            |TEXT           |
 
-Table: cronBackup
-
-Columns:
-    modified datetime
-    file_contents text
-
-Depends on:
-    none
-
 Use:
 Store a copy of webserver's crontab
 in case update goes awry
@@ -675,16 +491,6 @@ custAvailablePrefID      |INT            |Increment
 pref_key                 |VARCHAR(50)    |PK 
 pref_default_value       |VARCHAR(100)   |
 pref_description         |TEXT           |
-
-Table: custAvailablePrefs
-
-Columns:
-    pref_key varchar
-    pref_default_value varchar
-    pref_description
-
-Depends on:
-    none
 
 Use:
 List of available customer preferences
@@ -698,16 +504,9 @@ custAvailablePrefID      |INT            |
 pref_key                 |VARCHAR(50)    |PK 
 pref_value               |VARCHAR(100)   |
 
-Table: custPreferences
-
-Columns:
-    card_no int
-    pref_key varchar
-    pref_value varchar
-
 Depends on:
-    custdata (table)
-    custAvailablePrefs (table)
+* custdata (table)
+* custAvailablePrefs (table)
 
 Use:
 Store customer-specific preferences
@@ -721,23 +520,16 @@ card_no                  |INT            |Indexed
 msg_text                 |VARCHAR(255)   |
 modifier_module          |VARCHAR(50)    |
 
-Table: custReceiptMessage
-
-Columns:
-    card_no int
-    msg_text varchar    
-    modifier_module varchar
-
 Depends on:
-    custdata (table)
+* custdata (table)
 
 Use:
 Create member-specific messages for
 receipts.
 
-- card_no is the member number
-- msg_text is the message itself
-- modifier_module is [optionally] the name
+* card_no is the member number
+* msg_text is the message itself
+* modifier_module is [optionally] the name
   of a class that should be invoked
   to potentially modify the message.
   An equity message, for example, might
@@ -771,36 +563,6 @@ blueLine                 |VARCHAR(50)    |
 Shown                    |TINYINT        |Default=1
 LastChange               |TIMESTAMP      |
 id                       |INT            |PK Increment Default=0
-
-Table: custdata
-
-Columns:
-    CardNo int
-    personNum tinyint
-    LastName varchar
-    FirstName varchar
-    CashBack double
-    Balance double
-    Discount smallint
-    MemDiscountLimit double
-    ChargeLimit double
-    ChargeOk tinyint
-    WriteChecks tinyint
-    StoreCoupons tinyint
-    Type varchar
-    memType
-    staff
-    SSI 
-    Purchases
-    NumberOfChecks
-    memCoupons
-    blueLine
-    Shown
-    LastChange
-    id int (auto increment)
-
-Depends on:
-    memtype
 
 Use:
 This is one of two "primary" tables dealing with membership
@@ -888,13 +650,6 @@ Shown                    |TINYINT        |Default=1
 LastChange               |TIMESTAMP      |
 id                       |INT            |PK Increment Default=0
 
-Table: custdataBackup
-
-Columns:
-    same as custdata
-
-Depends on:
-
 Use:
 Stores an older snapshot of custdata
 Easier to pull small bits of info from
@@ -906,16 +661,6 @@ text                     |VARCHAR(80)    |
 seq                      |INT            |PK 
 type                     |VARCHAR(20)    |PK 
 
-Table: customReceipt
-
-Columns:
-    text varchar
-    seq int
-    type varchar
-
-Depends on:
-    none
-
 Use:
 This table contains strings of text
 that originally lived in the lane's 
@@ -925,13 +670,13 @@ the name. Submit a patch if you want
 a saner name.
 
 Current valid types are:
-receiptHeader
-receiptFooter
-ckEndorse
-welcomeMsg
-farewellMsg
-trainingMsg
-chargeSlip
+* receiptHeader
+* receiptFooter
+* ckEndorse
+* welcomeMsg
+* farewellMsg
+* trainingMsg
+* chargeSlip
         
 ### customReports
 Name                     |Type           |Info
@@ -939,16 +684,6 @@ Name                     |Type           |Info
 reportID                 |INT            |PK 
 reportName               |VARCHAR(50)    |
 reportQuery              |TEXT           |
-
-Table: customReports
-
-Columns:
-    reportID int
-    reportName varchar
-    reportQuery text
-
-Depends on:
-    none
 
 Use:
 Save queries for later use
@@ -964,19 +699,10 @@ restrict_dow             |SMALLINT       |
 restrict_start           |TIME           |
 restrict_end             |TIME           |
 
-Table: dateRestrict
-
-Columns:
-    upc varchar
-    dept_ID int
-    restrict_date date
-    restrict_dow smallint
-    restrict_start time
-    restrict_end time
-
 Depends on:
-    products (table)
-    departments (table)
+* products (table)
+* departments (table)
+
 Use:
 Store restrictions for selling products at
 certain dates & times. Restrictions can be specified
@@ -1001,26 +727,6 @@ modifiedby               |INT            |
 margin                   |DOUBLE         |
 salesCode                |INT            |
 memberOnly               |SMALLINT       |Default=0
-
-Table: departments
-
-Columns:
-    dept_no smallint
-    dept_name varchar
-    dept_tax tinyint
-    dept_fs tinyint
-    dept_limit dbms currency
-    dept_minimum dbms currency
-    dept_discount tinyint
-    dept_see_id tinyint
-    modified datetime
-    modifiedby int
-    margin double
-    salesCode int
-    memberOnly smallint
-
-Depends on:
-    none
 
 Use:
 Departments are the primary level of granularity
@@ -1071,15 +777,6 @@ upc                      |VARCHAR(13)    |PK
 threshold                |SMALLINT       |Default=0
 reason                   |text           |
 
-Table: disableCoupon
-
-Columns:
-    upc varchar
-    reason text
-
-Depends on:
-    none
-
 Use:
 Maintain a list of manufacturer coupons
 the store does not accept. Most common
@@ -1105,23 +802,6 @@ frontendsecurity         |SMALLINT       |
 backendsecurity          |SMALLINT       |
 birthdate                |DATETIME       |
 
-Table: employees
-
-Columns:
-    emp_no int  
-    CashierPassword varchar
-    AdminPassword varchar
-    FirstName varchar
-    LastName varchar
-    JobTitle varchar
-    EmpActive int
-    frontendsecurity int
-    backendsecurity int
-    birthdate datetime
-
-Depends on:
-    none
-
 Use:
 Table of cashiers. emp_no identifies
 a cashier uniquely. CashierPassword and
@@ -1138,16 +818,6 @@ Name                     |Type           |Info
 coupID                   |INT            |PK 
 upc                      |VARCHAR(13)    |PK 
 type                     |VARCHAR(15)    |
-
-Table: houseCouponItems
-
-Columns:
-    coupID int
-    upc varchar
-    type varchar
-
-Depends on:
-    houseCoupons
 
 Use:
 WFC runs custom barcoded coupons with
@@ -1169,24 +839,6 @@ minType                  |VARCHAR(2)     |
 minValue                 |MONEY          |
 department               |INT            |
 auto                     |TINYINT        |Default=0
-
-Table: houseCoupons
-
-Columns:
-    coupID int
-    description varchar
-    startDate datetime
-    endDate datetime
-    limit smallint
-    memberOnly smallint
-    discountType varchar
-    discountValue double
-    minType varchar
-    minValue double
-    department int
-
-Depends on:
-    houseCouponItems
 
 Use:
 WFC runs custom barcoded coupons with
@@ -1279,15 +931,6 @@ Name                     |Type           |Info
 likeCode                 |INT            |PK 
 likeCodeDesc             |VARCHAR(50)    |
 
-Table: likeCodes
-
-Columns:
-    likeCode int
-    likeCodeDesc varchar
-
-Depends on:
-    upcLike (table)
-
 Use:
 Like Codes group sets of items that will always
 have the same price. It's mostly used for produce,
@@ -1302,15 +945,6 @@ Name                     |Type           |Info
 card_no                  |INT            |PK 
 pref                     |INT            |
 
-Table: memContact
-
-Columns:
-    card_no int
-    pref    int
-
-Depends on:
-    custdata (table)
-
 Use:
 Contact preferences
     0 => no contact
@@ -1324,15 +958,6 @@ Name                     |Type           |Info
 pref_id                  |INT            |PK 
 pref_description         |VARCHAR(50)    |
 
-Table: memContactPrefs
-
-Columns:
-    pref_id int
-    pref_description varchar
-
-Depends on:
-    none
-
 Use:
 List of available member contact preferences
 Describes values in memContact.pref
@@ -1344,16 +969,6 @@ card_no                  |INT            |PK
 start_date               |DATETIME       |
 end_date                 |DATETIME       |
 
-Table: memDates
-
-Columns:
-    card_no int
-    start_date datetime
-    end_date datetime
-
-Depends on:
-    custdata (table)
-
 Use:
 Start and end dates for a membership.
 Both date fields optional.
@@ -1363,15 +978,6 @@ Name                     |Type           |Info
 -------------------------|---------------|----------
 card_no                  |INT            |PK Default=0
 upc                      |VARCHAR(13)    |PK 
-
-Table: memberCards
-
-Columns:
-    card_no int
-    upc varchar
-
-Depends on:
-    custdata (table)
 
 Use:
 WFC has barcoded member identification cards.
@@ -1386,16 +992,8 @@ note                     |TEXT           |
 stamp                    |DATETIME       |
 username                 |VARCHAR(50)    |
 
-Table: memberNotes
-
-Columns:
-    cardno int
-    note text
-    stamp datetime
-    username varchar(50)
-
 Depends on:
-    custdata (table)
+* custdata (table)
 
 Use:
 This table just holds generic blobs of text
@@ -1421,25 +1019,8 @@ email_2                  |VARCHAR(50)    |
 ads_OK                   |TINYINT        |Default=1
 modified                 |DATETIME       |
 
-Table: meminfo
-
-Columns:
-    card_no int
-    last_name varchar
-    first_name varchar
-    othlast_name varchar
-    othfirst_name varchar
-    street varchar
-    city varchar
-    state varchar
-    zip varchar 10
-    phone varchar
-    email_1 varchar
-    email_2 varchar
-    ads_OK tinyint
-
 Depends on:
-    custdata (table)
+* custdata (table)
 
 Use:
 This table has contact information for a member,
@@ -1484,19 +1065,6 @@ discount                 |SMALLINT       |
 staff                    |TINYINT        |
 ssi                      |TINYINT        |
 
-Table: memtype
-
-Columns:
-    memtype tinyint
-    memDesc varchar
-    custdataType varchar
-    discount int
-    staff int
-    ssi int
-
-Depends on:
-    none
-
 Use:
 Housekeeping. If you want to sort people in
 custdata into more categories than just
@@ -1515,15 +1083,6 @@ countryID                |INT            |PK Increment
 name                     |VARCHAR(50)    |
 abbr                     |VARCHAR(5)     |
 
-Table: originCountry
-
-Columns:
-    countryID int
-    name varchar
-
-Depends on:
-    origins
-
 Use:
 This table lists countries
         
@@ -1532,15 +1091,6 @@ Name                     |Type           |Info
 -------------------------|---------------|----------
 customID                 |INT            |PK Increment 
 name                     |VARCHAR(50)    |
-
-Table: originCustomRegion
-
-Columns:
-    customID int
-    name varchar
-
-Depends on:
-    origins
 
 Use:
 This table lists custom defined
@@ -1553,15 +1103,6 @@ Name                     |Type           |Info
 stateProvID              |INT            |PK Increment 
 name                     |VARCHAR(50)    |
 abbr                     |VARCHAR(5)     |
-
-Table: originStateProv
-
-Columns:
-    stateProvID int
-    name varchar
-
-Depends on:
-    origins
 
 Use:
 This table lists major sub-national
@@ -1578,19 +1119,10 @@ local                    |TINYINT        |Default=0
 name                     |VARCHAR(100)   |
 shortName                |VARCHAR(50)    |
 
-Table: origins
-
-Columns:
-    originID int
-    countryID int
-    stateProvID int
-    customID int
-    local int
-
 Depends on:
-    originCountry
-    originStateProv
-    originCustomRegion
+* originCountry
+* originStateProv
+* originCustomRegion
 
 Use:
 This table defines locations.
@@ -1607,18 +1139,6 @@ lane_id                  |SMALLINT       |PK
 param_key                |VARCHAR(100)   |PK 
 param_value              |VARCHAR(255)   |
 is_array                 |TINYINT        |
-
-Table: parameters
-
-Columns:
-    store_id int
-    lane_id int
-    param_key varchar
-    param_value varchar
-    is_array int
-
-Depends on:
-    none
 
 Use:
 Partial replacement for ini.php.
@@ -1658,18 +1178,8 @@ dept_ID                  |INT            |
 uid                      |INT            |
 prodUpdateID             |BIGINT UNSIGNED|Indexed 
 
-Table: prodDepartmentHistory
-
-Columns:
-    prodDepartmentHistoryID int
-    upc varchar(13)
-    modified datetime
-    dept_ID int
-    uid int
-    prodUpdateID int
-
 Depends on:
-    prodUpdate (table)
+* prodUpdate (table)
 
 Use:
 This table holds a compressed version of prodUpdate.
@@ -1690,22 +1200,8 @@ case_quantity            |VARCHAR(15)    |
 case_cost                |MONEY          |
 case_info                |VARCHAR(100)   |
 
-Table: prodExtra
-
-Columns:
-    upc int or varchar, dbms dependent
-    distributor varchar
-    manufacturer varchar
-    cost dbms currency
-    margin dbms currency
-    variable_pricing tinyint
-    location varchar
-    case_quantity varchar
-    case_cost dbms currency
-    case_info varchar
-
 Depends on:
-    products (table)
+* products (table)
 
 Use:
 Don't add to it.
@@ -1722,14 +1218,8 @@ Name                     |Type           |Info
 bit_number               |TINYINT        |PK 
 description              |VARCHAR(50)    |
 
-Table: prodFlags
-
-Columns:
-    bit_number int
-    description varchar
-
 Depends on:
-    products (table)
+* products (table)
 
 Use:
 Properties for the product table's
@@ -1746,19 +1236,8 @@ shelf_set                |SMALLINT       |Default=0
 shelf                    |SMALLINT       |Default=0
 location                 |INT            |Default=0
 
-Table: prodPhysicalLocation
-
-Columns:
-    upc varchar
-    store_id smallint
-    section smallint
-    subsection smallint
-    shelf_set smallint
-    shelf smallint
-    location int
-
 Depends on:
-    products (table)
+* products (table)
 
 Use:
 Storing physical location of products within a store.
@@ -1791,18 +1270,8 @@ price                    |MONEY          |
 uid                      |INT            |
 prodUpdateID             |BIGINT UNSIGNED|Indexed 
 
-Table: prodPriceHistory
-
-Columns:
-    prodPriceHistory int
-    upc varchar(13)
-    modified datetime
-    price decimal(10,2)
-    uid int
-    prodUpdateID int
-
 Depends on:
-    prodUpdate (table)
+* prodUpdate (table)
 
 Use:
 This table holds a compressed version of prodUpdate.
@@ -1830,29 +1299,8 @@ forceQty                 |TINYINT        |
 noDisc                   |TINYINT        |
 inUse                    |TINYINT        |
 
-Table: prodUpdate
-
-Columns:
-    prodUpdateID int
-    updateType varchar
-    upc int or varchar, dbms dependent
-    description varchar
-    price dbms currency
-    salePrice dbms currency
-    cost dbms currency
-    dept int
-    tax bit
-    fs bit
-    scale bit
-    likeCode int
-    modified datetime
-    user int
-    forceQty bit
-    noDisc bit
-    inUse bit
-
 Depends on:
-    products (table)
+* products (table)
 
 Use:
 In theory, every time a product is change in fannie,
@@ -1906,13 +1354,8 @@ current_origin_id        |INT            |Default=0
 auto_par                 |DOUBLE         |Default=0
 id                       |INT            |PK Increment Default=0
 
-Table: productBackup
-
-Columns:
-    same as products
-
 Depends on:
-    products (table)
+* products (table)
 
 Use:
 Stores an older snapshot of products
@@ -1931,13 +1374,8 @@ long_text                |TEXT           |
 enableOnline             |TINYINT        |
 soldOut                  |TINYINT        |Default=0
 
-Table: productUser
-
-Columns:
-    upc int or varchar, dbms dependent
-
 Depends on:
-    products (table)
+* products (table)
 
 Use:
 Longer product descriptions for use in
@@ -1989,55 +1427,6 @@ default_vendor_id        |INT            |Default=0
 current_origin_id        |INT            |Default=0
 auto_par                 |DOUBLE         |Default=0
 id                       |INT            |PK Increment Default=0
-
-Table: products
-
-Columns:
-    upc int or varchar, dbms dependent
-    description varchar
-    brand varchar
-    formatted_name varchar
-    normal_price double
-    pricemethod smallint
-    groupprice double
-    quantity smallint
-    special_price double
-    specialpricemethod smallint
-    specialgroupprice double
-    specialquantity smallint
-    special_limit tinyint
-    start_date datetime
-    end_date datetime
-    department smallint
-    size varchar
-    tax smallint
-    foodstamp tinyint
-    scale tinyint
-    scaleprice tinyint
-    mixmatchcode varchar
-    modified datetime
-    advertised tinyint
-    tareweight double
-    discount smallint
-    discounttype tinyint
-    line_item_discountable tinyint
-    unitofmeasure varchar
-    wicable tinyint
-    qttyEnforced tinyint
-    idEnforced tinyint
-    cost double
-    inUse tinyint
-    numflag int
-    subdept smallint
-    deposit double
-    local tinyint
-    store_id smallint
-    default_vendor_id int
-    current_origin_id
-    id int auto_increment
-
-Depends on:
-    none
 
 Use:
 This table lists items in the system.
@@ -2172,14 +1561,8 @@ Name                     |Type           |Info
 textStr                  |VARCHAR(100)   |
 mask                     |INT            |PK Default=0
 
-Table: reasoncodes
-
-Columns:
-    textStr varchar
-    mask int
-
 Depends on:
-    suspensions
+* suspensions
 
 Use:
 Reason code work in conjunction with suspended
@@ -2205,25 +1588,6 @@ label                    |INT            |
 graphics                 |INT            |
 modified                 |DATETIME       |
 
-Table: scaleItems
-
-Columns:
-    plu varchar
-    price float
-    itemdesc varchar
-    exceptionprice float
-    weight tinyint
-    bycount tinyint
-    tare float
-    shelflife int
-    text text
-    reportingClass varchar
-    label int
-    graphics int
-
-Depends on:
-    none
-
 Use:
 This holds info for deli-scale items. It's
 formatted to match what the Hobart
@@ -2244,24 +1608,6 @@ vendor                   |VARCHAR(50)    |
 pricePerUnit             |VARCHAR(50)    |
 count                    |TINYINT        |Default=1
 
-Table: shelftags
-
-Columns:
-    id int
-    upc int or varchar, dbms dependent
-    description varchar
-    normal_price dbms currency
-    brand varchar
-    sku varchar
-    size varchar
-    units int
-    vendor varchar
-    pricePerUnit varchar
-    count int 
-
-Depends on:
-    none
-
 Use:
 Data for generating shelf tag PDFs. id is used 
 to segment sets into different PDF documents.
@@ -2280,15 +1626,8 @@ subdept_no               |SMALLINT       |PK
 subdept_name             |VARCHAR(30)    |
 dept_ID                  |SMALLINT       |
 
-Table: subdepts
-
-Columns:
-    subdept_no smallint
-    subdept_name varchar
-    dept_ID smallint
-
 Depends on:
-    departments (table)
+* departments (table)
 
 Use:
 A department may contain multiple subdepartments.
@@ -2302,14 +1641,8 @@ Name                     |Type           |Info
 superID                  |INT            |PK 
 emailAddress             |VARCHAR(255)   |
 
-Table: superDeptEmails
-
-Columns:
-    superID int
-    email_address varchar
-
 Depends on:
-    superdepts (table)
+* superdepts (table)
 
 Use:
 Associating a person or people with
@@ -2328,33 +1661,25 @@ Name                     |Type           |Info
 superID                  |INT            |PK 
 super_name               |VARCHAR(50)    |
 
-Table: superDeptNames
-
-Columns:
-    superID int
-    super_name varchar
-
 Depends on:
-    departments (table)
+* departments (table)
 
 Use:
 Super departments contain departments. For the
 sake of humans they have names. Those go here.
         
 ### superMinIdView
+**View**
+
 Name                     |Type           |Info
 -------------------------|---------------|----------
 superID                  |INT            |
 dept_ID                  |INT            |
 
-View: superMinIdView
-
-Columns:
-    superID int
-    dept_ID
+**View**
 
 Depends on:
-    superdepts
+* superdepts
 
 Use:
 This view exists solely because MySQL won't let
@@ -2366,14 +1691,8 @@ Name                     |Type           |Info
 superID                  |INT            |PK 
 dept_ID                  |INT            |PK 
 
-Table: superdepts
-
-Columns:
-    superID int
-    dept_ID
-
 Depends on:
-    departments (table)
+* departments (table)
 
 Use:
 Super departments contain departments. A department
@@ -2394,17 +1713,8 @@ post                     |TEXT           |
 cardno                   |INT            |
 reasoncode               |INT            |
 
-Table: suspension_history
-
-Columns:
-    username varchar
-    postdate datetime
-    post text
-    cardno int
-    reasoncode int
-
 Depends on:
-    suspensions (table)
+* suspensions (table)
 
 Use:
 This table just keeps a record of member accounts
@@ -2423,22 +1733,8 @@ discount                 |INT            |
 chargelimit              |MONEY          |
 reasoncode               |INT            |
 
-Table: suspensions
-
-Columns:
-    cardno int
-    type char
-    memtype1 int
-    memtype2 varchar
-    reason text
-    suspDate datetime
-    mailflag int
-    discount int
-    chargelimit dbms currency
-    reasoncode int
-
 Depends on:
-    custdata (table)
+* custdata (table)
 
 Use:
 suspensions are a way of putting a membership on
@@ -2467,16 +1763,6 @@ id                       |INT            |PK
 rate                     |FLOAT          |
 description              |VARCHAR(50)    |
 
-Table: taxrates
-
-Columns:
-    id int
-    rate float
-    description varchar
-
-Depends on:
-    none
-
 Use:
 List of applicable tax rates. By convention,
 id 0 should be used for untaxed goods. Only
@@ -2495,21 +1781,6 @@ MinAmount                |MONEY          |Default=0.01
 MaxAmount                |MONEY          |Default=1000
 MaxRefund                |MONEY          |Default=1000
 TenderModule             |VARCHAR(50)    |Default='TenderModule'
-
-Table: tenders
-
-Columns:
-    TenderID smallint
-    TenderCode varchar
-    TenderName varchar
-    TenderType varchar
-    ChangeMessage varchar
-    MinAmount double
-    MaxAmount double
-    MaxRefund double
-
-Depends on:
-    none
 
 Use:
 List of tenders IT CORE accepts. TenderCode
@@ -2531,14 +1802,8 @@ Name                     |Type           |Info
 upc                      |VARCHAR(13)    |PK 
 likeCode                 |INT            |
 
-Table: upcLike
-
-Columns:
-    upc varchar or int, dbms dependent
-    likeCode int
-
 Depends on:
-    likeCodes (table)
+* likeCodes (table)
 
 Use:
 Lists the items contained in each like code
@@ -2553,19 +1818,6 @@ referrer                 |VARCHAR(100)   |
 userHash                 |VARCHAR(40)    |
 ipHash                   |VARCHAR(40)    |
 
-Table: usageStats
-
-Columns:
-    usageID int
-    tdate datetime
-    pageName varchar
-    referrer varchar
-    userHash varchar
-    ipHash varchar
-
-Depends on:
-    none
-
 Use:
 Internal usage metrics. Tracks visits
         
@@ -2578,19 +1830,6 @@ fax                      |VARCHAR(15)    |
 email                    |VARCHAR(50)    |
 website                  |VARCHAR(100)   |
 notes                    |TEXT           |
-
-Table: vendorContact
-
-Columns:
-    vendorID int
-    phone varchar
-    fax varchar
-    email varchar
-    website varchar
-    notes text
-
-Depends on:
-    none
 
 Use:
 Information about how to contact a vendor
@@ -2611,25 +1850,6 @@ thursday                 |TINYINT        |Default=0
 friday                   |TINYINT        |Default=0
 saturday                 |TINYINT        |Default=0
 
-Table: vendorDeliveries
-
-Columns:
-    vendorID int
-    frequency varchar
-    regular int
-    nextDelivery datetime
-    nextNextDelivery datetime
-    sunday int
-    monday int
-    tuesday int
-    wednesday int
-    thursday int
-    friday int
-    saturday int
-
-Depends on:
-    none
-
 Use:
 Schedule of vendor deliveries
         
@@ -2643,18 +1863,8 @@ margin                   |FLOAT          |
 testing                  |FLOAT          |
 posDeptID                |INT            |
 
-Table: vendorDepartments
-
-Columns:
-    vendorID int
-    deptID int
-    name varchar
-    margin float
-    testing float
-    posDeptID int
-
 Depends on:
-    vendors (table)
+* vendors (table)
 
 Use:
 This table contains a vendors product categorization.
@@ -2683,23 +1893,9 @@ vendorID                 |INT            |PK Indexed
 srp                      |MONEY          |
 modified                 |datetime       |
 
-Table: vendorItems
-
-Columns:
-    upc varchar
-    sku varchar
-    brand varchar
-    description varchar
-    size varchar
-    units int
-    cost dbms currency
-    saleCost dbms currency
-    vendorDept int
-    vendorID int
-
 Depends on:
-    vendors (table)
-    vendorDepartments (table)
+* vendors (table)
+* vendorDepartments (table)
 
 Use:
 This table has items from vendors. Cost
@@ -2733,17 +1929,10 @@ vendorID                 |INT            |PK
 sku                      |VARCHAR(13)    |PK 
 upc                      |VARCHAR(13)    |Indexed 
 
-Table: vendorSKUtoPLU
-
-Columns:
-    vendorID int
-    sku varchar
-    upc varchar
-
 Depends on:
-    vendors (table)
-    vendorItems (table)
-    products (table)
+* vendors (table)
+* vendorItems (table)
+* products (table)
 
 Use:
 Table mapping vendor SKUs to 
@@ -2757,16 +1946,9 @@ vendorID                 |INT            |PK
 upc                      |VARCHAR(13)    |PK 
 srp                      |MONEY          |
 
-Table: vendorSRPs
-
-Columns:
-    vendorID int
-    upc varchar
-    srp decimal(10,2)
-
 Depends on:
-    vendorItems (table)
-    vendorDepartments (table)
+* vendorItems (table)
+* vendorDepartments (table)
 
 Use:
 This table contains SRPs for items
@@ -2792,15 +1974,6 @@ email                    |VARCHAR(50)    |
 website                  |VARCHAR(100)   |
 notes                    |TEXT           |
 localOriginID            |INT            |Default=0
-
-Table: vendors
-
-Columns:
-    vendorID int
-    vendorName varchar
-
-Depends on:
-    none
 
 Use:
 List of known vendors. Pretty simple.

@@ -99,6 +99,13 @@ First [Download CORE](#Download-CORE) as described above.
   values so the single machine fills both roles. In the latter setup, the
   server database name must be different than the lane operational and
   transaction database names.
+* Adding hardware peripherals. Scanner scale and card terminals are managed by the [[New Magellan]] driver.
+
+## Linking Components: Office => Lane
+To link lane(s) to Office, go to the Office install/config page. Enter the number of lanes and save. Now fill in the IP address(es), MySQL username(s), MySQL password(s), and database name(s) for the connected lanes. Note that the lane firewall must allow connections to MySQL on port 3306 and the MySQL user account on the lane must be configured to allow remote access. Use the GRANT command in MySQL to create user accounts or add remote access to an existing account.
+
+## Linking Components: Lane => Office
+To link a lane back to Office, go to the lane's install/config page. Enter Office's IP and MySQL credentials in the *Server* database section. Use Office's *transactional* database name for the lane's server database name setting. Note that the firewall on Office must allow connections to MySQL on port 3306 and the MySQL user account on the server must be configured to allow remote access. Use the GRANT command in MySQL to create user accounts or add remote access to an existing account.
 
 ## Performance Tuning
 CORE should work just fine without any special tuning but this section includes a handful of ideas. Optimizing the performance of PHP, Apache, and MySQL are all well-worn topics and most advice online is good. The only major difference in the case of POS is that network time is not a major consideration so something like gzip compression that uses extra CPU to reduce the request body size may not be a good tradeoff.
