@@ -8,20 +8,37 @@ What sort of conditions? Out of the box, CORE supports a few kinds of sale prici
 * Sliding Member Sale - the item will be discounted by the specified amount for members. A sale price of 0.10 will reduce the price by 10 cents for members. The use case is similar to Percent Member Sale.
 
 ### Batch Types
+![](http://docs.core-pos.com/i/Fannie-batch-types.png)
+
 Before you can make sales batches, you need to define a batch type or two. Batch types define the exist to define conditions - that is, how the sale price is applied - and for organizational purposes. You can have multiple batch types with the same style of pricing - e.g., Co+op Deals as well as Public Sales - to match batches with store signage or other internal logistics. To add, remove, or adjust batch types click Manage Batch Types in the Sales Batches menu (Site Map: Batch Type Editor)
 
 ### Creating a Sales Batch
-With batch types in place, you can create a sales batch. Go to Sales Batches in the Sales Batches menu (Site Map: Sales Batches). At the top of this page are fields to create a new batch. The remainder of the page lists existing batches. You can view all batches, pending batches (haven't happened yet), current batches (on sale now), or historical batches (done & over).
 
-Batches can be tagged and filtered by owner. This feature is dependent on super departments. It's also optional, so feel free to ignore it.
+With batch types in place, you can create a sales batch. Go to Sales Batches in the Sales Batches menu (Site Map: Sales Batches). At the top of this page are fields to create a new batch. The remainder of the page lists existing batches. 
+
+![](http://docs.core-pos.com/i/Fannie_batch-filters.png) 
+Batches can be tagged and filtered by owner. This feature is dependent on super departments. It's also optional, so feel free to ignore it.  You can view all batches, pending batches (haven't happened yet), current batches (on sale now), or historical batches (done & over).
+
+![](http://docs.core-pos.com/i/Fannie_create-batch.png)
 
 To create a new batch, select a type at the top and plug in a name for the batch, a start date, and an end date, then click the Add button. This simply adds a new batch to the list below.
 
+![](http://docs.core-pos.com/i/Sales_Batches_Tool_edit-options.png)
+
 To add item to your batch, click on the batch's name. To make any alterations to the batch type, name, or dates, click the edit/pencil icon. To delete a batch, click the delete/trash icon.
+
+*Add item to batch, step 1*
+![](http://docs.core-pos.com/i/Sales_Batches-add-item-1.png)
+*Add item to batch, step 2*
+![](http://docs.core-pos.com/i/Sales_Batches-add-item-2.png)
 
 Clicking a batch's name goes to the item level view. From here, you can add, remove, or re-price items in a batch. First, enter a UPC and click add (or press enter). If the item is found, its description and regular price are displayed with a field for sale price. Plug in a sale price and hit enter again. Tip: if you miskeyed the UPC, just leave sale price blank and hit enter to start over.
 
+![](http://docs.core-pos.com/i/Fannie_batchlist-edititem.png)
+
 The list of items in the batch is editable in a similar manner to the list of batches. Click the trash icon to remove an item from the batch or the pencil icon to edit the sale price. When editing, sale prices are expressed as two numbers, e.g. 1 for $1.99. You can use this to set up quantity-specific sales like 3-for-$1; this option is omitted from the default "add item" interface simply because it's not used very often.
+
+![](http://docs.core-pos.com/i/Sales_Batches_Tool_-Force-batch.png)
 
 The last option of note in the item view is Force Batch. Typically sale pricing is applied on the start date during normal nightly database tasks. If you need an item on sale immediately - for instance, if a new item was just added to a live sale - this option will re-price all items in the batch. Stop Sale is the opposite of Force Batch. Using Stop Sale will immediately take all items in the batch off sale. Changing batch dates is often necessary after stopping a sale to prevent overnight tasks from re-enabling it.
 
