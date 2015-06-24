@@ -53,6 +53,8 @@ This section addresses common scenarios and questions pertaining to items. The _
   * Create a sales batch and add the item, or simply add it to an existing batch. If it needs to go on sale immediately, use the Force Batch option. See [[Sales Batches]] for more details.
 * How do I take an item off sale?
   * First look up the item on the price change page. Examine the green Sale Price row to find out which batch the item is in. Then go to that batch and delete the item. You may need to return to the price change page and re-submit the item to make the change immediate.
+* What does "_Batch: Unknown_" mean?
+  * Unknown means the item is on sale but doesn't match any current batch - i.e., there is no batch with applicable dates containing the item. The most common cause would be forcing a batch that shouldn't apply to the current day. Editing batch dates could also cause some same-day issues.
 * Why does an item show a message about not being for sale?
   * It's likely not marked InUse. It's a soft error that cashiers can bypass, but to remove the warning look up the item on the price change page, check InUse checkbox, then click Update Item.
 * Why is the lane saying "place item on scale"?
