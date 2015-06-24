@@ -28,8 +28,11 @@ To create a new batch, select a type at the top and plug in a name for the batch
 To add item to your batch, click on the batch's name. To make any alterations to the batch type, name, or dates, click the edit/pencil icon. To delete a batch, click the delete/trash icon.
 
 *Add item to batch, step 1*
+
 ![](http://docs.core-pos.com/i/Sales_Batches-add-item-1.png)
+
 *Add item to batch, step 2*
+
 ![](http://docs.core-pos.com/i/Sales_Batches-add-item-2.png)
 
 Clicking a batch's name goes to the item level view. From here, you can add, remove, or re-price items in a batch. First, enter a UPC and click add (or press enter). If the item is found, its description and regular price are displayed with a field for sale price. Plug in a sale price and hit enter again. Tip: if you miskeyed the UPC, just leave sale price blank and hit enter to start over.
@@ -57,7 +60,11 @@ CORE provides special tools for importing Co+op Deals sales under Sales Batches 
 ### Vendor Pricing
 Vendor Pricing can be a complicated subject, but in a nutshell it involves importing the vendor's catalog to get cost-of-goods information, then comparing current pricing and margin goals with cost-of-goods to find items above or below margin. The tool for reviewing margin and assembling price change batches is under Sales Batches => Vendor Pricing, then Create Price Change Batch (Site Map: Vendor Price Change).
 
+![](http://docs.core-pos.com/i/Fannie_create-price-change-batch.png)
+
 The first screen requires a vendor choice. Optionally, choose a super department to display only items from that grouping. The _Show all items_ should usually be left as "No". Setting it to "Yes" will include items with the current price matches the margin-based suggested price. Since these prices don't need to change including them just adds extra rows.
+
+![](http://docs.core-pos.com/i/Fannie_-_Create_Price_Change_Batch-Add.png)
 
 The next screen shows items from the vendor with cost, the current retail price, the margin at the current price, a suggested retail price, and the margin that would result from using the suggested retail price. Green lines are currently priced above the margin goal; red lines are currently priced below the margin goal. The _Var_ column indicates variable priced items that do not follow standard margin rules. These rows will always be white.
 
