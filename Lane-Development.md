@@ -17,6 +17,7 @@
     * [[POS Databases]]
     * [[POS Debugging]]
     * [[POS Pages]]
+    * [[Customer-Specific Notifications]]
   * Miscellaneous
     * [[GS1 Databar Support]]
 * Cookbook Recipes
