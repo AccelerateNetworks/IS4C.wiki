@@ -1,6 +1,13 @@
 * [CustomerAccountSuspensions](#customeraccountsuspensions)
+* [CustomerAccounts](#customeraccounts)
+* [CustomerNotifications](#customernotifications)
+* [Customers](#customers)
+* [FloorSections](#floorsections)
 * [HouseVirtualCoupons](#housevirtualcoupons)
+* [IgnoredBarcodes](#ignoredbarcodes)
 * [MasterSuperDepts](#mastersuperdepts)
+* [PriceRuleTypes](#priceruletypes)
+* [PriceRules](#pricerules)
 * [ProdCostHistory](#prodcosthistory)
 * [ProductOriginsMap](#productoriginsmap)
 * [PurchaseOrder](#purchaseorder)
@@ -99,6 +106,70 @@ savedMailFlag            |TINYINT        |
 Use:
 Proposed replacement for suspensions. Not in use yet.
         
+### CustomerAccounts
+Name                     |Type           |Info
+-------------------------|---------------|----------
+customerAccountID        |INT            |PK Increment 
+cardNo                   |INT            |Indexed 
+memberStatus             |VARCHAR(10)    |Default='PC'
+activeStatus             |VARCHAR(10)    |Default=''
+customerTypeID           |INT            |Default=1
+chargeBalance            |MONEY          |Default=0
+chargeLimit              |MONEY          |Default=0
+idCardUPC                |VARCHAR(13)    |
+startDate                |DATETIME       |
+endDate                  |DATETIME       |
+addressFirstLine         |VARCHAR(100)   |
+addressSecondLine        |VARCHAR(100)   |
+city                     |VARCHAR(50)    |
+state                    |VARCHAR(10)    |
+zip                      |VARCHAR(10)    |
+contactAllowed           |TINYINT        |Default=1
+contactMethod            |VARCHAR(10)    |Default='mail'
+modified                 |DATETIME       |
+This model has yet to be documented
+### CustomerNotifications
+Name                     |Type           |Info
+-------------------------|---------------|----------
+customerNotificationID   |INT            |PK Increment 
+cardNo                   |INT            |
+customerID               |INT            |Default=0
+source                   |VARCHAR(50)    |
+type                     |VARCHAR(50)    |
+message                  |VARCHAR(255)   |
+modifierModule           |VARCHAR(50)    |
+
+Use:
+Display account specific or customer specific
+messages in various ways at the lane.
+### Customers
+Name                     |Type           |Info
+-------------------------|---------------|----------
+customerID               |INT            |PK Increment 
+customerAccountID        |INT            |
+cardNo                   |INT            |
+firstName                |VARCHAR(50)    |
+lastName                 |VARCHAR(50)    |
+chargeAllowed            |TINYINT        |Default=1
+checksAllowed            |TINYINT        |Default=1
+discount                 |TINYINT        |Default=0
+accountHolder            |TINYINT        |Default=0
+staff                    |TINYINT        |Default=0
+phone                    |VARCHAR(20)    |
+altPhone                 |VARCHAR(20)    |
+email                    |VARCHAR(50)    |
+memberPricingAllowed     |TINYINT        |Default=0
+memberCouponsAllowed     |TINYINT        |Default=0
+lowIncomeBenefits        |TINYINT        |Default=0
+modified                 |DATETIME       |
+This model has yet to be documented
+### FloorSections
+Name                     |Type           |Info
+-------------------------|---------------|----------
+floorSectionID           |INT            |PK Increment 
+storeID                  |INT            |Default=1
+name                     |VARCHAR(50)    |
+This model has yet to be documented
 ### HouseVirtualCoupons
 Name                     |Type           |Info
 -------------------------|---------------|----------
@@ -117,6 +188,12 @@ Assign house coupons to members so
 they can be applied without scanning
 a barcode
         
+### IgnoredBarcodes
+Name                     |Type           |Info
+-------------------------|---------------|----------
+upc                      |VARCHAR(13)    |PK 
+reason                   |VARCHAR(50)    |Default='PLU Item'
+This model has yet to be documented
 ### MasterSuperDepts
 **View**
 
@@ -134,6 +211,22 @@ has one "master" superdepartment. This avoids duplicating
 rows in some reports. By convention, a department's
 "master" superdepartment is the one with the lowest superID.
         
+### PriceRuleTypes
+Name                     |Type           |Info
+-------------------------|---------------|----------
+priceRuleTypeID          |INT            |PK Increment 
+description              |VARCHAR(50)    |
+This model has yet to be documented
+### PriceRules
+Name                     |Type           |Info
+-------------------------|---------------|----------
+priceRuleID              |INT            |PK Increment 
+priceRuleTypeID          |INT            |
+minMargin                |DOUBLE         |Default=0
+maxPrice                 |DOUBLE         |Default=0
+reviewDate               |DATETIME       |
+details                  |TEXT           |
+This model has yet to be documented
 ### ProdCostHistory
 Name                     |Type           |Info
 -------------------------|---------------|----------
@@ -279,6 +372,9 @@ host                     |VARCHAR(50)    |
 scaleType                |VARCHAR(50)    |
 scaleDeptName            |VARCHAR(25)    |
 superID                  |INT            |
+epDeptNo                 |SMALLINT       |Default=1
+epStoreNo                |SMALLINT       |Default=0
+epScaleAddress           |SMALLINT       |Default=1
 
 Use:
 List service scales and network info.
@@ -1217,6 +1313,7 @@ Name                     |Type           |Info
 -------------------------|---------------|----------
 bit_number               |TINYINT        |PK 
 description              |VARCHAR(50)    |
+active                   |TINYINT        |Default=1
 
 Depends on:
 * products (table)
@@ -1230,6 +1327,7 @@ Name                     |Type           |Info
 -------------------------|---------------|----------
 upc                      |VARCHAR(13)    |PK 
 store_id                 |SMALLINT       |Default=0
+floorSectionID           |INT            |
 section                  |SMALLINT       |Default=0
 subsection               |SMALLINT       |Default=0
 shelf_set                |SMALLINT       |Default=0
@@ -1241,6 +1339,10 @@ Depends on:
 
 Use:
 Storing physical location of products within a store.
+
+Floor Section ID replaces section and subsection to
+areas of the store can be given human-readable names
+rather than using a pure numbering system.
 
 Section and/or subsection represents a set of shelves.
 In a lot of cases this would be one side of an aisle but
@@ -1339,7 +1441,7 @@ discount                 |SMALLINT       |
 discounttype             |TINYINT        |
 line_item_discountable   |TINYINT        |Default=1
 unitofmeasure            |VARCHAR(15)    |
-wicable                  |SMALLINT       |
+wicable                  |SMALLINT       |Default=0
 qttyEnforced             |TINYINT        |
 idEnforced               |TINYINT        |
 cost                     |MONEY          |
@@ -1352,6 +1454,8 @@ store_id                 |SMALLINT       |Default=0
 default_vendor_id        |INT            |Default=0
 current_origin_id        |INT            |Default=0
 auto_par                 |DOUBLE         |Default=0
+price_rule_id            |INT            |Default=0
+last_sold                |DATETIME       |
 id                       |INT            |PK Increment Default=0
 
 Depends on:
@@ -1413,7 +1517,7 @@ discount                 |SMALLINT       |
 discounttype             |TINYINT        |
 line_item_discountable   |TINYINT        |Default=1
 unitofmeasure            |VARCHAR(15)    |
-wicable                  |SMALLINT       |
+wicable                  |SMALLINT       |Default=0
 qttyEnforced             |TINYINT        |
 idEnforced               |TINYINT        |
 cost                     |MONEY          |
@@ -1426,6 +1530,8 @@ store_id                 |SMALLINT       |Default=0
 default_vendor_id        |INT            |Default=0
 current_origin_id        |INT            |Default=0
 auto_par                 |DOUBLE         |Default=0
+price_rule_id            |INT            |Default=0
+last_sold                |DATETIME       |
 id                       |INT            |PK Increment Default=0
 
 Use:
