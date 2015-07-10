@@ -10,6 +10,7 @@
   * CORE Specific
     * [[POS Directory Structure]]
     * [[Autoloading]]
+    * [[Hardware Driver]]
     * [[Plugins]]
     * [[Input Parsing and Control Flow]]
       * [[UPC Parsing Modularity]]
