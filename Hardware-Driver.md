@@ -1,0 +1,1 @@
+The hardware layer is theoretically swappable but in practice everyone is using the NewMagellan driver. This page discusses its structure.
