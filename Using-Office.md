@@ -5,6 +5,7 @@
   * [[Margin Based Pricing]]
 * [[Sales Batches]]
 * [[Managing Members]]
+* [[Patronage]]
 * [[Managing Tax Rates]]
 * [[Managing Tenders]]
 * [[Running Reports]]
