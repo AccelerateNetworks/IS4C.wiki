@@ -137,3 +137,100 @@ Products are the least straightforward in that some degree of store-level variat
 The other big product-related piece is batches. Exporting and importing batches should be extremely robust. In the de-centralized model, store servers would be set up like current single store operation while the organizational HQ could distribute both regular and sale price batches to stores with the individual stores responsible for applying those batches. If fully centralized and fully de-centralized models are both supported, it should be possible to setup more hybrid arrangements by combining the two models in different ways.
 
 I think more-or-less all other operational data (excepting members) should follow the same path as products. If products are managed at HQ, then so are cashiers, departments, tenders, etc. If products are managed at the store level, then so are cashiers, departments, tenders, etc. The upside as I see it is the users are always interacting with the same backend server. Asking users to interact with an HQ server for some operations and their local server for others (and keep track of which is which) seems unreasonable and error prone.
+
+========================================
+Proposed Solution
+========================================
+One store server must be designated HQ.
+
+Transaction data syncs between store servers via a push or pull mechanism however the user wishes to configure it. At minimum, all transaction data must get to the HQ server.
+
+Members will be edited at HQ. Member-related tables will have one record per logical object (account, person, etc) and tables will periodically sync out to non-HQ store servers. Editing will not work during a network outage. The MemberREST API class will be configurable so a user can browse pages on a local, non-HQ server but any changes are sent to the remote, HQ server instead.
+
+For all other operational data, store servers may operate in HQ mode or local mode. In HQ mode, all users interact with the HQ server and make edits in the HQ database. Data will be synced periodically from HQ to other store servers. Syncing is primarily for redundancy. In the event of a network outage, edits may be made using the local store server but these changes will not be preserved when connectivity to HQ is restored. On the other hand, in local mode all users interact with the local store server and make edits in its database. HQ never syncs non-member data to other stores in local mode. Any centralized changes will be distributed as batches that local staff at each store must apply. A more generic batch system that handles many tables may be required.
+
+In either mode, individual tables may or may not support store-specific records.
+
+Table | Store-Specific Records | Deprecate | Needs Changes | Notes
+------|------------------------|-----------|---------------|--------
+CustomerAccountSuspensions | No | | | Member-related
+CustomerAccounts | No | | | Member-related
+CustomerNotifications | No | | | Member-related
+Customers | No | | | Member-related
+Floor Sections | Yes | | | Inherently store specific
+HouseVirtualCoupons | No | | | Member-related
+IgnoredBarcodes | No | | | 
+MasterSuperDepts | ? | | |
+PriceRuleTypes | No | | |
+PriceRules | No | | |
+ProdCostHistory | Yes | | |
+ProductOriginsMap | Yes | | |
+PurchaseOrder | Yes | | |
+PurchaseOrderItems | No | | |
+PurchaseOrderSummary | Yes | | |
+ServiceScaleItemMap | No | | |
+ServiceScales | Yes | | |
+ShelfTagQueues | ? | | |
+SpecialDeptMap | ? | | |
+Stores | Yes | | | Inherently store specific
+VendorBreakdowns | ? | | |
+autoCoupons | No | | |
+batchBarcodes | No | | |
+batchCutPaste | No | | |
+batchList | No | | |
+batchMergeTable | No | | |
+batchType | No | | |
+batches | ? | | |
+cronBackup | No | | |
+customReceipt | Yes | | |
+customReports | No | | |
+dateRestrict | Yes | | |
+departments | ? | | |
+disableCoupon | No | | |
+employees | Yes | | |
+houseCouponItems | No | | |
+houseCoupons | ? | | |
+likeCodes | ? | | |
+memContact | No | | | Member related
+memContactPrefs | No | | | Member related
+memDates | No | | | Member related
+memberCards | No | | | Member related
+memberNotes | No | | | Member related
+meminfo | No | | | Member related
+memtype | No | | | Member related
+originCountry | No | | |
+originCustomRegion | No | | |
+originStateProv | No | | |
+origins | No | | |
+parameters | Yes | | |
+patronage | No | | | Member related
+prodDepartmentHistory | ? | | |
+prodExtra | No | | |
+prodFlags | No | | |
+prodPhysicalLocation | Yes | | |
+prodPriceHistory | Yes | | |
+prodUpdate | Yes | | |
+productBackup | Yes | | |
+productUser | ? | | |
+products | Yes | | |
+reasoncodes | No | | | Member related
+scaleItems | ? | | | 
+shelftags | ? | | |
+subdepts | ? | | |
+superDeptEmails | ? | | |
+superDeptNames | ? | | |
+superMinIdView | ? | | |
+superdepts | ? | | |
+suspension_history | No | | | Member related
+suspensions | No | | | Member related
+taxrates | ? | | |
+tenders | ? | | |
+upcLike | ? | | |
+usageStats | No | | |
+vendorContact | ? | | |
+vendorDeliveries | ? | | |
+vendorDepartments | ? | | |
+vendorItems | ? | | |
+vendorSKUtoPLU | ? | | |
+vendorSRPs | ? | | |
+vendors | ? | | |
