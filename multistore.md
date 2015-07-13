@@ -164,17 +164,17 @@ MasterSuperDepts | ? | | |
 PriceRuleTypes | No | | |
 PriceRules | No | | |
 ProdCostHistory | Yes | | |
-ProductOriginsMap | Yes | | |
-PurchaseOrder | Yes | | |
+ProductOriginsMap | Yes | | X |
+PurchaseOrder | Yes | | X |
 PurchaseOrderItems | No | | |
-PurchaseOrderSummary | Yes | | |
+PurchaseOrderSummary | Yes | | X |
 ServiceScaleItemMap | No | | |
-ServiceScales | Yes | | |
+ServiceScales | Yes | | X |
 ShelfTagQueues | ? | | |
 SpecialDeptMap | ? | | |
 Stores | Yes | | | Inherently store specific
 VendorBreakdowns | ? | | |
-autoCoupons | No | | |
+autoCoupons | No | X | |
 batchBarcodes | No | | |
 batchCutPaste | No | | |
 batchList | No | | |
@@ -182,12 +182,12 @@ batchMergeTable | No | | |
 batchType | No | | |
 batches | ? | | |
 cronBackup | No | | |
-customReceipt | Yes | | |
+customReceipt | Yes | | X |
 customReports | No | | |
-dateRestrict | Yes | | |
+dateRestrict | Yes | | X |
 departments | ? | | |
 disableCoupon | No | | |
-employees | Yes | | |
+employees | Yes | | X |
 houseCouponItems | No | | |
 houseCoupons | ? | | |
 likeCodes | ? | | |
@@ -204,10 +204,10 @@ originStateProv | No | | |
 origins | No | | |
 parameters | Yes | | |
 patronage | No | | | Member related
-prodDepartmentHistory | ? | | |
-prodExtra | No | | |
+prodDepartmentHistory | Yes | | |
+prodExtra | No | X | |
 prodFlags | No | | |
-prodPhysicalLocation | Yes | | |
+prodPhysicalLocation | Yes | | X |
 prodPriceHistory | Yes | | |
 prodUpdate | Yes | | |
 productBackup | Yes | | |
