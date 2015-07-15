@@ -68,6 +68,28 @@ While no one is actively using anything other than MySQL (or MariaDB), both Lane
 
 All database calls should happen via SQLManager. There are no immediate plans to extend support to other databases but this approach has proven useful in bridging the mysql/mysqli/PDO situation and transition.
 
+MySQL calls:
+```php
+$dbc = mysql_connect($host, $username, $password);
+mysql_select_db($database_name, $dbc);
+$query = 'SELECT upc, details FROM products';
+$result = mysql_query($query, $dbc);
+while ($row = mysql_fetch_row($result)) {
+    $upc = $row['upc'];
+    $upc = $row[0]; // both numeric and named keys
+}
+```
+
+Equivalent with SQLManager:
+```php
+$dbc = new SQLManager($host, $type, $database_name, $username, $password);
+$query = 'SELECT upc, details FROM products';
+$result = $dbc->query($query);
+while ($row = $dbc->fetch_row($result)) {
+    $upc = $row['upc'];
+    $upc = $row[0]; // both numeric and named keys
+}
+```
 Prepared statements work like this: the SQLManager::prepare method takes an SQL string with parameter markers and returns a prepared statement. The SQLManager::execute method takes a prepared statement as the first argument and an array of parameter values as the second argument.
 ```php
 $ps = $sql->prepare('
