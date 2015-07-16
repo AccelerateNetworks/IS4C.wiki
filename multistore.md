@@ -180,14 +180,14 @@ batchCutPaste | No | | |
 batchList | No | | |
 batchMergeTable | No | | |
 batchType | No | | |
-batches | ? | | |
+batches | Junction | | |
 cronBackup | No | | |
 customReceipt | Yes | | X |
 customReports | No | | |
 dateRestrict | Yes | | X |
 departments | ? | | |
 disableCoupon | No | | |
-employees | Yes | | X |
+employees | Junction | | X |
 houseCouponItems | No | | |
 houseCoupons | ? | | |
 likeCodes | ? | | |
