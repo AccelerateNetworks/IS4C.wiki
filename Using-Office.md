@@ -3,6 +3,7 @@
   * [[Products and Vendors]]
   * [[Importing Vendor Catalogs]]
   * [[Margin Based Pricing]]
+  * [[Service Scale Integration]]
 * [[Sales Batches]]
 * [[Managing Members]]
 * [[Patronage]]
