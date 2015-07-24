@@ -11,7 +11,7 @@ Next CORE needs a list of available scales.
 
 ### Basic Usage
 CORE uses UPC-A barcodes for scale items with four digit PLUs. This the item's UPC is 2 followed by the scale PLU followed by six zeroes - e.g., 21234000000. Scale PLUs that are less than four digits must include leading zeroes - e.g., scale PLU 12 is UPC 20012000000. When editing scale items the scale PLU portion of the UPC is bolded. CORE supports the fields pictured for scale data plus price although scale price is automatically the same as POS price.
-[[images/scale_fields.png]]
+[[images/scale_fields2.png]]
 * Longer description is optional. If omitted, the item's normal description is sent to the scale instead. Some scales may allow for more than CORE's receipt-based 30 character limit.
 * Weight and By Count are coupled fairly tightly. Fixed weight items will always be by count and random weight items will never be by count.
 * Tare is entered as a decimal in hundreths of pounds
