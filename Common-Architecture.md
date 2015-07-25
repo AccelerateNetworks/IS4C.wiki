@@ -64,7 +64,7 @@ If a method exists named 'hookAddColumnNAME' (where NAME is the name of the new 
 Every effort should be made to avoid creating SQL errors in code by changing the database. INSERTs are the most common problem. Using model classes to write records can simplify this otherwise manually checking whether a column exists can work too. Put a dated comment near this kind of code to give an indication when the schema changed. Posting issues before schema changes is encouraged both to give others warning as well as to see if multiple changes can be combined into one [ideally] seamless update.
 
 ## Querying via BasicModels
-While BasicModels were originally created to provide greater flexibility in updating table schemas they have evolved into a simple ORM (Object-relational mapping). The ORM is limited to single table queries as does not support grouping, aggregates, or even some more complex WHERE conditionals. This section lists some common usage of BasicModels and their rough SQL equivalents.
+While BasicModels were originally created to provide greater flexibility in updating table schemas they have evolved into a simple ORM (Object-relational mapping). The ORM is limited to single table queries and does not support grouping, aggregates, or even some more complex WHERE conditionals. This section lists some common usage of BasicModels and their rough SQL equivalents.
 
 Querying a table with a BasicModel:
 ```php
