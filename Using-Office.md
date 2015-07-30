@@ -4,6 +4,7 @@
   * [[Importing Vendor Catalogs]]
   * [[Margin Based Pricing]]
   * [[Service Scale Integration]]
+  * [[Multi Store Item Editing]]
 * [[Sales Batches]]
 * [[Managing Members]]
 * [[Patronage]]
