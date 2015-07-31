@@ -15,4 +15,5 @@ This is a collection of other Office developer topics:
 * [[Tips for Bootstrap]]
 * [[Office Schema Management]]
 * [[Sending Members Emails]]
+* [[Office Pages]]
 * [[RESTful Pages]]
