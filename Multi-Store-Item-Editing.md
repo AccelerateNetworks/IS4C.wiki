@@ -2,6 +2,7 @@ When running Office in HQ mode, each item has separate settings for each store. 
 
 ### The item editor
 The item editor shows a tab for each store that has a record of the item. Switching tabs allows description, price, etc to be edited for each store.
+[[images/multistore-editor.png]]
 
 The *Sync* tab has special behavior. If the item exists at all stores, clicking Sync will update every store tab to match the currently visible one. If the item does not exist at all stores, clicking Sync will create the item at any stores where it does not exist. Hovering the cursor on Sync will tell you what it does for the current item.
 
