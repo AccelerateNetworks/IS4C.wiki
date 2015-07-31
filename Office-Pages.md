@@ -48,3 +48,8 @@ Properties of note:
 * **connection** is an injected SQLManager instance that's already connected to the database. It's generally a good idea to call selectDB() on it to make sure you know which database is currently selected.
 * **config** is an injected FannieConfig instance. Values from config.php can be access through here rather than as global values (although globals still work, too).
 * **logger** is an injected FannieLogger instance if you need to write something to Office's log files.
+
+Child classes in the API include:
+* [[RESTful Pages]] which effectively allow multiple pairs of preprocess and body_content methods depending on GET/POST/PUT/DELETE data.
+* FannieReportPage is used for creating reports. It uses **form_content** for the default content. Its preprocess method will automatically switch from displaying the form to displaying the report if the GET/POST data contains all fields specified in the **required_fields** property.
+* FannieUploadPage is used for uploading spreadsheets. The primary method children of the class need to provide is **process_file** which receives a two-dimensional array of values from the spreadsheet as an argument.
