@@ -11,6 +11,7 @@
     * [[POS Directory Structure]]
     * [[Autoloading]]
     * [[Hardware Driver]]
+    * [[Card Terminals]]
     * [[Plugins]]
     * [[Input Parsing and Control Flow]]
       * [[UPC Parsing Modularity]]
