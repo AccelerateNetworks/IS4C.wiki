@@ -16,6 +16,12 @@
 * [Version 0.9.10](#0910-2014-02-20)
 * [Version 0.9.9](#099-2014-01-31)
 * [Version 0.9.8](#098-2014-01-24)
+* [Version 0.9.7](#097-20140117)
+* [Version 0.9.6](#096-20140108)
+* [Version 0.9.5](#095-20131213)
+* [Version 0.9.4](#094-20131206)
+* [Version 0.9.3](#093-20131127)
+* [Version 0.9.2](#092-20131115)
 
 ### 1.7.0-2015.08.05 
 New features:
@@ -1336,3 +1342,165 @@ want to reduce the number of tables present for tidiness.
 Finally, there's a new SpecialOrders table to eventually replace
 a handful of existing special order related tables. I don't think
 this affects anyone else, but see the linked issue if interested.
+
+# 0.9.7-2014.01.17
+TL;DR:
+Be aware of these
+https://github.com/CORE-POS/IS4C/issues/262#issuecomment-31839955
+https://github.com/CORE-POS/IS4C/commit/45993ed5d74053b87e642f48920a8eaa1834bb26
+
+Fannie:
+* Vendor import bugfixes with checkdigits
+  and required/optional columns. Improved
+  documentation for vendor imports.
+* New Advanced Item Search with bulk
+  editing and sale/price batch options
+* Shelftag bugfix for repeatedly deleting
+  the same UPC
+* BasicModel instance status tracking
+  to detect whether the record needs to
+  be updated in the database
+* FannieReportPage refactored to avoid
+  boilerplate code duplication in
+  child class' preprocess() method
+* FannieDispatch used with all class-based
+  pages for automatic logging of user visits
+  to different pages. Stack-trace custom
+  error handling cleaned up & made optional.
+* Fixed subdepartment selector in item editor
+* Re-ordering autodetection to avoid pulling
+  in class definitions for disabled plugins
+* More options to check connection status
+  Especially when push updates to lanes
+* Column normalization options added to BasicModel
+* Better protection against stray whitespace
+  in config.php
+* Improved output on sample data imports
+POS:
+* Price override no longer deletes zero records
+  to avoid gaps in trans_id values
+* Lots of integrated credit card bugfixes. Most
+  relate to tighter tracking of terminal's state
+  on the PHP side. Handling data from the driver
+  on pages other than pos2.php is also better to
+  avoid accidentally discarding messages from the
+  terminal. Newer "direct" mode makes POS and
+  terminal operations synchronous. Note the default
+  behavior has not changed. To use direct mode,
+  change SPH_SignAndPay_USB's auto_state_change
+  property to false and recompile.
+* New Notifer API class for displaying information
+  on the right side of the screen below the scale
+  weight.
+
+SCHEMA:
+* New saleCost column in vendorItems for
+  temporary special prices. For the most part,
+  no code should require this. The Advanced Item
+  Search "vendor special" option will not work
+  without it.
+* Column renames in ar_history to standardize capitalization.
+  If using MySQL, this is purely aesthetic as column
+  names are not case-sensitive.
+* Incrementing primay key columns pos_row_id (lane) and
+  store_row_id (fannie) added to default installation schema.
+  Updates on both side should be safe. Bear in mind that the
+  Fannie update includes archives and may take a long time
+  depending on format and how much data is present. Running
+  this update at a time when it's OK if the database is busy
+  for an hour is recommended.
+
+### 0.9.6-2014.01.08
+General Schema:
+I've run the published updates for dtransactions on both the
+lane and server adding auto_increment primary keys (pos_row_id
+and store_row_id, respectively). Running these updates during off
+hours is recommended. In theory no problems should result from
+updating in the middle of live transactions but I have not actually
+tried it. For planning purposes, be aware the server-side update
+may take awhile. I have more archive data than most, but for
+me adding the two columns to trans_archive.bigArchive took
+roughly an hour.
+
+Fannie:
+* AuditLib API class and superDeptEmails table let item => email
+  mapping be configured per location rather than hardcoded to
+  WFC's situation. With audited permission classes, user edits
+  to items or sales will dispatch email(s) to the people responsible
+  for the items.
+* Revised Receipt search with two date fields and tenders menu
+  populated via the database table
+* HouseCoupon editor plugin up to date with known minimum and
+  discount types.
+* More extensive logging of product changes via prodUpdate.
+* Working class-based cron tasks.
+* Tool for examing BADSCAN data and adding items to products
+  using vendor data to identify the UPCs.
+* Bugfixes aplenty
+
+Lane:
+* New TotalAction API class for hooking functionality onto
+  each subtotal.
+* AutoCoupon utilizing TotalAction to append a HouseCoupon
+  onto a transaction automatically.
+* store.css file loaded correctly from css directory
+  for location-specific customizations
+* number of lines to display on screen is configuration. Overriding
+  baseHeight via store.css is likely required for a fixed size. In
+  tests it starts at the default height (11 lines) and grows as more
+  are appended.
+* removed single opdata.memchargebalance reference both for simplification
+  and reliability. The view is no longer required, and variability
+  in custdata.ChargeLimit vs custdata.memDiscountLimit is handled better.
+  Renaming a column has proved challenging but the code should cope with
+  either schema.
+* Bugfixes aplenty
+
+### 0.9.5-2013.12.13
+* Better string escaping for more reliable lane=>server data
+  transfer
+* PFC's updates folded back into main with settings where
+  necessary for differentiation
+* localtranstoday changed from a view to an indexed table
+  and self-maintained by the lane code rather than relying
+  on Fannie. Immediate schema update is NOT necessary; code
+  will handle either a view or a table.
+* Some intial inventory DB structures for comparing purchase
+  orders against sales.
+* Small Fannie bugfixes for reprint receipts, overshort cash
+  counts, and editing house coupons.
+
+### 0.9.4-2013.12.06
+* Revised documentation for Fannie authentication. Sample data
+  for user groups creates some default roles.
+* Additional documentation for vendors including how they
+  relate to products and how Fannie interacts with vendor
+  data.
+* Consistent use of FannieDB to connect to database. This
+  gives more reliable behavior with different PHP mysql
+  drivers that have differing policies on reusing connections.
+* Adjusted menu CSS so mouse targets extend beyond popup menus
+  and they don't disappear as easily
+* Added idEnforced to item editor interface
+* General reduction of code in the legacy directory and
+  properly safe queries in the remainder
+
+### 0.9.3-2013.11.27
+Changes include:
+* Removed and/or shifted into plugins many deprecated
+  lane functions. Most notably there's now only one
+  code path for tenders in PrehLib (the modular one)
+* Fixed some report-related issues with mysqli (and mysql)
+  with differing behavior connecting vs reconnecting to
+  the server DB.
+* Pointed a bunch of legacy Fannie code at newer plugins
+  and revised most of the remainder to use prepared statements.
+* Added models and a schema update page to the lanes.
+* Updated doxygen
+
+### 0.9.2-2013.11.15
+Standardization and charting on reports. Deprecation
+and cleanup on legacy code for SQL injection safety.
+Introduces new column custdata.ChargeLimit and deprecates
+custdata.MemDiscountLimit. Code maintains either or both
+values if present but ChargeLimit is treated as authoritative.
