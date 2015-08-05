@@ -1,5 +1,6 @@
 * [[Home]]
 * [[Installation]]
+* [[Supported Hardware]]
 * [[User Documentation]]
   * [[Using Office]]
   * [[Using Lane]]
