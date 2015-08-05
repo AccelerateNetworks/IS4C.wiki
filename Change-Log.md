@@ -1,4 +1,4 @@
-[Version 1.7|#170-20150805]
+[Version 1.7](#170-20150805)
 ### 1.7.0-2015.08.05 
 New features:
 * Backend ScheduledEmails plugin
