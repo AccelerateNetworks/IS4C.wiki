@@ -84,3 +84,875 @@ Bug fixes:
 * Speadsheet imports no longer do any length-checking. Validation
   is the data processing method's responsibility
 
+### 1.6.0-2015.07.10
+New Features:
+* Pricing Rules can be attached to products. These
+  are a replacement for the boolean variable_pricing
+  flag in prodExtra and can store additional
+  information.
+* Many report forms can toggle between a department
+  range and a department multi-select
+* View/export table shows the raw content of any table
+* Certified support for PDCX using VX805
+* Working support for EMVX using VX805
+* New MemberREST API for reading and writing customer
+  accounts. Prep work for refactoring the underlying
+  data structures.
+* Support for ePlum (consider as Beta)
+* New FloorSections deprecates parts of prodPhysicalLocation.
+  Allows for more generic locations, e.g. "Aisle 1", without
+  requiring more details of exact position on a shelf
+  (although that detail is still supported)
+* New Notifications mechanism for displaying per-account
+  messages during customer transactions.
+* Support for RabbitMQ as a communication channel
+  between POS and the hardware driver (consider as Beta)
+
+Improvements:
+* Co+op Deals signs print better in 12 and 16 layouts.
+  Also includes both light and dark variants.
+* Single tags can be deleted from shelf tag queues
+* Auto-linking to receipts in reports works with
+  datetimes as well as dates
+* Item editor has cost history as well as price history
+* SQLManager reports connection errors correctly
+* Allow canceled transactions in receipt lookup
+* Batch permissions apply to all batch-related tools
+* Item editor prepopulates when vendor SKUs are entered
+  as well as UPCs
+* Service scale online/offline indicated in item editor
+* Default SRP PriceRounder rounds differently based
+  on different price ranges
+* New item entry selects the most common department
+  if the correct value cannot be guessed
+* Map vendor SKUs when pulling long desriptions from
+  NCG signage data
+* Bootstrap'd version of special order tools
+* Editor allows for per-name discounts on memberships
+* BlueLine is configurable using shortcodes/placeholders
+* Item sign description allows newlines for greater
+  control in sign layout
+* Receipt lookup links to raw database records
+* Breakdowns and SKU maps link directly to products
+  for quick checking/comparisions
+* Co+op Deals import captures all items, including not-carried.
+  New merge feature adds Co+op Deals items to existing batches.
+  Use case: new item was brought in after the batches were
+  created.
+
+Bug Fixes:
+* Vendor pricing batches only show items that
+  are assigned to that vendor
+* Vendor catalog import trims zeroes on > 13 digit UPCs
+* UNFI invoice auto-imports don't create duplicate entries
+* Department names with ampersands work correclty when
+  editing via product list.
+* Membership tab of Office install/config no longer trashes
+  views
+* Refund key cannot be used in conjunction with voids
+  or tenders.
+* Vendor discount rate adjusts costs correctly.
+* Fixed a fatal error in AuditLib that prevented email notifications
+* Cashier and transaction number restored correclty after UNDO
+
+### 1.5.0-2015.06.10 
+* NOTABLE
+  * New API methods used to draw department selection
+    forms on reports with consistent behavior. Support
+    for departments as a multi-select rather than range
+    is mostly in place but not active yet.
+  * Member-only option for cashback on CC terminal
+  * Default vendor upload tool show progress similar to
+    the dedicated UNFI tool. The release also fixes a
+    between-versions bug where the progress-meter uploads
+    did not honor the check digit removal selection.
+  * Common backend javascript moved into core.js, in particular
+    for chaining super-regular-sub departments
+  * Proof-of-concept Bitcoin plugins using Stripe, bitcoinpay.com.
+    Both show a QR code on the lane to collect payment.
+  * BasicModel classes' command line options now include generating
+    documentation in github-flavored markdown.
+  * Reserved item flags starting at bit 17 for project use. Sample data
+    includes default bits for organic and gluten-free. UNFI catalog import
+    sets these bits appropriately.
+  * Limits on tender entry and department open rings can be configured
+    as hard limits instead of bypassable warnings.
+  * Newer, bootstrap compatible version of tablesorter added (v2.22).
+    Automatically enabled when menus are requested on HTML report ouput.
+  * New PriceRules, PriceRuleTypes replaces prodExtra.variable_pricing
+    for indicating items that do not follow hierarchical margin targets.
+    Some, but not all, related settings are exposed in the margin
+    section of the item editor.
+  * FannieCRUDPage is pretty awesome for rapidly deploying simple
+    table editors.
+  * New last sold column in products and related task track the last
+    date a given item was sold.
+* MINOR
+  * Members report is linked correctly to the generic,
+    modern one as opposed to the WFC one
+  * Added execution/draw times to backend pages
+  * New report lists the usage stats automatically collected
+    about which backend pages/tools are visited most often
+  * New settings to disable lane receipt on suspended and/or
+    canceled transactions
+  * Lanes automatically work around symlinking issues on Windows
+    so jQuery works out of the box.
+  * UNFI and Select invoice auto imports use /tmp correctly to
+    avoid permissions issues.
+  * Spec InstaCart plugin
+  * Out of stock rows in purchase orders are highlighted in red
+  * Brand and vendor assigned correctly when creating products by
+    browsing vendor catalog
+  * New warehouse report on house coupon usage with silly levels of
+    shopper detail.
+  * New report on purchase order out-of-stocks
+  * products.wicable visible in editor
+  * Sale sign generation handles multiples (e.g., 3/$1) automatically
+    in many cases
+  * IgnoredBarcodes maintains a list of UPCs that should not scan, by
+    design, at the lane. Applies primarily to produce stickers on items
+    intended to be entered by PLU.
+  * Scheduled tasks always create start and stop entries in the log.
+  * Improved receipt grouping with automatic bottle deposits and refund
+    comments.
+  * New house coupon type %B applies coupon or custdata discount, whichever
+    is greater.
+  * New tool to feed Co+op Deals signage spreadsheet directly into PDF
+    sign generator. Allows for precise prices when multiple price points
+    could be used as well as identical in choices in sign sizes.
+  * Backend pages are themed (i.e., Bootstrap) by default.
+  * New backend plugin for building/managing QuickMenus and QuickKeys in
+    database rather than numbered php files.
+  * New advanced search options around pricing and cost
+  * New spreadsheet import option for loading vendor department data.
+* BUG FIXES
+  * Co+op Deals import ignores non-inUse items
+  * Vendor pricing batch ignores non-inUse items
+  * Variable pricing checkboxes work on vendor pricing batch tool
+  * Keep STDERR out of the dump file when syncing tables to lanes
+    using mysqldump
+  * Added missing SQLManager::getViewDefinition back in. Lost during
+    refactor to a common SQLManager class.
+  * Sample data loads more consistently from CSV
+  * Shorter network timeout when remote syslog loggin enabled
+  * Item status check page supports Linea scanner, tracks tag entry
+    in queues better.
+
+### 1.4.0-2015.05.15
+Version 1.4 is a backend heavy release with
+relatively few changes to the lane. The most
+significant changes are migrating to github's
+wiki as the primary documentation store and
+overhauling the Sign and Pay driver for better
+Linux support and no compile-time configuration.
+Other changes are mostly incremental adjustments
+to existing features and bug fixes.
+
+* Whitespace corrected across all PHP files. Tabs
+  are consistently four spaces. Line endings are
+  consistently \n.
+* Copied most built-in documentation to github
+  wiki. Built-in docs now include links to the
+  wiki noting it is the more updated source.
+* A significant majority of pages now have content
+  when the "Help" menu entry is used. This information
+  could probably still be improved in many cases.
+* New backend Search finds pages that match a search
+  term. Pages searched are the same as the ones listed
+  on the Site Map.
+* Fixed potential recursive loop with namespaced
+  class discovery
+* Fixed table/view name case sensititivy issue.
+  Applies primarily to MySQL on Windows.
+* Better styled member editor modules contributed
+  by @flathat
+* Improved performance of BasicModel hook discovery
+* Force batch only available on current date/time
+  period batches to avoid potential mistakes.
+* Dedicated item editor module for WFC online listings
+  to reduce co-op specific fields in the generic
+  item modules.
+* Added SRP directly to vendorItems. Also added
+  a modified column for change datetime tracking.
+* Fixed issues related to switching the default
+  database on an existing connection as well as
+  creating databases on demand. The latter mimics
+  previous CORE behavior.
+* Fixed web-based config UI for LDAP authentication
+* Custom catalog importers tailored to Alaffia and
+  Garden of Life order guide formatting.
+* New movement report by member type.
+* Price rounding rules pushed into API class for
+  better consistency.
+* Margin calculations pushed into API class for
+  better consistency.
+* ItemModule adjusted to allow better testing. Not
+  all modules have tests yet.
+* Help modals are draggable and can be detached
+  into a separate window if desired.
+* Price change batch option "Trim Unchanged" removes
+  items from a batch where the batch price matches
+  the current retail price.
+* Non-Movement can flag items as not inUse instead of
+  just deleting them.
+* Bugfix on "free" on-sale items
+* Revised purchase order terminology contributed by
+  @flathat
+* New ProdCostHistory tracks cost changes similar to
+  existing dedicated options for price and department
+  changes
+* Transaction data rotation checks for partition existence
+  rather than assuming each partition was created correctly
+  on the 1st day of the month.
+* SignAndPay driver had a significant overhaul. It now
+  builds three separate modules so that behavior is controlled
+  by which module is configured rather than setting variables
+  and flags at compile time. New driver => POS commands
+  help ensure POS configuration matches the selected driver
+  module.
+* Support for remote logging in Office. Uses syslog protocol.
+* Revised equity history report includes member's transactions
+  from the current day.
+* Brand column added to a number of reports
+* Allow zero as a font size when generating barcodes. Using
+  this will suppress text output of the barcode number.
+* Width hints in bootstrap for improved rendering in Chrome.
+* Database update UI supports tables in plugin-provided databases
+* New vendor discount rate. Combines with shipping markup rate to
+  adjust the vendor's catalog cost to an effective, real-world cost.
+  Not all vendors will require this kind of adjustment.
+* Fixed several bugs related to tax forgiveness on return transactions.
+  EBT should work better now, although specifying a negative amount
+  or omitting an amount so POS can autofill one is necessary.
+  Tendering zero EBT and getting both change and tax right just doesn't
+  work. It's a circular problem where each number depends on the other
+  one.
+* Batch editor notes items that are in multiple concurrent batches with
+  a warning icon that shows the batch name on hover as well as links
+  to the conflicting batch.
+* Shelf tag queues can be renamed rather than always being super department
+  names. The default still uses super department names but now they're editable.
+* New report of all transactions where tax forgiveness occurred.
+* Chaining selects for department hierarchy handles non-sequential
+  departments better.
+* Default view on batches is configurable.
+* SQLManager::transfer sends multiple records in a single query for
+  faster performance compared to one record per query.
+* Vendor, member, and house coupons require authentication.
+* Prev/next links on the member editor carry through to the
+  result page after saving.
+* Receipt lookup results are presented in a table with more detailed
+  information about each transaction.
+* Batch shelf tags are editable as well as queued shelf tags.
+* New TagDataSource API class for greater consistency in generating
+  shelf tag data from a number of tables. TagDataSource can be
+  replaced with a plugin-provided alternative for stores with
+  custom or complex rules about how tag data should appear.
+* Added missing curtime() method back to SQLManager
+* SpecialDept modules apply to item rings in the relevant
+  department
+* Modular receipt builds YOU SAVED lines correctly when
+  merging same-item lines into a single receipt line.
+* Fixed a bug when assigning the vendor SKU on a new item
+* Added SKU mapping to default vendor import tool
+* Fixed a weird bug with PHP equality and scan source
+  prefixes.
+
+### 1.3.0-2015-04-02
+This release includes a new top level directory
+named "common". This contains code that is
+used by both Fannie and POS. Release notes will
+now contain three subsections instead of just two.
+
+Built-in documentation now includes a large link
+to the github wiki. The information on these
+built-in pages should be considered potentially
+out of date.
+https://github.com/CORE-POS/IS4C/wiki
+
+Common Changes
+* Exists!
+* SQLManager class designed to support both
+  POS and Fannie. Based largely on Fannie's
+  version and uses adodb adbstraction library.
+* tableDefinition() no longer calls tableExists().
+  It's a redundant query that just wastes time.
+* transfer() method uses prepared statements.
+* Single copy of adodb5.
+
+POS Changes
+* NewMagellan options supports HidSharp library
+  for managing USB connections. Requires mono 2.0+
+  and libudev in Linux. Requires .NET 4.0+ tools
+  in Windows although USB reliability in
+  Windows is less of an issue at present.
+* USB and Parallel using Win32 DLLs now use
+  SafeFileHandles to eliminate compiler warnings.
+* Added .csproj project file to NewMagellan to
+  support using more conventional C# tooling to
+  build: msbuild on Windows, xbuild with Mono.
+* BasicModel supports convering an existing table
+  to a view.
+* PluginTest unit test optionally supports using
+  PHP_CodeSniffer [via Composer] to parse plugin
+  files in depth and report potential unsafe
+  side effects. Also generates a lot of warnings
+  (not errors) about PSR coding style.
+* ini.json is maintained in parallel to ini.php
+  but at this point ini.php is still the one
+  used at run time.
+* ReceiptLib::chargeBalance using configured values
+  for AR department instead of hardcoding #s.
+* Fixed a type-check but with member_subtotal setting
+* BasicModel can add column to the beginning of a table
+  correctly using FIRST.
+* Tenders table includes new column TenderModule. Names
+  the TenderModule used with that tender rather than
+  maintaining a separate configuration setting.
+* Revised selectSubmit.js to address double form
+  submission issues.
+* Uses SQLManager provided by "common". From a practical
+  standpoint: don't call escape(); use prepared statements
+  instead. If you insist on calling escape(), it now
+  returns a string that *includes* single quotes around the
+  value.
+* Reprint receipt list omits manufacturer coupon amounts
+  from total so on-screen totals should match physical
+  receipts.
+* Page qtty2.php replaced by QuantityEntryPage.php
+* Weight in thousandths supported by setting both
+  products.qttyEnforced and products.scale. Requires
+  external, non-integrated scale to collect actual
+  weight.
+* New receipt sorting module to place coupon and
+  member special lines near applicable items.
+* New DefaultReceiptSavings API class for more
+  flexible display & formatting of savings line(s)
+* Line item discount security setting applies to open
+  rings.
+* Loud logins setting does double beep on page load,
+  double beep on good password, triple beep on
+  bad password.
+* Lock screen supports barcode scan passwords now.
+* Localization support via gettext enabled. New
+  en_CA language file to change check to cheque.
+* New your_logo_here.gif placeholder background
+  (credit: flathat). is4c.gif is no longer tracked
+  in git to avoid overwrites and merge messes.
+  POS displays is4c.gif automatically if it exists.
+* Configuration page shows contextual info/warning
+  when lane number is set to 99.
+* New Coop Cred plugin (credit: flathat)
+  Plugin for maintaining Coop Cred, a system for endowing and managing
+  debit accounts for members for purchases at the Co-op.
+  There is a plugin for each of back-end and lane.
+  See pos/is4c-nf/plugins/CoopCred/CoopCredSetup.php for details.
+* New unit test for Paycards runs test transactions
+  against actual processor gateways
+* Cache matching column names in the session rather
+  than re-checking after each transaction. Cache is
+  invalidated if a transfer() query fails.
+
+Fannie Changes
+* Member correction pages for transfering
+  or converting equity, AR, and patronage all
+  include comment fields.
+* Fixed redirect bug so login page is accessible
+  for unauthenticated users.
+* Improved version update instructions provided
+  by the updates interface. Git commands listed
+  are tested and more accurate.
+* The name "Fannie" is configurable and can be
+  replaced throughout most of the UI.
+* New, bootstrap menu is converted to the older
+  left-sidebar menu automatically for pages
+  using the older look and feel.
+* New data source class allows CoreWarehouse to
+  hook into existing reports as an alternative
+  to directly querying transaction records.
+  Allows for different style and sometimes faster
+  performing queries.
+* Fixed graphing javascript to account for white
+  space in human-readable report <table>s.
+* Batch Report no longer relies on batchMergeTable
+  pre-allocating data.
+* Forcing a batch always update products.modified
+  as well as other fields.
+* Task to add incremental ID values to archived
+  transaction records fixed (credit: flathat)
+* Fixed bugs in equity history import #478
+* FannieDB::get() creates non-existant databases
+  if possible. This is consistent with behavior
+  in earlier versions.
+* New Coop Cred plugin (credit: flathat)
+* New GeneralRangeReport supplies similar info
+  to GeneralDayReport but across multiple dates.
+* Both General Range & Day reports now have options
+  to list sales by super department, department, or
+  sales code depending on preference.
+* d3.js line graph supports more than one line
+* Cached reports can be refreshed manually by adding
+  no-cache=1 to query string
+
+### 1.2.0-2015.03.06
+This release includes some changes in POS
+appearance and optional interactions as
+well as a few underlying data adjustments.
+
+One specific area that merits attention
+is house coupons using discount type "PD"
+i.e. percent discount entered at any time
+during the transaction. This should interact
+more smoothly with member discounts from
+custdata but since the underlying behavior has
+changed stores using this type of coupon
+should test before deployment to ensure discount
+stacking works as expected.
+
+POS CHANGES
+* The DiscountModule API has changed pretty thoroughly.
+  Multiple percentage discounts are now tracked separately
+  during the transaction. Depending on stacking rules these
+  are either added together or only the largest percentage
+  is used. The total discount is still recorded as a single
+  transaction record, but log records with upc DISCLINEITEM
+  list the per-discount totals. Details:
+  https://github.com/CORE-POS/IS4C/issues/410
+* A large number of optional touchscreen buttons have been
+  added to POS. Each is equivalent to an existing keyboard
+  command. These buttons generally replace existing
+  instructional text OR were added in dialogs where the
+  cashier's options were implied rather than shown on screen.
+  By convention buttons include the name of keyboard key in
+  square brackets. Buttons for scrolling up and down only
+  appear if the touchscreen setting is enabled, but buttons
+  presenting instructional text always appear. If you dislike
+  the appearance, the "always-on" buttons all use the CSS
+  class "pos-button" and can be restyled with a store-specific
+  CSS file. Details:
+  https://github.com/CORE-POS/IS4C/issues/439
+* POS now uses the dtransactions.tran_subtype fields on item
+  records indicating the source of the item scan. Items entered
+  via the scanner scale have subtype "SS" and items of unknown
+  origin have subtype "NA". These two subtypes will begin appearing
+  in transaction records immediately after upgrade. Optionally,
+  keyboard macros and USB scanners can be reprogrammed to indicate
+  a source. If desired, keyboard macros should apprend prefix "0XB"
+  with will result in subtype "KB". USB scanners should append
+  prefix "OXC" and will result in subtype "HI" (for HID). Details:
+  https://github.com/CORE-POS/IS4C/issues/446
+* POS ignores scanned barcode values immediately after a manual
+  tare weight is entered. Actual scanned by-weight items can
+  probably set a tare directly in the products table. Post an
+  issue if this needs more granularity. Details:
+  https://github.com/CORE-POS/IS4C/issues/441
+* Transaction records with upc "DISCOUNT" are now recorded with
+  trans_type "S". This is essentially a bugfix. They were always
+  supposed to be recorded that way, but nevertheless this is
+  now a change in behavior. In most situations the dlog views
+  were implementing this transformation already.
+* PrehLib methods memberID() and setMember() have been significantly
+  refactored. Actual behavior should be unchanged. Developer
+  details:
+  https://github.com/CORE-POS/IS4C/commit/97f1dc01e70b9f15b726cd7926a161f952e6bb61
+* New option to require manager approval on inactive memberships
+* Max cash back for Paycards in a configuration setting. The IDTech
+  code has more generic cashback buttons without implied values.
+* Void limit now accounts for the item currently being voided.
+* Line item discount command works with open rings.
+* Transaction records with trans_type "L" now use trans_status "D"
+  instead of trans_status "X". Log records should thus remain
+  excluded in dlog views but not cause confusion regarding
+  canceled / suspended transactions
+* NewMagellan driver should now be able to find ports.conf and ss-output
+  regardless of which directory it's executed from. Requires
+  recompilation of course.
+* Javascript selectSubmit function has an optional third parameter
+  that allows for "filter-as-you-type" on the list. This is currently
+  enabled on the member and product searches as well as department
+  and tender lists.
+* New ReceiptBuilding modules provide options to reorder DISCOUNT
+  and SUBTOTAL lines or have dual SUBTOTAL lines
+
+FANNIE CHANGES
+* New table VendorBreakdowns for a single vendor SKU that's sold
+  under separate UPCs. "Breakdowns" since this may mean opening
+  a package and selling the items inside individually.
+* Fixed a major bug in FannieSignage so it actually draws valid
+  barcodes now.
+* New setting for a patronage corrections department. Shifting
+  sales from one member to another may need to use a different
+  department than other corrections depending which departments
+  are excluded when calculating patronage.
+* Disable all item editor fields if login is required.
+* New task for automatic download of Select invoices. Having multiple
+  UNFI logins each with a different default account is the easiest
+  approach if downloading both Select and UNFI automatically.
+* New manual task for changing from monthly tables to partitioned archive.
+* Highlight manufacturer prefix in item editor UPC. Clicking overlays
+  a report of other items from same manufacturer.
+* Item editor "Longform Info" retitled "Sign/Web Info"
+* Manual entry purchase orders can now be saved and then re-opened again
+  for further edits in the same interface.
+* Connection management in FannieDB changed to avoid creating
+  multiple connections.
+* A database connection object is automatically inserted into FanniePage
+  instances at runtime so it's always available.
+* The HTML output on FannieReportPages is now non-horrible with tabs and
+  newlines and such making the table structure human readable
+* Only one <thead> tag is used in reports. Repeated headers appear as
+  differently styled <tbody> tags.
+* FannieTask can pass options and arugments at run time. Supports getopt
+  style - e.g., FannieTask SomeTask -v --option=1
+* Calendar plugin can subscribe to iCal formatted feeds
+
+###  1.1.0-2015.02.09
+This release of POS *will* automatically
+migrate existing settings in ini.php into
+the opdata.parameters table. This process
+should be seamless but backing up your ini.php
+file before updating wouldn't hurt.
+
+This release of Fannie changes log location
+and format. All logs now follow RFC 5424 (i.e., they
+look a lot like syslog). By default, both php-errors.log
+and queries.log are now written to debug_fannie.log.
+All other messages are written to fannie.log. Task
+classes should switch over automatically. The old-style
+scripts will change the next time the cron webinterface
+is submitted.
+
+POS CHANGES
+* New table SpecialDeptMap replaces previous setting
+  of the same name. This setting did not fit in the
+  structure of opdata.parameters. Migration occurs
+  automatically here as well.
+* New class CoreLocal provides access to session settings
+  with referencing a global variable. Currently still
+  interchangeable with $CORE_LOCAL. The latter may go
+  away in the future.
+* Scale driver supports Code-128 barcodes
+* idEnforced and qttyEnforced can now be used on the same item
+* Expanded unit-tests on house coupons
+* Experimental support for Ingenico isc250 with serial,
+  ethernet, or USB interface.
+* Expanded use of touchscreen capable UI elements. Standardizing
+  on placing keyboard key names inside [square brackets].
+* CC Terminal driver now prints which state change mode it's using
+  on startup. Driver also ignores screen change requests from POS
+  when running in auto mode.
+* Additional unit tests for pricemethods zero through four
+* Unit test for plugins to avoid basic include-related errors
+* Support for ini.json instead of ini.php. If both are present,
+  ini.php takes precedent.
+* New receipt setting for detailed vs simple list of amount(s) saved
+* New receipt setting for showing numeric vs graphed local total
+* Use tenders.ChangeMessage for change records associated with
+  a given tender.
+* Skip uploading card transaction info when Paycards is not enabled
+* Suppress error messages when checking qualifications on an automatic
+  coupon. If conditions are not met the coupon simply does not apply.
+
+FANNIE CHANGES
+* Table sorting included on batch list
+* Table sorting on product list tool as well as
+  simplified queries and advanced search integration
+* Link correctly to receipts with a four digit employee number
+  rather than interpretting value as a date
+* Automatically create a vendorItems record for a product
+  when one is missing but the vendor exists.
+* New status check page for viewing but not editing items
+* New meminfo.modified column to track date of last change
+* Helper methods in FormLib for constructing common form html
+  and common SQL clauses
+* Added super department to item editor
+* Chain super=>dept=>sub selects together more consistently
+* ShelfAudit supports entering multiple counts for a single item
+* Experimental support for loading data from PDFs (requires composer)
+* New FannieLogger class implements PSR-3. By default failed queries
+  and PHP notice/warning/error information is written to debug_fannie.log.
+  All other log entries are written to fannie.log. Format follows
+  RFC 5424.
+* New FannieConfig class provides read access to config.php settings.
+* SPINS reporting plugin updated for 2015 dates. Offset setting should be zero.
+* Built-in version checks that read from github directly and suggest
+  commands for applying udpates & troubleshooting.
+* New tool for finding open ring transactions.
+* Backend shrink entry tools
+* Movement report breaks out refunds as separate line items from sales.
+* Prioritize batch application so that the lowest price applies if
+  multiple batches are in effect on the same item.
+* Clone item button on item maintenance.
+* New tool to import service scale item data based on DataGateWeight exports.
+* Put bootstrap CSS files in <head> tag so menu loads quicker
+* Usage report links on house coupons
+* Use filter-as-you-type on department fields in item editor as well as vendor
+* Autocomplete UPC fields numerically as well as searching brands & descriptions
+* Batch "Print Signs" link selects better defaults.
+* ZipCodeReport notices if warehouse is missing and adjusts options.
+* Revised tool for mapping vendor SKUs to store PLUs. More visual, auditable.
+* Item maintenance fields put into a table for more compact layout. The ExtraInfo
+  module is unnecessary now but it will work in tandem with the base module
+  if both are enabled.
+* Movement report integration w/ advanced search.
+* New interface for entering invoice or purchase order line by line. Uses autocomplete
+  where feasible. Adds vendorItems entries as needed.
+
+### 1.0.0-2014.12.04
+This release features a major overhaul
+of Fannie's user interface. The primary motivation
+behind marking this 1.0.0 is to increase the odds
+people read the release notes and aren't taken by
+surprise with the new UI.
+
+These changes are new since RC-1.0.0
+
+General:
+* Database structures are built using models rather than
+  per-table PHP scripts. There's one mechanism for both
+  creating and updating structures.
+* Better support for unit-testing. Installation is now
+  properly testable and can built a test environment on
+  which to run additional tests.
+* Loading sample data is similarly testable
+* Integration with travis-ci to ensure tests are actually
+  being run & passing
+* New products.special_limit column for enforcing per-transaction
+  limits rather than abusing specialquantity and only allowing
+  limits on certain types of sales
+
+Fannie Changes since RC-1.0.0
+* Audit of product changes to ensure records are consistently
+  added to prodUpdate when an item changes
+* date-field CSS class automatically adds a date picker to the
+  element. math-field CSS class will make +-*/ work in the
+  field.
+* Direct editing of vendor catalog items as well as ways to
+  automatically create vendor catalog entries from existing
+  items [in products].
+* Added per-page documentation for various patronage calculation,
+  recording, and disbursement tools
+* Revised default menu options. Menu remains fully editable.
+
+POS Changes since RC-1.0.0
+* Fixed a bug where informational receipt lines were incorrectly
+  merged together because of shared UPC '0'
+
+These notes are from the release candidate
+
+Fannie Changes:
+* UI rewrite using Bootstrap. Screens are more consistent,
+  give better feedback on AJAX operations, work better on
+  varying screen sizes, and have some more modern web
+  bells and whistles
+* Embedded help. Every page features a "Help" button in the
+  menu with information about that page.
+* Menu is still editable but existing custom menus will NOT
+  automatically migrate. Custom menus have to be re-built
+  after upgrading.
+* Increased push to normalize product-vendor relationships.
+  Once products.default_vendor_id is set, edit fields are
+  <select>s rather than free text
+* Support for namespaces in FannieAPI. The default namespace
+  \COREPOS\Fannie\API referes to fannie/classlib2.0. Namespaces
+  are currently optional and duplicate classes exist in the
+  global namespace.
+* Addressed efficiency issues forcing large batches & shipping
+  their items to the lanes
+* MemberModule class constants specifying width for better auto
+  stacking and arranging into rows
+* Authentication Pages rewritten as FanniePage children
+* Patronage calculation tools rewritten as FanniePage children
+* Linea scanner support is built-in rather than manual extra
+  due to updated licensing that allows inclusion
+* Batch editor broken out into two separate pages for editing
+  the list of batches & editing items in an individual batch.
+  The individual pages are smaller and easier to follow.
+* Shipping markup can be attached to vendors to factor into
+  margin/cost/price calculations
+* Optional support for composer. Versions of jquery & bootstrap
+  installed via composer will be used if present instead of
+  the versions included in Fannie's codebase.
+* New plugin for syncing member email and names with Mailchimp
+* Calendars plugin can generate iCal / vCalendar feeds
+* Deprecate vendorContact table by including appropriate fields
+  directly in the vendors table
+* Fixed bugs in creating new dlog views when using the monthly
+  tables method of archiving
+* Updated URL detection so that a directory named "fannie"
+  is no longer required
+
+POS:
+* Updated Sign&Pay support for linux after discovering an
+  order of operations issue when testing in Ubuntu 14.04.
+  Screen draws are now more consistent.
+* Configuration is loaded from parameters table more consistenly
+* Install page will detect, notify, and resolve discrepancies
+  between ini.php and opdata.parameters to avoid confusion
+  and different values for the same setting existing in parallel
+* Setting storage location is indicated by hovering on inputs
+  rather than awful color coding
+* Receipt headers work correctly with and without an image on
+  the first line. Headers starting with "nv" followed by a
+  number will pull images stored in the printer's non-volatile
+  memory.
+* Added dtransactions.store_id on the lane side; the default
+  is NULL. store_id can be set at the lane or assigned later
+  at the server depending on preference
+* Chopped old, unused functions out of ReceiptLib. Shortens
+  the file a good bit.
+* $CORE_LOCAL chargeSlip lines are used uniformly for store
+  charge and integrated payment charge receipt slips rather
+  than relying on certain information at particular receipt
+  header indexes.
+* Fixed the PP command for partial receipt
+* Fixed an issue voiding open-ring refunds
+* There is a driver module for the Ingenico iSC250 payment
+  terminal but that is not finished yet.
+
+DOCUMENTATION:
+* Added section detailing ini.php vs opdata.parameters
+* Added section with tips on markup for Bootstrap
+
+### 0.9.17-2014.09.11
+Fannie:
+* Per-tax-rate reporting on General Day report
+* Fixed all sample data except products
+* Increased use of autocomplete via jQuery-ui
+* Configurable charset with themeing
+* mysqldump based syncing supports non-standard ports
+* Updating record counter/progress on data imports
+* Fixes to receipt lookup filters. OR and AND clauses
+  did not all interact cleanly
+* Restructured javascript to reduce duplication and
+  keep track of what is included
+* Wider, sortable results on item editor
+* Dynamic page width. Center content area grows and shrinks
+  while left and right margin remains static
+* Use of jQuery-UI dialogs on item editor for quick
+  vendor and like code creation
+* Use fancybox to overlay information without leaving a page
+* Comparison operators besides = for BasicModel. Documentation
+  updated to explain usage.
+* Add standardized header info to reports
+* Site map listing all known pages with a brief description of
+  what each one does.
+* Prevent adding the same item to multiple concurrent batches
+* Removed some old or unused functionality in fannie/src. Basic
+  PHP requirement is now at least v5.2.1.
+* Organized different Excel read/write scripts
+* New Cashier report showing ring/cancel/void/refund metrics
+* Fixed various notices that cause log noise. Probably plenty
+  more to go.
+
+Lane:
+* Method for detecting lane and store number via IP address
+* Better concurrency and locking in Mono implementation of
+  ID Tech driver
+* Configurable tender codes for integrated transactions
+* Display login or locked screen depending if someone is logged
+  in rather than always starting at the login screen
+* New ItemNotFound API class for customizing behavior when
+  a UPC does not exist
+* New WICTL command gives WIC-elgible total
+* Checks to avoid double form submission on integrated card
+  success screen; attempts to minimize problems if double
+  submission does manage to occur.
+* New DebugLog table for "noisy" logging that doesn't belong
+  in dtransactions
+* Fixed issue where gift card transactions initiated by cashier
+  could clear pending payment initiated by customer.
+* Better restriction on EBT eligible amount & intergrated transactions
+* Option to manage dtransactions.store_id at the lane level
+* Logging of cashier sign in & out
+
+### 0.9.16-2014.08.01
+POS Changes:
+
+End of transaction has been revised. localtemptrans
+  is now cleared BEFORE attempting to print a receipt.
+  This reduces the scope of printer and javascript
+  errors significantly. All receipts are generated
+  from localtranstoday eliminating duplicate code paths.
+  Indexes on localtranstoday.emp_no and localtranstoday.trans_no
+  are recommended.
+
+  The underlying receipt settings remain the same but the
+  user config interface has been updated. These are the old
+  "New Receipt" settings and their corresponding "Receipt Type"
+  settings:
+    No  => In Order
+    Yes => Grouped
+    PHP => Modular
+
+  The larger volume of data in localtranstoday compared
+  to localtemptrans can introduce performance issues.
+  The "Grouped" option may be quite slow depending on
+  lane hardware and transaction volume. The default options
+  for the "Modular" receipt should behave identically. The
+  "In Order" receipt performs fine. Using "Modular" or
+  "In Order" is recommended. Coaxing the DB to optimize
+  the multilayered view monstrosity in "Grouped" is not
+  a priority.
+* Discount Types and Price Methods have been standardized.
+  They do match the out of the box defaults for the most part
+  with a new setting to support the "no discount on sale items"
+  functionality while using the default price method zero.
+  Checking usage of products.discounttype and products.pricemethod
+  against the new standardized arrangement before deploying
+  is a good idea.
+* Complete overhaul of Void. Void the record as it is
+  without semi-functional group logic that isn't compatible
+  with anything else. Functionality shouldn't change much
+  but the number of changes means it's worth watching for
+  bugs.
+* Helper methods to make writing config settings easier
+  as well as making the code on those pages more readable.
+  The new methods color code their output based on where
+  the setting is being stored. Yellow means ini.php,
+  blue means the parameters table, and green means both
+  (yellow + blue = green). It's a step backwards,
+  aesthetically, but useful information in trying to
+  navigate the transition in where settings live.
+* Bugfix when calculating age from birth date
+* Rudimentary support for a 2nd browser window as customer
+  facing display
+* Accept open ring prices with decimals as well as without
+* Generic manager-approved tender module
+* Various fixes to being modular receipt in sync with
+  preexisting behavior
+* PostParser API class
+* AR and Equity settings on the lane side
+* Help text explaining what SpecialDept modules do
+
+Fannie Changes:
+* New unit test to examin all plugin files and check
+  for stray output or duplicate function/class definitions
+* Support for editing origin data and assigning many origins
+  to a single product
+* Added javascript related methods to MemberModule API class
+* Added autocomplete to member search fields
+* Implemented shelftags as FannieSignage classes
+* Added ServiceScales table to manage Hobart scales with
+  options to control which items go to which scale(s).
+* More navigation buttons in Purchase Order tools
+* Revised javascript to reduce duplication. There is now
+  one version only of jQuery, one of jQuery-ui, etc
+* Put coding standards into official documentation
+* Utilize API method to generate joins between products
+  and transaction data. Future-proofing in case those
+  joins change in a multistore environment
+* Removed a number of old, unused files from fannie/src/
+* Batch option to take all items off sale immediately
+* Bugfixes for SalesBatchTask and TransArchiveTask
+* Option to have SQLManager throw Exceptions on failed queries
+* Added error severities and user control over what level of
+  error results in an email notification
+* Cron interface bolds active tasks so they are easier to see.
+  Non-API cron scripts are marked in red. There is no timeline
+  to deprecate them yet.
+* Added log tails directly to main install page.
+* Fixed javascript issues in click-to-edit product list tool.
+* Revised lane config editing with identical code for
+  de-duplication and syncronization
+* Theming options
