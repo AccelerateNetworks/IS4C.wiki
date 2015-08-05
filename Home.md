@@ -19,6 +19,7 @@ reporting and data management.
 
 ## Documentation
 * [[Installation]] 
+* [[Supported Hardware]]
 * [[User Documentation]]
 * [[Admin Documentation]]
 * [[Developer Documentation]]
