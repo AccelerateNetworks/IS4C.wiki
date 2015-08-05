@@ -23,6 +23,7 @@ reporting and data management.
 * [[User Documentation]]
 * [[Admin Documentation]]
 * [[Developer Documentation]]
+* [[Change Log]]
 
 ## Resources
 * [Issues](https://github.com/CORE-POS/IS4C/issues) can be used both
