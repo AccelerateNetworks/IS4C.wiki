@@ -21,6 +21,6 @@ Works! The driver acknowledges POS' request to switch and sends subsequent messa
 
 ### Disabling
 Found a minor bug or created a full on disaster?
-1. Stop the RabbitMQ service
-2. Close POS browser
-3. Open POS browser
+* Stop the RabbitMQ service
+* Close POS browser
+* Open POS browser
