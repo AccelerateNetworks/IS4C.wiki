@@ -8,6 +8,14 @@
 * [Version 1.0](#100-20141204)
 * [Version 0.9.17](#0917-20140911)
 * [Version 0.9.16](#0916-20140801)
+* [Version 0.9.15](#0915-20140603)
+* [Version 0.9.14](#0914-20140516)
+* [Version 0.9.13](#0913-20140430)
+* [Version 0.9.12](#0912-20140402)
+* [Version 0.9.11](#0911-20140319)
+* [Version 0.9.10](#0910-20140220)
+* [Version 0.9.9](#099-20140131)
+* [Version 0.9.8](#098-20140124)
 
 ### 1.7.0-2015.08.05 
 New features:
@@ -967,3 +975,364 @@ Fannie Changes:
 * Revised lane config editing with identical code for
   de-duplication and syncronization
 * Theming options
+
+### 0.9.15-2014.06.03
+This release contains a change that probably
+requires attention after updating. The configuration
+for item modules in Fannie's item editor has changed
+to give more control over what order modules appear
+in and how they're initially drawn. The existing
+configuration should automatically migrate to the
+newer format but the order will most likely need
+to be adjusted.
+
+Fannie:
+* Editing item subdepts fixed (@flathat)
+* Improved HouseCoupon documentation (@flathat)
+* Configurable departments and employee/lane numbering
+  for member corrections
+* File caching option in DataCache API class
+* New tool to locate available PLU ranges
+* Option to log stack traces on errors
+* Open Book Financing plugin (may have some WFC-isms)
+* Quantity-related bugfix in SPINS reporting
+* Spun off mysqldump backup into a plugin
+* New API class for building signage. New tool for
+  extracting item data from various sources and
+  feeding it into signage modules. Primarily accessed
+  via advanced item search.
+* JSON-RPC 2.0 webservices endpoint
+* Some autocomplete options in the item editor to
+  demonstrate webservices
+* Fixed some discovery issues with unsafe plugin files
+* New editor UI for origin data
+* FannieReportPage "meta" option for colors
+
+POS:
+* New product search plugin for productUser (@flathat)
+* Finished removing references to valutec tables in favor
+  of PaycardTransactions. The efsnet tables are still written,
+  if present, but are not required. PaycardTransactions is
+  the primary source for that data.
+* Fixed issues with "blank" columns and nullwrap. Using
+  TransRecord::addRecord instead of TransRecord::addItem
+  allows for standardization of blank values.
+* Support for colored buttons on ID Tech screen
+* Modular receipts - i.e., built from PHP modules instead of
+  views - is now the default. Old options are still present.
+  Terminology and explanation text revised and expanded in
+  the configuration page.
+
+### 0.9.14-2014.05.16
+This release includes improved update capacity.
+
+Fannie-side models are now capable of detecting
+column type and correcting mismatches so reformatting
+columns is possible now as well as adding new
+columns. Increment, default value, and primary key
+can also be detected and updated. I was a large
+number of updates available after adding this
+capability adjusting the width on integer and
+character fields.
+
+Fannie also includes an optional code update mechanism.
+The giterate module monitors tags on the main github
+repo to see when new releases are available and can
+perform merges. The target audience is really end
+users more than developers. It's currently set up
+to just offer an update command that someone could
+copy/paste. Having the server actually update itself
+would require write-access on everything for the
+webserver user.
+
+Misc fannie stuff:
+* Reduced usage of prodExtra
+* Reduced usage of valutec tables
+* Generic key/value storage via DataCache API class
+* New task for transaction data archiving
+* Updated UNFI invoice plugin to work with new website
+* ChefTec export format for invoices/purchase orders
+
+POS stuff:
+* valutec tables are completely optional in favor of
+  PaycardTransactions for gift transactions
+* Use PaycardTransactions as primary data source
+  for credit/debit/ebt transactions
+* Use newer TransRecord::addRecord method extensively
+  instead of TransRecord::addItem. Functionally
+  identical but the code is more readable with the
+  parameters labeled.
+* Removed some obsolete files
+
+###  0.9.13-2014-04-30
+POS:
+* Sig Capture "thank you" message for more
+  responsive feeling terminals
+* New API module for mapping variable weight UPCs
+  to products.upc records
+* Bugfix to reduce overwrites on memberID
+* QuickMenus options specified by QuickLookups table
+  in addition to old file-based method
+* Tare weight prompt plugin (by @roberski)
+* Monitor all lane=>server table copies and trigger
+  standalone mode if any of them fail
+* Enforce houseCoupon usage limits including current day
+* Add starting date to house coupons
+* Auto column on houseCoupons so it can be used in addition
+  to or instead of a dedicated autoCoupons table
+* Use products.formatted_name if present
+* Use products.line_item_discountable to restrict line
+  item discount usage by item
+* Use standardized javascript for key events on
+  <select> boxes for FF 23+ compatibility
+* NewMagellan driver module for writing TCP streamed info
+  to the parallel port
+* PaycardsTransaction table to write unified records
+  instead of having 3 efsnet tables and 3 valutec tables.
+  Old tables are still written as well.
+* Support for alternate labels on charge slips (by @flathat)
+
+Fannie:
+* Revisions and improvements to FannieReportPage contributed
+  by @flathat
+* Autolink report rows to reprint receipts
+* FannieReportPage::format() method for adding markup separately
+  from the fetch data stage or the render output stage
+* Some basic unit testing to checkout for syntax errors and
+  other major problems
+* Search receipts for refunds & discounts
+* New products field for brand, default vendor, line item discount,
+  and an alternate/revised/formatted name. Edits on brand and vendor
+  update both products and prodExtra. The latter will be deprecated
+  in a future release.
+* Write PHP errors to fannie/logs/php-errors.log similar to how POS
+  does separate query and PHP logging
+* Added transaction/commit/rollback support in SQLManager
+* New stores table containing information about how to connect to
+  other store databases. Editable via Fannie install/config pages.
+  Pulling task adds a remote store's transaction records to the
+  local store's transaction records. API functions to filter
+  queries by store_id and present store drop-down option on reports.
+* Finished deprecating SpecialOrderID, SpecialOrderContact,
+  SpecialOrderNotes, and SpecialOrderStatus. The newer SpecialOrders
+  table is used instead. The four legacy tables are still updated
+  if present but are no longer created on a new install and can
+  be safely deleted if all data has been migrated to SpecialOrders.
+* FannieDispatch::go() updated to behave the same as
+  FannieDispatch::conditionalExec()
+
+### 0.9.12-2014.04.02
+Fannie:
+* Global "show menus" setting enforced in Pages
+* New Product History report based on prodUpdate
+* New Report on integrated card transactions
+* New Report on items marked shrink/DDD
+* SPINS plugin with proper settings, reporting task,
+  and CLI options to regenerate older data
+* New API class for writing Hobart Data Gate Weigh files
+* Auto-discovery of available reports to generate a more
+  complete listing on the reports index page
+* Update custdata.ChargeOk when updating custdata.ChargeLimit
+
+POS:
+* Identify EBT cards by BIN#
+* Integrated card "lookup" operation
+* MercuryE2E support in the public release
+* Use houseCoupons.description for screen/receipt display
+* Lane-side shrink interface allowing optional reasons
+* Check digit yes/no setting for both UPC and EAN
+* Revised PHP-Receipt modules to better match the view version
+* Fix for integrated gift card / sig capture compatibility
+
+### 0.9.11-2014-03-19
+This is mostly a POS release specifically
+with integrated card processing related
+features. Not much else of note but
+a month is enough time to accumulate
+a number of minor bugfixes.
+
+POS:
+* Support for electronic signature capture
+  using ID Tech device. Available for
+  integrated card transactions & store charge
+  transactions.
+* New integrated card option to prevent
+  other tender types when card is present
+* Status check option to verify result ofprevious
+  integrated transaction attempts
+* Optionally use memtype table on the lane
+  instead of corresponding custdata columns for
+  better normalization.
+* Select-list of current, available house coupons
+* lastRepeat session var for better management of
+  multiple consecutive confirmation dialog
+* new keydown/keyup JS for Firefox 24+ compatibility
+  on <select> boxes. Currently only on product list.
+* suspendedtoday view deprecated in favor of simply
+  using suspended directly.
+* Proper ID column on efsnetRequest to correctly and
+  uniquely pair requests with responses.
+
+Fannie:
+* Updated SPINS task w/ new filenaming conventions
+* Reporting on item order history via purchase order data
+* Reporting on item weekly sales data
+* Fixed vendor catalog browse tool to work correctly
+  if vendor departments aren't present (common in small vendors)
+* Vendor upload tool auto-fills brand if absent and provides
+  an option to decide whether products.cost should be updated.
+* New FileByEmail plugin for dealing with scanned documents
+* Bugfix to take items off sale when deleting a batch
+* Emailing sending & logging for loans/equity plugin
+
+### 0.9.10-2014-02-20
+* New margin-pricing tool fed by advanced
+  search. Require new Task to calculate
+  weekly sale percentages for the last quarter.
+* A bit of internationalization using gettext
+  to make some terminology more uniform. Nowhere
+  near the entire project uses gettext though.
+  It's an on-going, as needed refactor.
+* New plugin for managing member loans and
+  dividend-earning equity
+* New plugin for generating automatic AR payments
+  for staff (WFC uses this in conjunction with
+  payroll-side deductions to pay participating
+  staff's charge balance)
+* New, more flexible task for tracking equity
+  transactions (similar to newer AR task)
+* Cost editable via Product List Reprot/tool
+  with improved javascript to make editing
+  faster.
+* Specific setting to control whether pages
+  display stack-traces on error
+* Various bugfixes
+
+### 0.9.9-2014-01-31
+Fannie:
+* Variety of install-related bugfixes for issues
+  reported by chaploeb
+* Collection of bugfixes provdied by nickgilla
+* Tool for viewing item margins & department margins
+  and previewing the effect of price changes.
+  Margin calculations are currently naive rather
+  than weighted.
+* Updates to House Coupon Editor to support a
+  description field. Now fully implemented on both
+  front and back end albeit still an optional column.
+* Updated, less-stupid javascript in the calendar plugin
+  plus a new type of event with an attendence list
+  attached.
+
+Lane:
+* New LoudLogins setting to control scale beeps on
+  administrator logins
+* New RepeatAgain session flag for using msgrepeat
+  functionality repeatedly. This may merit another
+  set of eyes and further refactoring. The general
+  idea is to do one thing the first time you see
+  an input and a different thing the second time.
+  If multiple code sections trigger repeats, the
+  current solution is a bit hairy.
+* Generic electronic signature capture implementation.
+  This is not tied into integrated credit cards at
+  the moment. I'm not using this in production yet
+  because the upstream IDTech driver is actually
+  working better than my production driver with
+  regard to bitmaps. The code's in place on my
+  lanes and won't crash anything, but try it before
+  you actually use it.
+* An EBT receipt message module to print balance
+  on customer receipts. This requires a corresponding
+  update to MercuryE2E and that file still isn't
+  distributed because of NDAs. Email me if you need it.
+* New Member Status Toggle command MSTG
+* Bugfix from flathat with receipt device configuration GUI.
+* Bugfix for rounding errors in EBT FS Tender module.
+
+### 0.9.8-2014-01-24
+This is primarily a Fannie release.
+
+Lane-related things:
+* Documentation for Notifier API class
+* Bugfix in tender report testing script
+* Optional description column in houseCoupons
+* Optional margin and salesCode columns in departments
+  (see Fannie below)
+
+Fannie:
+FanniePage includes a new readinessCheck()
+method for verifying any necessary prerequisites
+have been met and offering advice to the user
+if they have not. The goal is to eliminate pages
+that do not work or [incorrectly] show nothing.
+
+There's a bugfix (or at least sanity check) that
+prevents FannieDispatch from attempting to invoke
+a class named "index". The output that occurs when
+that happens is woefully counterintuitive. It's not
+at all obvious what went wrong without understanding
+the underlying system.
+
+There are MANY schema changes. In theory they are all
+non-breaking and optional. The full discussion is here
+and feedback is welcome:
+https://github.com/CORE-POS/IS4C/issues/296
+
+Tables/views that are deprecated completely have no
+usage in the code. They can be safely deleted if desired.
+These are deprecated completely:
+* core_op.AdSalesDates
+* core_op.batchPriority*
+* core_op.batchMergeProd and core_op.batchMergeLC
+* core_op.likeCodeView
+* core_op.productMargin
+* core_op.unfi_all, core_op.unfi_diff, core_op.unfi_all
+* core_op.vendorLoadScripts
+
+These tables/views are also no longer used in the upstream
+code but may merit a double-check on local code bases to
+verify there aren't local uses and/or that the replacement
+views are listing correct balances:
+* core_trans.newBalanceToday_cust has been replaced by
+  core_trans.ar_live_balance for quite a while.
+* core_trans.memIouToday is only used by newBalanceToday_cust
+  and can be deleted if that view is no longer in use.
+* core_trans.newBalanceStockToday_test has been replaced
+  by core_trans.equity_live_balance.
+* core_trans.stockSum_purch is only used by newBalanceStockToday_test
+
+The following tables have been deprecated via updates to
+other tables. The current code will still use these tables
+if they are present and the relevant updates have not
+been applied. Updating is encouraged but there's no
+particular hurry.
+* core_op.batchowner is no longer needed after updating core_op.batches.
+* core_op.deptMargin is no longer needed after update core_op.departments
+* core_op.deptSalesCodes is no longer needed after update core_op.departments
+* core_op.memdefaults is no longer needed after update core_op.memtype
+In all instances the update should automatically migrate
+data from the deprecated table to the new column(s). Note that updating
+the core_op.departments table will also update opdata.departments on
+all connected lanes. This is generally desirable to avoid any potential
+issues syncing tables later. The lane does not use the new columns
+and is not affected by their presence or absense.
+
+There's one remaining special case: the pairing core_trans.CashPerformDay
+(view) and core_trans.CashPerformDay_cache (table) can be reduced
+down to a single table named core_trans.CashPerformDay. The only
+thing that uses this is the cashier performance report and it will
+work with whatever table happens to be available. There's no update
+at this time. The manual version would be:
+
+DROP VIEW CashPerformDay;
+CREATE TABLE CashPerformDay LIKE CashPerformDay_cache;
+INSERT CashPerformDay SELECT * FROM CashPerformDay_cache;
+DROP TABLE CashPerformDay_cache;
+
+This is not at all necessary. The option is merely available if you
+want to reduce the number of tables present for tidiness.
+
+Finally, there's a new SpecialOrders table to eventually replace
+a handful of existing special order related tables. I don't think
+this affects anyone else, but see the linked issue if interested.
