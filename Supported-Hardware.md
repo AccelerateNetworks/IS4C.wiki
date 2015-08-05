@@ -24,6 +24,9 @@ It is highly likely that any off the shelf USB reader will just work. If you can
   * Known issues: the serial/RS232 version isn't currently supported in Linux. Status on Windows is unknown.
 Other Epson printers may also work as there's a decent chance they all speak the same language.
 
+### Cash Drawers
+CORE expects cash drawers to be connected to receipt printers. Any drawer that is compatible with a supported printer should work.
+
 ### Card Terminals
 * Generic USB magnetic stripe reader (including those built into keyboards)
   * Finding a processor that will let you use a non-encrypting reader is getting tougher every year. Encrypting readers are also a good idea anyway.
