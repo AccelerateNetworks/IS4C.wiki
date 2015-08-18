@@ -6,6 +6,7 @@
   * [[Margin Based Pricing]]
   * [[Service Scale Integration]]
   * [[Multi Store Item Editing]]
+  * [[Printing Signs]]
 * [[Sales Batches]]
 * [[Managing Members]]
 * [[Patronage]]
