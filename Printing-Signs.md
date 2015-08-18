@@ -14,6 +14,9 @@ The price is may be specified when printing signs from advanced search as either
 
 Multiple pricing is generally inferred. Prices ending in 33, 66, or 67 will be displayed as 3/$X. Prices ending in 50 are displayed as 2/$X. Prices ending in 25 are displayed as 4/$X. Prices ending in 80 are displayed as 5/$X. Prices ending in 00 are shown in the highest available multiple where the total stays under $10 (e.g., a $3 item will be 3/$9 where as a $2 item will be 4/$8). When creating Co+op Deals batches from the built-in tools, their multipliers do get imported along with the prices and override the default behavior.
 
+### Importing Sign Text
+Adding a secondary brand & description for every item may be a fairly time consuming undertaking. If you can get a hold of nice text in a spreadsheet with UPCs, you can import all that text using the Ad Text Import tool. This is typically the very first entry on the site map. NCG publishes exactly such a file. The import does not understand multiple worksheets so you do have to save each sheet (tab) as CSV and import them one at a time but it's still much faster than manual entry. The import will *not* overwrite any existing sign text.
+
 ### Printing Signs
 There are two main routes to printing signs. The first is from a sales batch by clicking Print Sale Signs. Using this method, the only additional choice is which layout to use. The prices will be taken from the batch. The second route is from advanced search results using the using the Tags/Signs button. In this case you must specify which price to use as well as a layout. Printing from a batch is more reliable when dealing with either type of "upcoming" price.
 
