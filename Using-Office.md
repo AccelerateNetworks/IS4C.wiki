@@ -1,4 +1,5 @@
 * [[Managing Cashiers]]
+  * [[Reconciling Cashiers' Tenders]]
 * [[Managing Items]]
   * [[Products and Vendors]]
   * [[Importing Vendor Catalogs]]
