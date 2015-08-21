@@ -80,6 +80,27 @@ in the original structure (e.g., DelegateForm is no longer a
 System.Windows.Forms.Form, nor does it contain any delegates).
 
 ================================
+DATACAP INSTALL NOTES
+================================
+Datacap requires some extra software and extra compilation steps. It also only works using the .NET 4.0+ version. There's an EMV module and a non-EMV module.
+
+In either case,
+* Install the USB driver for the VX805. This creates a virtual COM port (COM9 by default).
+* Install dsiPDCX. This is required in either case.
+* Run aximp.exe on dsiPDCX.ocx to generate C# wrappers (see the README file in NewMagellan for details on aximp).
+
+For EMV:
+* Install dsiEMVUS.
+* Run aximp.exe on dsiEMVX.ocx
+* Install the NetEPay server (this currently MUST be locally on the lane).
+* Run the NetEPay server. Click through some initial set up stuff, then click the setup icon to enter your Deployment ID.
+* Run the EMV US client test app and use the ParamDownload option to make sure EMV is enabled on the terminal
+
+Finally, run "msbuild" to compile with driver modules for Datacap. Typical ports.conf configuration would be one of these (where the VX805 is on COM9):
+* VX805_MERCURY_E2E:9 SPH_Datacap_PDCX
+* VX805_MERCURY_E2E:9 SPH_Datacap_EMVX
+
+================================
 WINDOWS INSTALL NOTES
 ================================
 
