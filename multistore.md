@@ -141,96 +141,18 @@ I think more-or-less all other operational data (excepting members) should follo
 ========================================
 Proposed Solution
 ========================================
-One store server must be designated HQ.
+One store **database** server must be designated HQ. All store **web** servers will be configured to use the HQ database server. This requires cross-site connectivity, obviously, but eliminates all problems related to data inconsistency. The other downsides are load and latency. The volume of traffic the HQ database has to handle increases with every store. Latency could growth both as a direct result of load as well as due to link speed between sites. To address latency, load, and (to a lesser extent) resiliency each store should provide its own database server that replicates the HQ database. Code will need to be re-written to distinguish between read queries and write queries. In theory this isn't even strictly multistore. Anyone could add read-only nodes replicating the primary database to spread out requests.
 
-Transaction data syncs between store servers via a push or pull mechanism however the user wishes to configure it. At minimum, all transaction data must get to the HQ server.
+Each store database server should probably have one non-replicated database that's strictly an accumulator for lane data (e.g., dtransactions). That way lanes can always publish transaction data to the local server with minimal latency. A periodic task to push or pull data from the accumulator and into the HQ database would get transaction data to its final destination without adding any human-facing lag.
 
-Members will be edited at HQ. Member-related tables will have one record per logical object (account, person, etc) and tables will periodically sync out to non-HQ store servers. Editing will not work during a network outage. The MemberREST API class will be configurable so a user can browse pages on a local, non-HQ server but any changes are sent to the remote, HQ server instead.
+Two-store example:
+* DB1 is the primary database server at store 1.
+* WEB1 is running Office at store 1. It's configured to use DB1 and does not have any read-only servers.
+* DB2 is the database server at store 2. It replicates DB1 (master-slave).
+* WEB2 is running Office at store 2. It's *also* configured to use DB1 but lists DB2 as a read-only server.
 
-For all other operational data, store servers may operate in HQ mode or local mode. In HQ mode, all users interact with the HQ server and make edits in the HQ database. Data will be synced periodically from HQ to other store servers. Syncing is primarily for redundancy. In the event of a network outage, edits may be made using the local store server but these changes will not be preserved when connectivity to HQ is restored. On the other hand, in local mode all users interact with the local store server and make edits in its database. HQ never syncs non-member data to other stores in local mode. Any centralized changes will be distributed as batches that local staff at each store must apply. A more generic batch system that handles many tables may be required.
+Why not master-master replication? It doesn't scale particularly well beyond two nodes. The standard auto_increment hack doesn't scale nicely. Adding a new node to an existing system causes all sorts of havoc in ID numbering. Circular replication also creates N points of failure (if any single node dies, the whole system is kaput).
 
-In either mode, individual tables may or may not support store-specific records.
+Why not cluster/galera? Primarily because it's a bigger leap in complexity of setup. Cluster would almost certainly work but synchronous writes across nodes in different locations is still going to be slow. An administrator who's familiar with cluster seems like a prerequisite to even try it, where as coping with reads vs writes in code can be done without bringing in any new expertise.
 
-Table | Store-Specific Records | Deprecate | Needs Changes | Notes
-------|------------------------|-----------|---------------|--------
-CustomerAccountSuspensions | No | | | Member-related
-CustomerAccounts | No | | | Member-related
-CustomerNotifications | No | | | Member-related
-Customers | No | | | Member-related
-Floor Sections | Yes | | | Inherently store specific
-HouseVirtualCoupons | No | | | Member-related
-IgnoredBarcodes | No | | | 
-MasterSuperDepts | ? | | |
-PriceRuleTypes | No | | |
-PriceRules | No | | |
-ProdCostHistory | Yes | | |
-ProductOriginsMap | Yes | | X |
-PurchaseOrder | Yes | | X |
-PurchaseOrderItems | No | | |
-PurchaseOrderSummary | Yes | | X |
-ServiceScaleItemMap | No | | |
-ServiceScales | Yes | | X |
-ShelfTagQueues | ? | | |
-SpecialDeptMap | ? | | |
-Stores | Yes | | | Inherently store specific
-VendorBreakdowns | ? | | |
-autoCoupons | No | X | |
-batchBarcodes | No | | |
-batchCutPaste | No | | |
-batchList | No | | |
-batchMergeTable | No | | |
-batchType | No | | |
-batches | Junction | | |
-cronBackup | No | | |
-customReceipt | Yes | | X |
-customReports | No | | |
-dateRestrict | Yes | | X |
-departments | ? | | |
-disableCoupon | No | | |
-employees | Junction | | X |
-houseCouponItems | No | | |
-houseCoupons | ? | | |
-likeCodes | ? | | |
-memContact | No | | | Member related
-memContactPrefs | No | | | Member related
-memDates | No | | | Member related
-memberCards | No | | | Member related
-memberNotes | No | | | Member related
-meminfo | No | | | Member related
-memtype | No | | | Member related
-originCountry | No | | |
-originCustomRegion | No | | |
-originStateProv | No | | |
-origins | No | | |
-parameters | Yes | | |
-patronage | No | | | Member related
-prodDepartmentHistory | Yes | | |
-prodExtra | No | X | |
-prodFlags | No | | |
-prodPhysicalLocation | Yes | | X |
-prodPriceHistory | Yes | | |
-prodUpdate | Yes | | |
-productBackup | Yes | | |
-productUser | ? | | |
-products | Yes | | |
-reasoncodes | No | | | Member related
-scaleItems | ? | | | 
-shelftags | ? | | |
-subdepts | ? | | |
-superDeptEmails | ? | | |
-superDeptNames | ? | | |
-superMinIdView | ? | | |
-superdepts | ? | | |
-suspension_history | No | | | Member related
-suspensions | No | | | Member related
-taxrates | ? | | |
-tenders | ? | | |
-upcLike | ? | | |
-usageStats | No | | |
-vendorContact | ? | | |
-vendorDeliveries | ? | | |
-vendorDepartments | ? | | |
-vendorItems | ? | | |
-vendorSKUtoPLU | ? | | |
-vendorSRPs | ? | | |
-vendors | ? | | |
+Why not sync everything manually? There's too much to keep track of. Coding that solution would be a huge undertaking and explaining it to an end-user admin would be even worse.
