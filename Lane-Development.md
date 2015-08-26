@@ -11,6 +11,7 @@
     * [[POS Directory Structure]]
     * [[Autoloading]]
     * [[Hardware Driver]]
+      * [[SerialPortHandler]]
       * [[Using RabbitMQ]]
     * [[Card Terminals]]
     * [[Plugins]]
