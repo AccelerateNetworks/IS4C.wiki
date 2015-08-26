@@ -2,7 +2,7 @@ The hardware layer is theoretically swappable but in practice everyone is using 
 
 [[images/CORE-Driver-Diagram.png]]
 
-The driver is written in C#. The main driver application loads one or more modules of class SerialPortHandler. Each modules is responsible for managing actual communication with a hardware device. Which modules should be loaded and which device files (e.g., COM1, /dev/ttyS0, etc) they should attach to is configured in ports.conf.
+The driver is written in C#. The main driver application loads one or more modules of class [[SerialPortHandler]]. Each modules is responsible for managing actual communication with a hardware device. Which modules should be loaded and which device files (e.g., COM1, /dev/ttyS0, etc) they should attach to is configured in ports.conf.
 
 Communication between POS and hardware devices all flows through the main driver application. Messages traveling *from POS to a hardware device* are submitted directly to the driver via UDP. The main driver application then forwards the message to every SerialPortHandler module. The individual modules can then do something to the actual hardware device (or simply ignore the message if it's not relevant to that piece of hardware).
 
