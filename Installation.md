@@ -100,6 +100,7 @@ First [Download CORE](#Download-CORE) as described above.
   server database name must be different than the lane operational and
   transaction database names.
 * Adding hardware peripherals. Scanner scale and card terminals are managed by the [[New Magellan]] driver.
+* Enable the [[Paycards Plugin]] if using integrated card processing.
 
 ## Linking Components: Office => Lane
 To link lane(s) to Office, go to the Office install/config page. Enter the number of lanes and save. Now fill in the IP address(es), MySQL username(s), MySQL password(s), and database name(s) for the connected lanes. Note that the lane firewall must allow connections to MySQL on port 3306 and the MySQL user account on the lane must be configured to allow remote access. Use the GRANT command in MySQL to create user accounts or add remote access to an existing account.
