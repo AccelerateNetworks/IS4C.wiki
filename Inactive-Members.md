@@ -25,6 +25,7 @@ To disable an account,
 * Choose Inactive or Terminated to the mode.
 * Check one or more reason checkboxes.
 * Click Save.
+
 [[images/inactive-reason.png]]
 
 When viewing the membership the Active Status section will now indicate whether the account is inactive or terminated and list the reason(s). 
