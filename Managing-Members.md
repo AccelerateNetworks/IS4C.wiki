@@ -31,7 +31,7 @@ Existing modules:
 * MemDates provides start date and end date fields for the membership.
 * MemType adjusts membership type. It also displays the percentage discount associated with that type.
 * Notes is a generic comment box for any miscellaneous information. Older comments are kept for reference via the History link.
-* Suspension is for removing member benefits from an account, either temporarily or permanently. The process automatically saves & restores a couple settings besides membership type to streamline the process and reduce mistakes. The CORE implementation isn't quite done yet.
+* Suspension is for removing member benefits from an account, either temporarily or permanently. The process automatically saves & restores a couple settings besides membership type to streamline the process and reduce mistakes. See [[Inactive Members]] for details.
 
 Minimally, most stores will need ContactInfo or something replacing it to get member names into the system as well as MemType if there is more than one type of account.
 
