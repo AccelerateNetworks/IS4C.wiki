@@ -17,13 +17,20 @@ When deactivating account there are two modes to choose from: Inactive or Termin
 When disabling an account you must select one or more reasons that the account is being disabled. Up to 30 different reasons may be defined using the Inactive Account Reasons tool found on the Site Map.
 
 ### How to Use
-First, the Suspension module must be enabled in Office under Membership Information Modules on the Membership tab of the configuration page. With this module enabled, a section titled Active Status will appear when viewing or editing a member account. To disable an account,
+First, the Suspension module must be enabled in Office under Membership Information Modules on the Membership tab of the configuration page. With this module enabled, a section titled Active Status will appear when viewing or editing a member account. 
+[[images/active-status.png]]
+
+To disable an account,
 * Click Change Status
 * Choose Inactive or Terminated to the mode.
 * Check one or more reason checkboxes.
 * Click Save.
+[[images/inactive-reason.png]]
 
-When viewing the membership the Active Status section will now indicate whether the account is inactive or terminated and list the reason(s). To re-enable an account,
+When viewing the membership the Active Status section will now indicate whether the account is inactive or terminated and list the reason(s). 
+[[images/inactive-status.png]]
+
+To re-enable an account,
 * Click Change Status
 * Uncheck all reason checkboxes
 * Click Save
