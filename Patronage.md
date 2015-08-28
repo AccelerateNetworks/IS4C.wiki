@@ -9,7 +9,7 @@ This should not be construed as legal advice but rather a system that works for 
 ### Create working table
 This first step gathers all member transaction data for the year. This step will take the longest from a number-crunching standpoint and is used solely to make subsequent steps quicker. Fill in the start and end dates of your fiscal year and then: 
 * Check all member types that should be **included** in patronage disbursement.
-* Check any super department categories of sales that should be **excluded** when calculated patronage.
+* Check any super departments whose sales that should be **excluded** when calculated patronage.
 
 ### Calculate gross purchases
 At this point you must indicate which fiscal year number is associated with this patronage. If your fiscal year matches the calendar year there will only be one option, but in all other cases you need to pick one of the two calendar years spanned by the fiscal year. For example, if your fiscal year runs from July 1, 2000 to June 30, 2001 the choices for fiscal year number will be 2000 or 2001. Once the year is selected, click calculate to detrmine **gross purchases** as well as **discounts**. **Gross purchases** is all items purchased during the year *except* items in super department zero which is normally used for non-inventory items such as equity payments. **Discounts** are percent discounts given to members as an attribute of their account - that is, discounts the member receives on every purchase.
