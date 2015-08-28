@@ -8,6 +8,7 @@
   * [[Multi Store Item Editing]]
   * [[Printing Signs]]
 * [[Managing Members]]
+  * [[Inactive Members]]
 * [[Managing Tax Rates]]
 * [[Managing Tenders]]
 * [[Patronage]]
