@@ -6,21 +6,30 @@ Tracking patronage distributions in CORE is an annual task rather than real-time
 
 This should not be construed as legal advice but rather a system that works for some existing co-ops. Refer to your own state's laws as needed. To get started, search for Patronage Menu or locate it in the Site Map. The listed entries are effectively in order although not all users will follow the entire sequence to printing checks.
 
-### Create working table
+### 1. Create working table
 This first step gathers all member transaction data for the year. This step will take the longest from a number-crunching standpoint and is used solely to make subsequent steps quicker. Fill in the start and end dates of your fiscal year and then: 
 * Check all member types that should be **included** in patronage disbursement.
 * Check any super departments whose sales that should be **excluded** when calculated patronage.
 
-### Calculate gross purchases
+### 2. Calculate gross purchases
 At this point you must indicate which fiscal year number is associated with this patronage. If your fiscal year matches the calendar year there will only be one option, but in all other cases you need to pick one of the two calendar years spanned by the fiscal year. For example, if your fiscal year runs from July 1, 2000 to June 30, 2001 the choices for fiscal year number will be 2000 or 2001. Once the year is selected, click calculate to detrmine **gross purchases** as well as **discounts**. **Gross purchases** is all items purchased during the year *except* items in the excluded super departments. This almost always includes super department zero which is normally used for non-inventory items such as equity payments. **Discounts** are percent discounts given to members as an attribute of their account - that is, discounts the member receives on every purchase.
 
-### Calculate rewards
+### 3. Calculate rewards
 **Rewards** are other discounts benefits received by members during the year. The most common entry here is **IC** when benefits such as member appreciation day are distributed via a physical or virtual in-store coupon.
 
-### Update net purchases
+### 4. Update net purchases
 **Net purchases** is **gross purchases** minus **discounts** minus **rewards**. This step does not require any input or choices but should be re-run any time rewards, gross purchases, or discounts are recalculated.
 
-### Adding a patronage allocation
+### 5. Report of loaded info
+Use this to view the per-account totals.  Columns included in the report include:  
+- Active: PC (Preferred Customer)
+- Gross Patronage:  The total calculated patronage.
+- Discounts
+- Rewards
+- Net Patronage = Gross - Discounts - Rewards
+- Bad address:  Is the account flagged as having a bad/incomplete address?
+
+### 6. Adding a patronage allocation
 At this point there are two potential paths:
 * Option 1: allocate patronage outside of CORE
   * Use *Report of loaded info* to export information about purchases as a spreadsheet. Add columns to the spreadsheet indicating total patronage for each member, patronage distributed as cash, and patronage retained as equity. The total should equal the sum of cash and retained patronage. Next use *Upload rebates* to load the spreadsheet with patronage information back into CORE.
