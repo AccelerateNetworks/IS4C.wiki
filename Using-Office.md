@@ -13,6 +13,7 @@
 * [[Managing Tax Rates]]
 * [[Managing Tenders]]
 * [[Purchase Orders and Invoices]]
+* [[Receipt Messages]]
 * [[Running Reports]]
 * [[Sales Batches]]
 * [[Special Orders]]
