@@ -1,3 +1,4 @@
+* [Version 1.8](#180-20150909)
 * [Version 1.7](#170-20150805)
 * [Version 1.6](#160-20150710)
 * [Version 1.5](#150-20150610)
@@ -22,6 +23,121 @@
 * [Version 0.9.4](#094-20131206)
 * [Version 0.9.3](#093-20131127)
 * [Version 0.9.2](#092-20131115)
+
+## 1.8.0-2015.09.09
+New features:
+* Certified support for EMVX using VX805.
+* Ringing in items w/ products.inUse=0 no longer
+  results in a cashier-facing error. Occurences are
+  logged. Backend task can monitor occurences and
+  send email notifications.
+* Signs can be printed from shelf tag queues. This
+  effectively makes signage queable one item at
+  a time.
+* Purchase orders include a per-item chart of accounts
+  value that is auto-assigned on creation but manually
+  editable as needed.
+* New purchase order export format corresponding to
+  UNFI website's upload order format.
+* Open purchase orders can be properly resolved by
+  entering the received quantities and costs.
+* Chart of account numbers can be attached to tenders,
+  tax rates, and member discounts. With previous functionality
+  attaching account numbers to POS departments this will
+  help provide reporting that's more directly compatible
+  with different accounting systems.
+* New tool set for importing NCG EDLP pricing limits and
+  attaching related pricing rules to affected items.
+* WIC Plugin to import a list of eligble items and report
+  against both currently stocked items and items available
+  from existing vendor catalogs.
+* (Developer) new member data schema can be safely
+  created. A one-time task can migrate data and write
+  operations update both the old and new tables. Using
+  the new schema as authoritative is still not suggested.
+* (Developer) common CorePage parent class that both front
+  and back end pages inherit from.
+* (Developer/Administrator) ability to designate multiple
+  backend read-only databases. The primary database still
+  needs to be used for any writes, but read-only operations
+  can be load-balanced across multiple servers. Presumably
+  read-only servers are replicating the primary database.
+  FannieReportPage instances are handed a read-only connection
+  by default. Configuring read-only servers with SQL users
+  that only have read permission is recommended.
+* New house coupon minimum types C, C+ for required department
+  purchase in quantity rather than $ amount.
+* (Developer) new EquityPaymentPlans structure for defining
+  schedules of required payments and due dates.
+* Batch history is available as an overlaid report on the
+  item editor.
+
+Adjustments:
+* Configurable default signage layout on products tab.
+* Entering customer email auto-trims whitespace
+* QuickKey error dialog is touch/click enabled
+* Sale signs are sorted alphabetically by brand then
+  description
+* products.auto_par is calculated as average daily quantity
+  sold excluding days with sale pricing.
+* Merging new/missing queries into Co+op deals batches
+  ignores inUse=0 items.
+* (Developer) MemberREST::search has an optional argument to limit
+  results to just names and numbers rather than fully populated
+  member objects with all fields. Its much faster.
+* productUser.signCount column designates when an item needs
+  multiple sale signs (stocked multiple locations, dual bulk bins,
+  etc)
+* Vendor-pricing batch lists "raw" SRP as well as price with
+  rounding rules applied.
+* New, class-based replacement for the old delete item page.
+* (Developer) Newer version of tablesorter is available as an option
+  in FannieReportPage. Report tables support the full backend menu
+  and are appropriately bootstrap styled when this is enabled.
+* Vendor departments are re-titled in the UI as "subcategories"
+  to reduce differing usage of the term "department".
+* Browse vendor catalog lists price and department consistently
+  regardless of whether item exists in products. Subcategory is
+  auto-selected when only a single option exists.
+* Help text overlays in the vendors section have been expanded
+  with greater detail.
+* Advanced search result limit increased from 2500 to 5000
+* products.advertised column renmaed as products.batchID
+* Full item change history available to view from price
+  and cost histories.
+* Backend home page is configurable and does not need to be the
+  item editor.
+* Lane class autoloader is streamlined to ignore irrelevant
+  directories and thus run faster.
+* taxrates table is syncable from Office to Lanes.
+* Backend submit and reset button pairs have consistent spacing, styling,
+  and CSS classes.
+* New lane XML parser than supports XPath queries. Performance
+  difference is pretty marginal.
+* Super department(s) excluded from sales when calculating patronage
+  is cutomizable rather than assuming zero.
+
+Fixes:
+* products.discount saves correctly in HQ mode
+* Single shelftags can be deleted from queues
+* Member purchases for the current day are no longer reported
+  twice when dlog_15 includes current-day transactions.
+* Deleting batches will only take items off sale if the
+  batch dates are current.
+* Shelftags are queued correctly when adding items via browse
+  vendor catalog.
+* Corrected a bad page link in vendor breakdowns
+* Lane does not generate a capturedSignatureID value. Avoids
+  key conflicts when shipping data to the server.
+* Store records are properly optional when operating in single
+  store mode.
+* Creating new cashiers works in HQ mode
+* Report META_BOLD does not break sorting.
+* Item editor trims leading zeroes on UPCs longer than 13 digits.
+* Vendor notes field saves correctly.
+* Likecode lines in batches expand correctly in HQ mode
+* Custom, vendor-specific upload tools respect items' default
+  vendor setting when updating costs.
 
 ### 1.7.0-2015.08.05 
 New features:
