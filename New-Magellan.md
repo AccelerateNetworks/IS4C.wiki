@@ -1,11 +1,8 @@
-New Magellan is a C# driver process that runs in the background to manage communication between scanner scales and POS as well as credit card terminals and POS. It is located in pos/is4c-nf/scale-drivers/drivers/NewMagellan and generally needs to be compiled before use.
+New Magellan is a C# driver process that runs in the background to manage communication between scanner scales and POS as well as credit card terminals and POS. It is located in pos/is4c-nf/scale-drivers/drivers/NewMagellan and generally needs to be compiled before use. The driver is not currently distributed as a binary and does need to be compiled.
 
-This information is lifted straight from the driver README file:
+## COMPILATION
 
-================================
-COMPILATION
-================================
-
+### Build Requirements
 NewMagellan can be build as a .NET 2.0 application or
 a .NET 4.0 application. The 4.0 version is recommended.
 
@@ -45,9 +42,7 @@ a .NET 4.0 application. The 4.0 version is recommended.
           to get HidSharp support by typing "make future".
           The development package for udev will be required.
 
-================================
-WHY ARE THERE TWO VERSIONS?
-================================
+### Why are there two verisons?
 NewMagellan is beginning to take advantage of 3rd party libraries.
 Some of these require a build environemnt less than a decade old.
 None of these 3rd party libraries are currently required. If that
@@ -66,10 +61,7 @@ changes, the .NET 2.0 version will likely go away.
       flexible configuration format would also allow more run-time
       settings instead of compile-time settings.
 
-================================
-DESIGN NOTES
-================================
-
+### Design Notes
 Originally, this was similar to the original, VB magellan
 and used a WebBrowser object embedded in a windows form with
 various page change callbacks registered. Turns out WebBrowser
@@ -79,9 +71,7 @@ portions. Some naming conventions seem odd now that made sense
 in the original structure (e.g., DelegateForm is no longer a
 System.Windows.Forms.Form, nor does it contain any delegates).
 
-================================
-DATACAP INSTALL NOTES
-================================
+### Datacap-specific steps
 Datacap requires some extra software and extra compilation steps. It also only works using the .NET 4.0+ version. There's an EMV module and a non-EMV module.
 
 In either case,
@@ -100,9 +90,38 @@ Finally, run "msbuild" to compile with driver modules for Datacap. Typical ports
 * VX805_MERCURY_E2E:9 SPH_Datacap_PDCX
 * VX805_MERCURY_E2E:9 SPH_Datacap_EMVX
 
-================================
-WINDOWS INSTALL NOTES
-================================
+## CONFIGURATION
+
+### Permissions
+Make sure the directory ss-output exists is writable by the driver and PHP (these are Linux directions; default permissions in Windows are usually fine):
+```$ ls -l ss-output```
+If it doesn't exist:
+```
+$ mkdir ss-output
+$ sudo chmod -R 777 ss-output
+```
+
+### Setup devices in ini.json
+*Note: this only works when the driver is compiled for .NET 4.0+ with Newtonsoft.Json.*
+
+Go to the lane's configuration page and click the **HW Driver** tab. Add or delete devices and update each device's port assignment via that page. If you want to make manual adjustments, the configuration format is:
+```json
+{
+    "NewMagellanPorts":[
+        {
+            "module":"SPH_Magellan_Scale",
+            "port":"COM1"
+        },
+        {
+            "module":"SPH_Datacap_EMVX",
+            "port":"VX805XPI_MERCURY_E2E:9"
+        }
+    ]
+}
+```
+
+### Setup devices in ports.conf
+*If ini.json is present and has NewMagellanPorts values, those values will be used instead of ports.conf*.
 
 Indicate which ports, i.e. which peripheral devices are being monitored.
 Edit ports.conf and uncomment (remove the leading "#" from) and change,
@@ -113,56 +132,19 @@ or add, as necessary the lines such as:
 # typical windows config, scanner/scale
 COM1 SPH_Magellan_Scale
 
-But leave lines for devices you aren't using commented:
-# typical windows config, USB IDtech
-#USB SPH_SignAndPay_USB
-```
-Once ports.conf is correct for the attached hardware,
-double-click pos.exe. A .bat file is included for running
-pos.exe automatically on start-up. Editing the filesystem path
-in the batch file may be necessary depending where POS is
-installed.
-
-================================
-LINUX INSTALL NOTES
-================================
-
-Make sure the directory ss-output exists is writable by the driver and PHP:
-```$ ls -l ss-output```
-If it doesn't exist:
-```
-$ mkdir ss-output
-$ sudo chmod -R 777 ss-output
-```
-
-Check the assignment of MAGELLAN_OUTPUT_DIR in SPH_Magellan_Scales.cs
-and drivers for other devices you plan to use.
-```$ grep "MAGELLAN_OUTPUT_DIR =" *.cs```
-It should be "ss-output/", the same as the directory above, in all cases.
-
-If it isn't, open SPH_Magellan_Scale.cs and the other files in a text
-editor and change it.
-
-Compile the driver;  the executable pos.exe is not part of the distribution:
-```
-$ make clean
-$ make
-```
-
-Indicate which ports, i.e. which peripheral devices are being monitored.
-Edit ports.conf and uncomment (remove the leading "#" from) and change,
-or add, as necessary the lines such as:
-```
-# <name of port> <name of handler class>
-#	
+# But leave lines for devices you aren't using commented:
 # typical linux config, scanner/scale
 /dev/ttyS0 SPH_Magellan_Scale
-
-But leave lines for devices you aren't using commented:
+# typical windows config, USB IDtech
+#USB SPH_SignAndPay_USB
 # typical linux config, USB IDtech
 #/dev/hidraw0	SPH_SignAndPay_USB
 ```
+Once ports.conf is correct for the attached hardware,
+run pos.exe. In Linux you will need to use mono, e.g.,
+```$ sudo mono pos.exe```
 
+### Debugging
 You can run the driver in the foreground:
 ```$ sudo mono pos.exe```
 If it starts OK it will immediately say:
