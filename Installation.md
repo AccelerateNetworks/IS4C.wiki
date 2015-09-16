@@ -3,6 +3,7 @@
 * [Downloading CORE](#downloading-core)
 * [Installing Office](#installing-office)
 * [Installing Lane](#installing-lane)
+* [Composer](#composer)
 * [Performance Tuning](#performance-tuning)
 * [Windows Notes](#windows-notes)
 
