@@ -43,7 +43,7 @@ class TableNameModel extends BasicModel
 ```
 A third property that may be defined for the class is **$unique**. Some operations must be able to isolate a single, unique record in the table. By default, the primary key column(s) are used for the uniqueness constraint. You may override this by defining $unique with array of column names. This can useful if a table has an integer ID column but is most often referenced using another logically unique column.
 
-Lastly, after defining all the $columns, you need to run BasicModel's generator to create the getter/setter methods for each column.
+Lastly, after defining all the $columns, you need to run BasicModel's generator to create the getter/setter methods for each column. *This step is no longer necessary on Office but still occurs on the Lane*.
 ```
 php BasicModel.php TableNameModel.php
 ```
