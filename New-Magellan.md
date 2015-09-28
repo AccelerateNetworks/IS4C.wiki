@@ -87,8 +87,8 @@ For EMV:
 * Run the EMV US client test app and use the ParamDownload option to make sure EMV is enabled on the terminal
 
 Finally, run "msbuild" to compile with driver modules for Datacap. Typical ports.conf configuration would be one of these (where the VX805 is on COM9):
-* VX805_MERCURY_E2E:9 SPH_Datacap_PDCX
-* VX805_MERCURY_E2E:9 SPH_Datacap_EMVX
+* VX805XPI_MERCURY_E2E:9 SPH_Datacap_PDCX
+* VX805XPI_MERCURY_E2E:9 SPH_Datacap_EMVX
 
 ## CONFIGURATION
 
