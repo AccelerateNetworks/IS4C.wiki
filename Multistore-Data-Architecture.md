@@ -29,3 +29,18 @@ Cons
   * Hard to say what the real world impact is. My hunch is it's fairly minor.
 * No canonically correct data. Discrepancies must be resolved manually.
 * Message queue itself and/or subscriber services introduce additional failure points 
+
+### Dismissed Ideas
+The following options have already been dismissed:
+* Multi-master SQL replication
+  * Scaling with integer primary keys sucks. Unless you know the maximum number of nodes from the outset, adding a new node means redoing the the starting points and offsets for every table
+  * Circular replication fails badly with 3+ nodes. The loss of any single node breaks the circle and replication among remaining nodes no longer works correctly.
+* Using something other than SQL as the primary data store
+  * Far too many unknowns with performance and failure conditions
+  * Too big of a refactor to get there
+* Publishing to a permanent distributed data store and syncing back to SQL
+  * Using a message queue simplifies the subscriber end. It can be event driven rather than having a periodic synchronization process or a separate message from the publisher to the subscribers alerting them to new data in the distributed store.
+  * If a distributed data store turns out to be useful in and of itself (i.e., supports certain kinds of queries better than SQL), the data store could be another subscriber to the queue.
+* Manual synchronization - i.e., the application itself reads and writes to other stores and/or sends other stores various messages via web service calls
+  * Requires the most developer overhead by far to keep track of various ways writes are distributed
+  * Still has concurrency issues. The longer the delay before a write is propagated the more likely it will conflict with another operation.
