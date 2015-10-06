@@ -20,6 +20,7 @@ It is highly likely that any off the shelf USB reader will just work. If you can
 ### Receipt Printers
 * Epson TM-H6000 series
   * Parallel and USB are most thoroughly tested.
+  * The II, III, and IV revisions have all been used.
   * USB requires a TM Virtual Port driver in Windows to create a fake LPT device.
   * Known issues: the serial/RS232 version isn't currently supported in Linux. Status on Windows is unknown.
 Other Epson printers may also work as there's a decent chance they all speak the same language.
@@ -43,8 +44,9 @@ CORE expects cash drawers to be connected to receipt printers. Any drawer that i
   * Requires an extra hardware dongle to use with non-Windows lanes
 * Ingenico iSC250
   * Very alpha native support. Getting a native integration certified to handle EMV may be a giant headache.
-  * Will be supported by Datacap middleware in the near future
+  * Currently supported by Datacap middleware for non-EMV transactions
     * Will support EMV
     * Will support multiple processors
     * No real-world deployments
+    * Signature capture support isn't quite done
     * Requires an extra hardware dongle to use with non-Windows lanes
