@@ -38,10 +38,10 @@ CORE expects cash drawers to be connected to receipt printers. Any drawer that i
   * Known issues: the driver works better in Windows. There's no single showstopping bug in Linux but rather inconsistencies.
 * Verifone VX805
   * Supported via Datacap middleware.
-  * Will support EMV
+  * Supports EMV (currently Windows-only)
   * Will support multiple processors
   * No real-world deployments
-  * Requires an extra hardware dongle to use with non-Windows lanes
+  * Requires an extra hardware dongle to use with non-Windows lanes.
 * Ingenico iSC250
   * Very alpha native support. Getting a native integration certified to handle EMV may be a giant headache.
   * Currently supported by Datacap middleware for non-EMV transactions
