@@ -46,3 +46,10 @@ Items will shift from pending orders to completed orders over night but only if 
 Orders with status Called/waiting will automatically close after 30 days. Pending orders with *any* status will automatically close after 90 days.
 
 Three additional statuses appear in closed orders: Completed, Canceled, or Inquiry. These are selected when manually closing a pending order.
+
+### Administrator / Developer Considerations
+Under the hood special orders operate kind of like a partial suspended transaction. When a cashier scans a special order tag, POS is looking up that particular line item of the order and adding it to the transaction as-is. If you look at special orders in the database they have a nearly identical structure to transaction logs. This provides a lot of control over *exactly* how a given item will ring up. The tags are considered a type of Special UPC and must be enabled on the lane's Scanning settings or they won't ring up (same place as coupons & house coupons).
+
+Orders are only shifted from pending to complete when all their items' tags have been scanned & sold. The Special Orders task is responsible for marking orders as complete. Open ringing an item instead of scanning it means that order will hang around in the pending list until the 90 days limit (although as long as this isn't happened regularly it's not a big deal).
+
+By default, barcoded items' special orders will be logged using the same UPC as the same individual items. In other words cases sold as special orders *will* be reflected in movement reports. The transaction record's ItemQtty field lists the number of cases sold and the record's quantity field lists the number of items per case. SPINS reporting is cognizant of this and will adjust quantities appropriately. It's important to fill in the correct case size if vendor catalogs are not available to provide it automatically or it will appear to SPINS as if a single unit was sold at the price of a whole case.
