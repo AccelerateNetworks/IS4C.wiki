@@ -17,7 +17,7 @@ Cons:
 
 ### Idea Two: Message Queue
 [[images/data-arch-2.png]]
-In this structure, each store has its own read/write database. Write operations are published to a message queue. Other stores subscribe to the message queue and on receiving a message perform the corresponding write on their own database. A GUID/UUID column would be added to every table to ensure the publisher and subscriber(s) are manipulating the same record.
+In this structure, each store has its own read/write database. Write operations are written to the local SQL database and then published to a message queue. Other stores subscribe to the message queue and on receiving a message perform the corresponding write on their own database. A GUID/UUID column would be added to every table to ensure the publisher and subscriber(s) are manipulating the same record.
 
 Pros
 * Partition tolerant. Losing connection to the queue does not inhibit local operations.
