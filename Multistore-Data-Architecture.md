@@ -15,6 +15,7 @@ Cons:
   * Throwing everything at the master database would work albeit with some performance penalty
   * Microservices in front of tables/entities could shield developers from this decision making but such services don't exist currently and would take a while to build.
 
+### Idea Two: Message Queue
 [[images/data-arch-2.png]]
 In this structure, each store has its own read/write database. Write operations are published to a message queue. Other stores subscribe to the message queue and on receiving a message perform the corresponding write on their own database. A GUID/UUID column would be added to every table to ensure the publisher and subscriber(s) are manipulating the same record.
 
