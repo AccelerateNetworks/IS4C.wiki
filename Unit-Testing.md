@@ -15,6 +15,14 @@ Both Lane and Office include tests named **InstallTest.php**. These tests will c
 
 Both Lane and Office include tests named **PluginsTest.php**. Because of the way plugin detection works in both components, .php files in the respective plugin directories may be included at any time. These tests try to verify nothing catastrophic happens when any plugin file is included. Office's version is currently more comprehensive. These tests are often useful in debugging weird behavior or random crashes.
 
+Office's **PagesTest.php** attempts to automatically cover reports as they're structurally all very similar. Some things to be aware of:
+* **form_content** must return a string
+* **fetch_report_data** must return an array
+* **report_description_content** must return an array
+* Unless you need a write operation (usually for precalculations or temporary tables), use the class' **$connection** rather than calling FannieDB. The connection object injected by the test is set to throw exceptions on failed queries and thus catch potential errors.
+
+During testing the class' **$form** object will contain dummy values for all fields specified in the report's **$required_fields**. Fields containing "date" will be given YYYY-MM-DD formatted dummy values. $_GET/$_POST/$_REQUEST won't actually exist so if you need to call FormLib for additional values be sure to specify a 2nd parameter for the default value.
+
 ## Comprehensive Example
 A bug cropped up [here](https://github.com/CORE-POS/IS4C/commit/91b38e72f0328b3cda6f5a20850d4f15155fb70b) when some bozo (@gohanman) forgot to initialize a database connection object. This results in a fatal error that crashes the whole page. This is bad. ItemModule::saveFormData() should be tested to make sure it doesn't blow up - and making sure it actually saves too isn't a terrible idea. The catch is this method relies on global state: a database record and submitted form values. To make it testable, we need to control these external pieces. One potentially helpful pattern is dependency injection.
 
