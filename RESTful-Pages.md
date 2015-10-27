@@ -42,3 +42,6 @@ delete<id>
 ```
 
 The PUT and DELETE methods can be simulated using the special query parameter **_method**. A request ```GET Page.php?id=1&_method=PUT``` will be treated as a PUT request and match route ```put<id>```. This hack is partially borrowed from Rails. CORE's use of parameters in routes rather than stricly URLs makes using PUT and DELETE correctly difficult.
+
+### Why use RESTful Pages
+They cut down a lot of boilerplate code dealing with form submissions. Generally when form data is submitted, the page script should notice that data and do something with it. With RESTful pages you can skip checking whether data has been submitted and manually branching into a different code path to deal with it. They're also significantly more test-friendly. You can easily simulate different user inputs by setting class properties and calling the desired handler or view. 
