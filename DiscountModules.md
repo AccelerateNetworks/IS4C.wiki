@@ -1,7 +1,7 @@
 DiscountModules are the mechanism for registering percentage discounts during the course of a transaction and determining the customer's total percent discount. Using DiscountModules rather than updating localtemptrans.percentDiscount directly lets POS keep track of which discounts are in effect.
 
 DiscountModules have the following restrictions:
-* The percentage discount applies to all discountable items. This rule probably won't budge. Allowing individual registered DiscountModules to apply to different sets of items makes the potential rules governing interactions between DiscountModules near infinite.
+* The percentage discount applies to all discountable items. This rule probably won't budge. Allowing individual registered DiscountModules to apply to different subsets of items makes the potential rules governing interactions between DiscountModules effectively infinite.
 * Discounts can currently operate in either stacking or non-stacking mode. If there are currently two DiscountModules registered for 5% and 10%:
   * In stacking mode the discount will be 15% (5 + 10)
   * In non-stacking mode the discount will be 10% (5 < 10)
