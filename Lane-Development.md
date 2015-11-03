@@ -21,6 +21,7 @@
     * [[POS Databases]]
     * [[POS Debugging]]
     * [[POS Pages]]
+    * [[DiscountModules]]
     * [[Customer-Specific Notifications]]
   * Miscellaneous
     * [[GS1 Databar Support]]
