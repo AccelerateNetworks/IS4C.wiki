@@ -8,11 +8,11 @@ DiscountModules have the following restrictions:
   * More modes could be added in theory but I think would generally be unwise as the increasing number of permutations gets difficult to keep track of (for both customers and staff)
 
 ### Registering a DiscountModule
-This creates (or updates) a 10% discount named 'custdata'. Discounts are registered by name so future calls to DiscountModule::updateDiscount with a module named 'custdata' will change that discount's percentage. There's no explicit remove or unregister call; passing in a 0% discount is the recommended approach.
 ```
 $mod = new DiscountModule(10, 'custdata');
 DiscountModule::updateDiscount($mod);
 ```
+This creates (or updates) a 10% discount named 'custdata'. Discounts are registered by name so future calls to DiscountModule::updateDiscount with a module named 'custdata' will change that discount's percentage. There's no explicit remove or unregister call; passing in a 0% discount is the recommended approach. All discounts are automatically unregistered at the end of a transaction.
 
 ### Built-in DiscountModules
 Since discounts are identified by name it's important to avoid collisions. POS currently uses the following named discounts:
