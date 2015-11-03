@@ -16,5 +16,5 @@ DiscountModule::updateDiscount($mod);
 
 ### Built-in DiscountModules
 Since discounts are identified by name it's important to avoid collisions. POS currently uses the following named discounts:
-* '''custdata''' is the customer's discount as defined in custdata.Discount.
-* '''HouseCoupon''' is used by houseCoupons.discountType 'PD'.
+* **custdata** is the customer's discount as defined in custdata.Discount.
+* **HouseCoupon** is used by houseCoupons.discountType 'PD'.
