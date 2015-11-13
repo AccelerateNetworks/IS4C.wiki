@@ -7,6 +7,7 @@
   * [[Service Scale Integration]]
   * [[Multi Store Item Editing]]
   * [[Printing Signs]]
+  * [[Tracking Inventory]]
 * [[Managing Members]]
   * [[Equity Adjustments]]
   * [[Inactive Members]]
