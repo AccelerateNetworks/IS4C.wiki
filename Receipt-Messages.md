@@ -4,9 +4,9 @@ That said, here are the steps:
 
 1. Go to the Admin menu in Fannie.  You'll find an option at the bottom of the pop-up menu called Receipt Messages.  Click it.
   - *NOTE: If you don't see this option contact your POS support provider and request this.*
-2. You'll see the receipt messages listed out in lines 1-9 as shown in *fig. 1*.  Your number of footer lines may vary.  Edit any of these and save your changes.
+2. Select the "Type of Text" from the pull-down menu.  *fig. 1*  You will be presented with the current custom messages for the selected type. *fig. 2*  You may edit freely, delete, or add new lines.  Don't forget to click "Save".
   - *NOTE: The character limit for receipt messages is 55 characters.  This includes spaces and punctuation.
-3. Next you need to sync the messages to the lanes.  Referring to *fig. 2* below:
+4. Next you need to sync the messages to the lanes.  Referring to *fig. 3* below:
   1. Go to Synchronize
   2. Other Data
   3. Enter "customReceipt" into the Other Table field
@@ -17,8 +17,12 @@ One note:  If a cashier is logged in during the Synchronization step, the new re
 
 *fig. 1*
 
-![](http://docs.core-pos.com/i/CORE_PoS_Global_Lane_Configuration__Text_Strings-rcpt-msg.png)
+![](http://docs.core-pos.com/i/Fannie-LaneTextStrings-Select.png)
 
 *fig. 2*
+
+![](http://docs.core-pos.com/i/Fannie-LaneTextStrings-Edit.png)
+
+*fig. 3*
 
 ![](http://docs.core-pos.com/i/Fannie___Sync_Lane-rcpt-msg.png)
