@@ -1,3 +1,4 @@
+* [Version 1.9](#190-20151217)
 * [Version 1.8](#180-20150909)
 * [Version 1.7](#170-20150805)
 * [Version 1.6](#160-20150710)
@@ -23,6 +24,93 @@
 * [Version 0.9.4](#094-20131206)
 * [Version 0.9.3](#093-20131127)
 * [Version 0.9.2](#092-20131115)
+
+## 1.9.0-2015.12.17
+New features:
+* Live inventory tracking & generating purchase orders
+  https://github.com/CORE-POS/IS4C/wiki/Tracking-Inventory
+  This works OK on a smaller scale basis. It's probably not
+  ready for "start running perpetual inventory on everything
+  tomorrow". Questions and comments are welcome on the github
+  issue if anyone else is experimenting with this.
+* New web UI to configure NewMagellan (ini.json is used instead
+  of ports.conf if the newer file is present & has config info)
+* New report lists all transactions reveresed using the UNDO
+  command
+* Sign pricing style editor allows for 2/$3, $1 off, 25% off
+  style signs
+* CustomerNotification callbacks that run after a specific member
+  number is entered at the register
+* After-ring item multiplier command. Type *2 to ring the current item
+  two more times.
+* Item editor always shows one tab per store in HQ mode
+* Permissions for all back end pages are editable and can be
+  changed from the defaults
+* WIC mode for ringing in eligible items and verifying vouchers. This
+  is likely MN-specific
+* Tool to audit items in a department for tax/fs discrepancies
+
+Improvements:
+* Advanced search filters by vendor better
+* Multiple months' Co+op Deals item lists can co-exist
+  in the system at the same time.
+* Scheduled emails are deleted from the queue if no address
+  is available on the send date.
+* Super and regular department editors now save on an enter
+  keypress
+* Reports export as XLSX is the appropriate lib is installed
+  (composer). XLS is still used as a fallback.
+* Receipt header/footer/etc text editor is discoverable and
+  themed properly
+* PDCX support for CA EMV. Strictly based on spec; I have no
+  way to test/verify
+* PDCX signature capture support
+* Special order system is closer to being store-indepedent
+  although likely still has a WFC quirk or two
+* Suspended members can be excluded from the members report
+* The text before a report body now lists the number of
+  rows.
+* Better handling of blank/null dates
+* 2-up and 4-up signage layouts match Co+op Deals font size/placement
+* Shrink receipt can be disabled
+* Built-in reports supported load-balancing reads
+* Advanced search allows entering multiple UPCs
+* OverShort tool can run per-register as well as per-cashier
+* Vendor batch tool flags items that can come down in price as well
+  as those that need to be increased
+* Back link on receipt lookup restores form state
+* Batches can be imported & exported as JSON
+* Tools for editing purchase orders are more robust
+* Lane plugins can specify a database in models like Office plugins
+* Card terminal resets on login
+* Item editor module that polls lanes for the item's status runs
+  in the background rather than delaying page load
+
+Bugfixes:
+* Add cashier tool no longer skips over available IDs
+* Autocomplete works correctly on all member fields
+* Item search does not reference store_id in single store mode
+* Themed special order entry page (many)
+* Non-stacking discount setting works correctly
+* Added store_id filtering in HQ mode in several places
+* Receipt lookup by both department and tender works correctly
+* Re-queueing tags no longer duplicates them
+* Identical equity payments occuring on the same second are
+  tracked correctly
+* Column type REAL handled correctly when using MySQLi and
+  analyzing database structures
+
+Under the hood (dev):
+* Expanded front and back end unit testing. Integration with
+  Code Climate to analyze coverage.
+* General code clean-up especially with de-duplication and
+  breaking up very long methods into discrete pieces
+* BasicModels no longer require generated accessor methods
+* Front and back end plugins both inherit from a common CorePlugin
+* DBMS-specific code broken out of SQLManager into a set of adapaters
+  classes.
+* All PHP7 issues that the automated compatibility checker can find
+  have been addressed.
 
 ## 1.8.0-2015.09.09
 New features:
