@@ -14,12 +14,15 @@ Tracking always operates based on the most recent count for an item. When you en
 Orders must be entered into CORE for inventory tracking to function. Order entry and management tools are all found item the Item Maintenance menu under Purchase Orders.
 
 To create a new order, use Create Order => By Vendor. This creates a single order built from a single vendor's catalog of items. On the Item Search tab order you can search for items by SKU or UPC and add them to the order. On the Item List tab you can see all items currently on the order and alter quantities. When you're done click View Order.
+[[images/po-edit.png]]
 
 CORE is not currently capable of transmitting orders to directly to vendors. The next steps will typically be:
 * Export the order and submit it to the vendor somehow (obviously this is going to vary by vendor)
 * Check the box for **Placed**. Once an order is placed, tracking will immediately add those quantities to inventory.
+[[images/po-view.png]]
 
 To receive an order, first find your order by going to the Purchase Orders main page and choosing View Orders. The default view shows all **Placed** orders from the current month. Change the month or year to view older orders or the status to view orders that are not yet marked **Placed**. In the order click the Receive Order button. The receiving tool is currently very handheld oriented and works one item at a time. Enter a SKU (or UPC) to view that line-item of the order and adjust the received quantity or received cost as needed.
+[[images/po-list.png]]
 
 CORE can also generate orders based on the defined pars. Go to the main Purchase Orders page and choose Create Order => Generate Order then designate which vendor(s) you want to create orders for. The remainder of the process is identical to creating an order from scratch.
 
