@@ -1,6 +1,4 @@
 ### Tracking Inventory
-*This is an early-in-development feature and does not yet exist in any official version. If you do want to use the up-to-the-minute, bleeding edge code be aware you may run into some bugs*.
-
 This page describes CORE's implementation of perpetual inventory. The major components are counts, orders, and sales. There's also some routine maintenance.
 
 ### Counts
@@ -8,7 +6,9 @@ You always get started by counting what you currently have. Inventory only attem
 
 Counts are entered on the Inventory Counts page. You can enter counts for a single item (by UPC) or for all items from a vendor. The optional super department filter is sometimes useful with larger vendors. In either case you have the option to enter a new **count**, a new **par**, or both. The **count** is how many individual, salable units you have. The **par** is how many individual, salable units you want to keep in stock. To update only the par leave count blank.
 
-Tracking always operates based on the most recent count for an item. When you enter a new count, the system starts over and works from that number.
+If an item is purchased in one size but sold in multiple sizes, counts and pars are given in the smallest unit. For example, if Emergen-C is sold by the box and by the individual packet, counts and pars are given in individual packets. These type of items are managed as **Breakdowns** under *Manage Vendors*.
+
+Tracking always operates based on the most recent count for an item. When you enter a new count, the system starts over and works from that number. If counts were taken on paper and entered into the electronic system later, you can click *Adjust Dates* to back-date any counts as needed.
 
 ### Orders
 Orders must be entered into CORE for inventory tracking to function. Order entry and management tools are all found item the Item Maintenance menu under Purchase Orders.
