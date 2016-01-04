@@ -6,6 +6,8 @@ Office Database Information:
 * [[Office Operational Database]] contains information about products and customers.
 * [[Office Transaction Database]] collects information about purchase at the lanes.
 * [[Office Archive Database]] store transaction information in the long term.
+* Multi-store Data Models
+  * [[HQ Data Model]]
 
 This is a collection of other Office developer topics:
 * [[Office HTML and CSS Style Guide]]
