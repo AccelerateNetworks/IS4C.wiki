@@ -11,3 +11,8 @@ To view all the logged shrink for a given time period, use the Shrink Report.
 
 ### Lane Shrink Tools
 Shrink can also be entered via the lane. To do so, ring in the item(s) to be entered as shrink then key in "DDD". If reasons have been defined (see above), the cashier will be prompted to choose a reason. The transaction then ends with all items considered shrunk.
+
+### Syncing Shrink Reasons
+To keep the Office and Lanes shrink reason in sync you must synchronize the Shrink Reasons after editing the Shrink Reasons in CORE Office.
+Synchronize > Other Data > Other table: "ShrinkReasons"
+![](http://docs.core-pos.com/i/Fannie___Sync_Lane-ShrinkReasons.png)
