@@ -1,3 +1,4 @@
+* [Version 1.10](#1100-20160121)
 * [Version 1.9](#190-20151217)
 * [Version 1.8](#180-20150909)
 * [Version 1.7](#170-20150805)
@@ -24,6 +25,94 @@
 * [Version 0.9.4](#094-20131206)
 * [Version 0.9.3](#093-20131127)
 * [Version 0.9.2](#092-20131115)
+
+## 1.10.0-2016.01.21
+This is almost entirely an Office release.
+Lane-side changes are very minimal.
+
+Removed Features:
+The legacy receipt views for grouping items by superdepartment
+are no longer created on install. Existing views will still be
+supported. The configuration option only appears if the
+views still exist.
+
+New Features:
+* Change logging for edits to members similar
+  to what occurs for products.
+* Simple list builder in ShelfAudit plugin
+  with handheld (iUNFI) support
+* Item editor supports uploading item and
+  nutrition fact images
+* Tools to capture nutrition info and generate
+  corresponding images
+* Out-of-sync fields are flagged when editing
+  multistore items
+* Transaction archiving crashes on purpose if
+  rotating data fails. This prevents any data that
+  has not been rotated from being deleted.
+* Advanced search, group item edit, and department
+  editor all support discount and line-item-discount
+  combination with the same options as the item
+  editor.
+* Open rings are now subject to the department's
+  line item discount setting.
+* Movement report by like code
+
+Improvements:
+* Member search returns results more quickly,
+  displays tabular, sortable results, and
+  can search by phone number.
+* Office user management UI refined to show
+  more information and link between tools
+  more easily
+* Neither lane or office defaults to mysql
+  if mysqli or PDO is available
+* Report Metrics task includes OS, PHP, and CORE
+  version information
+* Manual sale sign tool has date fields
+* Purchase orders include a store identifier
+* Vendor breakdowns list (and save) the multiplier
+  they're using
+* Transaction archiving will create missing dlog
+  views in monthly mode
+* Cashier bar graph report shows notification if
+  necessary image directory is missing
+* Vendors can be marked inactive as well as
+  "deleted". The latter is more like merging with
+  another vendor's catalog.
+* New vendor fields to store address information
+* Office install pages include Help overlay that links
+  to much more complete wiki entry
+* Shrink report skips unnecessary trans_subtype filter
+
+Fixes:
+* EMV Void was using wrong request type
+* ADOdb contructors updated for PHP7 compatibility
+* DDD ajax callback sets header correctly
+* New member type specifies form action
+* CLI instructions for updating lane database tables
+  are correct
+* Inventory tracking calculates received quantities
+  correctly
+* Shelf audit report supports multistore
+* custPreferences table no longer nags about misspelled
+  ID column
+* Database connectivity check is no longer case sensitive
+* DTrans::$DEFAULTS wrapper deals with store_id correctly
+* Product change logging uses real timestamp rather than
+  trusting the product record
+* Price and cost are capped at $999.99 to prevent column
+  overflow errors.
+* Office namespace resolution handles Windows paths
+* Saving blank lane settings into an array value results
+  in an empty array rather than array(0).
+* UPC parsing sets trans_subtype as expected.
+
+Dev:
+* Test coverage increased
+* Closing PHP tags largely eliminated
+* under_score method usage with SQLManager reduced
+* FAKE build script for f-sharp fiddling
 
 ## 1.9.0-2015.12.17
 New features:
