@@ -17,11 +17,10 @@ CORE uses UPC-A barcodes for scale items with four digit PLUs. This the item's U
 * Tare is entered as a decimal in hundreths of pounds
 * Shelf life is entered as an integer in days
 * Net Wt is entered as decimal ounces. How this number is interpreted may depend on configuration options on the scale itself.
-* The label options are as followed:
-  * Safehandling uses label 53 regardless of other settings
-  * Random weight items use label 103 for vertical and label 133 for horizontal
-  * Fixed weight items use label 23 for vertical and label 63 for horizontal
-* Expanded Text is typically used for ingredients.
+* The label selection, random or fixed weight choice, and safe handling option will all influence which actual label format is used. Not all scales support horizontal and vertical variants.
+* Expanded Text is just a large block of text. Common uses include ingredients, origin statements, and organic status information.
+  * The amount of text that will fit will vary from scale to scale and label format to label format.
+  * Some scales do not allow completely deleting existing text. The best option is to put a single, inconspicuous character in the expanded text such as a period.
 * The checkboxes to the right of expanded text control which scale(s) the item is sent to.
 
 ### Other Considerations
