@@ -11,7 +11,8 @@
 ## System Requirements
 CORE-POS is a web based system. It requires a web server,
 a database server, and PHP.
-* PHP must be version 5.3+
+* PHP must be version 5.3+. Version 5.5+ is recommended
+  * PHP 7 should work but has not been thoroughly tested yet.
 * Apache2+ is the primary webserver in production usage. CORE-POS does
   not rely on any Apache-specific features so other web servers will
   likely work if desired. Nginx is known to work on Linux.
@@ -162,7 +163,7 @@ CORE should work just fine without any special tuning but this section includes 
 
 ## Windows Notes
 Windows setup tends to be more annoying. You need a PHP binaries and Apache binaries that are compatible with each other and with an install Visual C runtime. These are usually listed as VC9, VC11, etc.
-* Apache binaries are found at [Apache Lounge](https://www.apachelounge.com/) rather than Apache's own site. The [Download](https://www.apachelounge.com/download/) page has links on the upper left for different VC versions. VC9 versions of Apache 2.2 have been used in production. Testing with Apache 2.4 should begin soon.
+* Apache binaries are found at [Apache Lounge](https://www.apachelounge.com/) rather than Apache's own site. The [Download](https://www.apachelounge.com/download/) page has links on the upper left for different VC versions. VC9, VC11, and VC14 versions of Apache 2.2 and 2.4 have been used in production. 
   * Installing Apache
     * Download from Apache Lounge and unzip the file. It should contain a directory named "Apache2" or "Apache24" depending which version you chose. Copy this directory to C:\ for simplest configuration.
     * Run cmd.exe as administrator and go to the bin directory (i.e., C:\Apache2\bin or C:\Apache24\bin)
@@ -171,7 +172,7 @@ Windows setup tends to be more annoying. You need a PHP binaries and Apache bina
   * If errors occur, make sure you have the [VC9 Runtime](http://www.microsoft.com/en-us/download/details.aspx?id=29) installed.
 * PHP binaries are found at [windows.php.net](http://windows.php.net/download/). Again you need a matching VC version; you also need the thread-safe version. You also want a PHP version compiled against the same version of OpenSSL as Apache. This is usually 0.9.8 or 1.1.0.
   * For PHP 5.3, every version I've tried up to the latest, 5.3.29 works fine.
-  * For PHP 5.4, versions <= 5.4.25 are alright. Version 5.4.26 through 5.4.38 have trouble loading the php_curl extension. Copy the libssh2.dll included with PHP into Apache's bin directory.
+  * For PHP 5.4, 5.5, and 5.6 versions <= 5.4.25 are alright. Version 5.4.26 and higher have trouble loading the php_curl extension. Copy the libssh2.dll included with PHP into Apache's bin directory.
   * Installing PHP
     * Download a PHP binary, unzip it, and place it at C:\ (you don't *have* to put it there, but complex paths can cause problems later on)
     * Find your Apache config file (e.g., "C:\Apache2\conf\httpd.conf" or "C:\Apache24\conf\httpd.conf")
