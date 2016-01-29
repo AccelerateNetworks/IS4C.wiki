@@ -2,6 +2,7 @@
   * [[Reconciling Cashiers' Tenders]]
 * [[Managing Items]]
   * [[Products and Vendors]]
+    * [[Additional Pricing Methods]]
   * [[Importing Vendor Catalogs]]
   * [[Margin Based Pricing]]
   * [[Service Scale Integration]]
