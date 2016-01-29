@@ -38,3 +38,28 @@ Loss of connectivity between locations causes problems for non-HQ locations. The
 
 ### Load Balanced Reads
 This setup makes a clear distinction between Reads and Writes. *It's the developers responsibility to keep track of these*. Calling FannieDB::getReadOnly will return a connection to an available database where as calling FannieDB::get will return a connection to the configured primary data store. Alertnate, read-only databases (both Store DBs and Slave DBs) are configured on Office's Stores tab. Using SQL user account with read-only access is recommended. Developers are human and may accidentally send Write queries to a read-only database.
+
+### Changing an Item
+Most types of changes are quite simple. A web server running Office writes to the master database at HQ and changes are distributed to other store databases via replication. Changes that should immediately propagate to all lanes are a bit more complicated.
+
+When any web server running Office changes an item it:
+* Writes changes to the master database at HQ
+* Writes changes to its own lanes
+* Sends an HTTP request to other store web server(s) indicating which item has changed
+
+On receiving the HTTP request, other store web servers then sync the item to their own lanes.
+
+### Lanes and Non-HQ Databases
+In the proposed set up, a non-HQ database server is replicating the HQ database server **except** for one non-replicated, writable database that receives lane transaction data. So with conventional names ```core_op```, ```core_trans```, and ```trans_archive``` would all be replicas of HQ databases but ```store_trans``` would be an intermediate step. Lanes would send their data to ```store_trans``` and a separate process would shuffle this data over to ```core_trans``` on the HQ database server.
+
+Pros:
+* No loss of lane functionality if connectivity to HQ fails. There's stand alone, of course, but suspending & resuming transactions across lanes doesn't work in stand alone.
+* Faster. Users notice when drawers are slow to open or receipts are slow to print and the time it takes to ship transaction data to the server is a direct contributor to that.
+
+Cons:
+* More complicated. The lane may have to keep track of more than one database name and direct some queries to a different database.
+* Reporting lag. Whatever background process is shuffling data from ```store_trans``` to HQ is going to run periodically.
+* New place to make mistakes. Less of a long term concern but the extra step copying data will have room for bugs and oversights.
+
+Unsure:
+* Suspend/resume won't work across stores. This might be a pro or a con depending on user perspective and situation.
