@@ -17,3 +17,9 @@ The other task, **nightly pcbatch** updates items' regular, non-sale price (i.e.
 
 ### Equity Tracking ###
 Equity purchases are stored in the table *stockpurchases*. To keep this up to date, run the task **Equity History** nightly. This task should be run after the *dtransactions* rotation and after midnight. An equity department or departments must be configured. This setting is found on the Members tab of Office's configuration page.
+
+### Reporting Data ###
+A few reports require precalculation to return results reasonably quickly. **Cache Report Data** is necessary for the sales batch movement report as well as the cashier report with bar graphs. **Summarize Product Sales for the last quarter** is necessary for some tools related to contribution to margin. **Real-time transaction sync** allows reporting on some recent time periods to include the day. How up-to-date the recent 15 day period is depends how often this task is run.
+
+### Miscellaneous Maintenance ###
+**Table Snapshot** creates copies of the products and custdata tables named productBackup and custdataBackup. Your backup strategy for the entire database will, of course, make this redundant and not strictly necessary but they can be handy for undoing mistakes. **Product Changelog Maintenance** scans through the complete history of product changes, which tends to be noisy, and compiles separate tables indicating when price, cost, and department actually changed. Some overlay reports on the item editor require these tables. **Product Last-Sold Maintenance** manages the field indicating when a product was last sold and **Auto Pars Task** attempts to estimate an item's daily movement.
