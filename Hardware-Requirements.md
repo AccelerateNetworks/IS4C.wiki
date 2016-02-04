@@ -30,7 +30,7 @@ Keyboard: CORE Lane is best operated using a programmable keyboard. The QWERTY k
 
 Mouse: strictly speaking, you don't need one, but it's nice for OS-related stuff like shutting down or restarting a machine (especially when a programmed keyboard lacks some normal characters & navigation keys). A trackball is a nice solution for tighter spaces.
 
-Monitor(s): it's far easier to operate with one. The Lane UI works fine in 1024x768 or ever 800x600. Finding an incompatible display ought to be nearly impossible. For separate customer and cashier displays, just put in a simple VGA splitter to send the same output to both monitors.
+Monitor(s): it's far easier to operate with one. The Lane UI works fine in 1024x768 or even 800x600. Finding an incompatible display ought to be nearly impossible. For separate customer and cashier displays, just put in a simple VGA splitter to send the same output to both monitors.
 
 Touchscreen: there are some touchable elements but CORE Lane is not designed to operate solely with a touch screen. Any touchscreen where a tap is interpreted as a mouse click should work. Clicking around with a mouse should give some sense what is and is not accessible via touch.
 
