@@ -3,6 +3,7 @@
 * [[Managing Items]]
   * [[Products and Vendors]]
     * [[Additional Pricing Methods]]
+    * [[Automatic Bottle Deposits]]
   * [[Importing Vendor Catalogs]]
   * [[Margin Based Pricing]]
   * [[Service Scale Integration]]
