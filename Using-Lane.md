@@ -1,4 +1,5 @@
 * Manuals
+  * [[Cashier Cheat Sheet]]
   * [[Cashier Handbook]]
   * [[Touchscreen Lane]]
 
