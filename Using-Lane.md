@@ -1,6 +1,7 @@
 * Manuals
   * [[Cashier Cheat Sheet]]
   * [[Cashier Handbook]]
+  * [[Keyboard Commands]]
   * [[Touchscreen Lane]]
 
 * Configuration
