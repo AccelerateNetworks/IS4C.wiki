@@ -110,7 +110,7 @@ First [Download CORE](#Download-CORE) as described above.
   values so the single machine fills both roles. In the latter setup, the
   server database name must be different than the lane operational and
   transaction database names.
-* Adding hardware peripherals. Scanner scale and card terminals are managed by the [[New Magellan]] driver.
+* Adding hardware peripherals. Scanner scale and card terminals are managed by the [[New Magellan]] driver. Prebuilt drivers are [available](https://github.com/CORE-POS/NewMagellan/releases) if you don't want to compile it yourself.
 * Enable the [[Paycards Plugin]] if using integrated card processing.
 
 ## Linking Components: Office => Lane
