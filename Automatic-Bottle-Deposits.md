@@ -27,3 +27,9 @@ There is no corresponding mechanism for returning bottles or other containers th
   * Con: cashier needs to know different deposit amounts
   * Con: no way to tell which type of bottle was returned
   * If different types of returns have different tax or foodstamp eligibility status this approach may be less helpful. Multiple zero-priced return items with different tax/foodstamp settings removes the simplicity of using a single item.
+* A cashier can do open rings to designated bottle return department(s)
+  * Largely the same as a zero-priced item. May be slightly fewer keystrokes in some setups.
+
+There are currently two configuration options related to bottle returns that are not necessarily compatible with one another. On the **Extras** tab of the lane configuration is a setting for **Bottle Return Department number**. This setting makes a zero-priced item (see options above) in that department interpret price entries as negative so the cashier does not need to press a "-" key. On the **Scanning** tab there's a special department module named **BottleReturnDept**. Open rings to department(s) entered here will be interpreted as negative so the cashier does not need to press a "-" key.
+
+With CORE versions > 1.10, always use the **Scanning** tab setting. It will negate prices for both zero-price items and open rings in that department. With CORE versions <= 1.10 only use the **Extras** tab setting with zero-priced items and only use the **Scanning** tab setting with open rings. Using both settings at once can cause problems.
