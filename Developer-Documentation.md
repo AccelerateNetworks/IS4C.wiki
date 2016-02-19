@@ -3,6 +3,7 @@
 * [[Common Architecture]]
 * [[Internationalization]]
 * [[Unit Testing]]
+* [[Side by Side Installations]]
 * [[Office Development]]
 * [[Lane Development]]
 * Auto generated documentation for classes and functions can be found [here](http://core-pos.github.io/IS4C/)
