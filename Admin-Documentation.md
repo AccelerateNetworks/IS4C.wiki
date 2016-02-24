@@ -6,3 +6,4 @@ This section discusses configuration, maintenance, and other information about t
 * [[User Authentication]] - securing access to the software
 * [[Scheduled Tasks]] - routine tasks that should almost always be enabled
 * [[Updating CORE]] - how to update CORE itself
+* [[Monitoring]] - built-in tools to view system status and generate notifications
