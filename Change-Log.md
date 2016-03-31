@@ -1,3 +1,4 @@
+* [Version 2.0](#200-20160331)
 * [Version 1.10](#1100-20160121)
 * [Version 1.9](#190-20151217)
 * [Version 1.8](#180-20150909)
@@ -25,6 +26,97 @@
 * [Version 0.9.4](#094-20131206)
 * [Version 0.9.3](#093-20131127)
 * [Version 0.9.2](#092-20131115)
+
+## 2.0.0-2016.03.31
+The big feature here is official support for managing
+multiple stores. The inner workings of "HQ Mode" are
+discussed in some depth here:
+https://github.com/CORE-POS/IS4C/issues/673
+
+The intention remains for Store entities and IDs to be
+optional in a single store (or non-HQ) setup. Any bugs
+resulting from lack of store info in single store should
+be reported.
+
+Installing dependencies from Composer is effectively
+required in HQ mode but still optional in single store mode.
+
+Upstream is no longer using single store mode so it's not
+getting the same degree of production testing that it would
+have in the past. If there's sufficient volunteers, future
+cycles may include a beta or release candidate version that
+early adopters can try out in a real single store environment
+and give feedback before the official release. There's very
+little different about the lane but the backend may have some
+oddities left to find. If you upgrade, run into trouble, and
+don't want to file bug reports and wait for fixes, the best
+first step would be to create a record in the Stores table
+ with storeID=1.
+
+NEW FEATURES:
+* Pluggable module for customizing receipt "Thank you" line(s)
+* JSON-RPC webservices to remotely trigger item and member
+  synchronization to lanes
+* New report listing all vendors
+* New report listing all tenders from a cashier or lane on
+  a given date
+* New API for system monitoring (see #656)
+* New report listing suspended transactions that were not resumed
+  for a given date.
+* Lane debug tab shows extensive information about current
+  character set settings for web server and database connection
+* SatelliteStore plugin to transfer transaction data from satellite
+  stores to HQ via Redis (tested) or pure SQL (not tested)
+
+IMPROVEMENTS:
+* Store selector on many (but not nearly all) reports
+* Generally expanded unit testing
+* Apostrophes allowed in brand and description (#626)
+* Default item editor view driven by store network
+* Default store selection for reports driven by store network
+* Advanced search includes price rule types
+* Disabled tenders supressed from tenderlist.php (#632)
+* SalesBatchTask activates per-store batches
+* Restructuring so that plugins can effectively toggle
+  receipt printing to off at the beginning of a transaction
+* Overhaul of lane javascript using jQuery deferreds with
+  AJAX and separating javascript out of .php files.
+* Bottle return related settings overlap sensibly where
+  possible
+* User authentication uses stronger password hashing
+  (requires shim from composer w/ PHP < 5.5)
+* ShelfAudit supports store IDs
+* Perpetural inventory tools support store IDs
+* Frequently run tasks no longer clutter logs with start/stop
+  entries
+* LDAP auth works with servers that do not permit anonymous
+  search
+* Over/short plugin supports store IDs
+* SPINS submission supports separate stores
+* UNFI invoice download supports separate stores
+* Price override shows unit price instead of total (#672)
+
+BUG FIXES:
+* Corrected a save issue in origins editor
+* PO command works again (#629)
+* Handle streams correctly for error messaging when syncing tables
+  via mysqldump (#625)
+* Fixed problem saving printer port setting (#641)
+* Problems with SimpleBackup (#646)
+* Column type is more consistent across PDO and MySQLi
+  wrappers
+* Product list issues #653 and #654
+* Item editor subdepartment defaults to none (#662)
+* CCReport form did not work
+* Floating point equality issue in NoChangeTender (#669)
+* Extra /s no longer grow over time on lane URLs
+* DA command overrides previous discounts (#667)
+
+DEPRECATIONS:
+* The efsnet tables are no longer populated when running
+  integrated transactions or shipped to the server. This
+  reduces end-of-transaction lag.
+* The TenderTapeGeneric view is no longer used.
 
 ## 1.10.0-2016.01.21
 This is almost entirely an Office release.
