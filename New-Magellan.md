@@ -3,8 +3,7 @@ New Magellan is a C# driver process that runs in the background to manage commun
 ## COMPILATION
 
 ### Build Requirements
-NewMagellan can be build as a .NET 2.0 application or
-a .NET 4.0 application. The 4.0 version is recommended.
+NewMagellan is a .NET 4.0 application.
 
 * Building the .NET 4.0 version
     * Windows 7
@@ -24,29 +23,10 @@ a .NET 4.0 application. The 4.0 version is recommended.
           3.2.8+, you're probably fine.
         * Open a terminal and navigate to this folder
         * Type "xbuild"
-        * To build with HidSharp, type "xbuild /target:Future"
-* Building the .NET 2.0 version
-    * Windows (any)
-        * Install the .NET 2.0 SDK
-        * Run the SDK command line program
-        * Navigate to this folder
-        * Type "make"
-        * Any errors relating to HidSharp can be ignored
-    * Non-Windows
-        * Install mono and related development packages,
-          e.g. mono-devel. If "gmcs --version" returns
-          something, you're probably fine.
-        * Open a terminal and navigate to this folder
-        * Type "make"
-        * If your gmcs version is 2+, you may be able
-          to get HidSharp support by typing "make future".
-          The development package for udev will be required.
 
-### Why are there two verisons?
+### What happened to the .NET 2.0 version
 NewMagellan is beginning to take advantage of 3rd party libraries.
-Some of these require a build environemnt less than a decade old.
-None of these 3rd party libraries are currently required. If that
-changes, the .NET 2.0 version will likely go away.
+Some of these require a build environment less than a decade old.
 
 * HidSharp
     * This is a cross-platform abstraction layer for reading and
@@ -263,3 +243,50 @@ PASS TO POS: S110029
 RECV FROM SCALE: S1440029
 ...
 ```
+
+# Building on Ubuntu 14.04LTS
+`
+$ dpkg -l | grep mono
+ii  fonts-ubuntu-font-family-console               0.80-0ubuntu6                     all          Ubuntu Font Family Linux console fonts, sans-serif monospace
+
+ii  libmono-corlib2.0-cil                          3.2.8+dfsg-4ubuntu1.1             all          Mono core library (for CLI 2.0)
+ii  libmono-corlib4.0-cil                          3.2.8+dfsg-4ubuntu1.1             all          Mono core library (for CLI 4.0)
+ii  libmono-corlib4.5-cil                          3.2.8+dfsg-4ubuntu1.1             all          Mono core library (for CLI 4.5)
+ii  libmono-csharp4.0c-cil                         3.2.8+dfsg-4ubuntu1.1             all          Mono.CSharp library (for CLI 4.0)
+ii  libmono-data-tds4.0-cil                        3.2.8+dfsg-4ubuntu1.1             all          Mono Data Library (for CLI 4.0)
+ii  libmono-i18n-west2.0-cil                       3.2.8+dfsg-4ubuntu1.1             all          Mono I18N.West library (for CLI 2.0)
+ii  libmono-i18n-west4.0-cil                       3.2.8+dfsg-4ubuntu1.1             all          Mono I18N.West library (for CLI 4.0)
+ii  libmono-i18n4.0-cil                            3.2.8+dfsg-4ubuntu1.1             all          Mono I18N base library (for CLI 4.0)
+ii  libmono-microsoft-build-engine4.0-cil          3.2.8+dfsg-4ubuntu1.1             all          Mono Microsoft.Build.Engine library (for CLI 4.0)
+ii  libmono-microsoft-build-framework4.0-cil       3.2.8+dfsg-4ubuntu1.1             all          Mono Microsoft.Build.Framework library (for CLI 4.0)
+ii  libmono-microsoft-build-tasks-v4.0-4.0-cil     3.2.8+dfsg-4ubuntu1.1             all          Mono Microsoft.Build.Tasks.v4.0 library (for CLI 4.0)
+ii  libmono-microsoft-build-utilities-v4.0-4.0-cil 3.2.8+dfsg-4ubuntu1.1             all          Mono Microsoft.Build.Utilities.v4.0 library (for CLI 4.0)
+ii  libmono-microsoft-build2.0-cil                 3.2.8+dfsg-4ubuntu1.1             all          Mono Microsoft.Build libraries (for CLI 2.0)
+ii  libmono-microsoft-csharp4.0-cil                3.2.8+dfsg-4ubuntu1.1             all          Mono Microsoft.CSharp library (for CLI 4.0)
+ii  libmono-posix2.0-cil                           3.2.8+dfsg-4ubuntu1.1             all          Mono.Posix library (for CLI 2.0)
+ii  libmono-posix4.0-cil                           3.2.8+dfsg-4ubuntu1.1             all          Mono.Posix library (for CLI 4.0)
+ii  libmono-security2.0-cil                        3.2.8+dfsg-4ubuntu1.1             all          Mono Security library (for CLI 2.0)
+ii  libmono-security4.0-cil                        3.2.8+dfsg-4ubuntu1.1             all          Mono Security library (for CLI 4.0)
+ii  libmono-system-configuration4.0-cil            3.2.8+dfsg-4ubuntu1.1             all          Mono System.Configuration library (for CLI 4.0)
+ii  libmono-system-core4.0-cil                     3.2.8+dfsg-4ubuntu1.1             all          Mono System.Core library (for CLI 4.0)
+ii  libmono-system-data-linq4.0-cil                3.2.8+dfsg-4ubuntu1.1             all          Mono System.Data.Linq Library (for CLI 4.0)
+ii  libmono-system-data4.0-cil                     3.2.8+dfsg-4ubuntu1.1             all          Mono System.Data library (for CLI 4.0)
+ii  libmono-system-drawing4.0-cil                  3.2.8+dfsg-4ubuntu1.1             all          Mono System.Drawing library (for CLI 4.0)
+ii  libmono-system-enterpriseservices4.0-cil       3.2.8+dfsg-4ubuntu1.1             all          Mono System.EnterpriseServices library (for CLI 4.0)
+ii  libmono-system-numerics4.0-cil                 3.2.8+dfsg-4ubuntu1.1             all          Mono System.Numerics library (for CLI 4.0)
+ii  libmono-system-runtime-serialization4.0-cil    3.2.8+dfsg-4ubuntu1.1             all          Mono System.Runtime.Serialization Library (for CLI 4.0)
+ii  libmono-system-security4.0-cil                 3.2.8+dfsg-4ubuntu1.1             all          Mono System.Security library (for CLI 4.0)
+ii  libmono-system-transactions4.0-cil             3.2.8+dfsg-4ubuntu1.1             all          Mono System.Transactions library (for CLI 4.0)
+ii  libmono-system-xml4.0-cil                      3.2.8+dfsg-4ubuntu1.1             all          Mono System.Xml library (for CLI 4.0)
+ii  libmono-system2.0-cil                          3.2.8+dfsg-4ubuntu1.1             all          Mono System libraries (for CLI 2.0)
+ii  libmono-system4.0-cil                          3.2.8+dfsg-4ubuntu1.1             all          Mono System libraries (for CLI 4.0)
+ii  libmono-xbuild-tasks2.0-cil                    3.2.8+dfsg-4ubuntu1.1             all          Mono Mono.XBuild.Tasks library (for CLI 2.0)
+ii  libmono-xbuild-tasks4.0-cil                    3.2.8+dfsg-4ubuntu1.1             all          Mono Mono.XBuild.Tasks library (for CLI 4.0)
+ii  mono-4.0-gac                                   3.2.8+dfsg-4ubuntu1.1             all          Mono GAC tool (for CLI 4.0)
+ii  mono-gac                                       3.2.8+dfsg-4ubuntu1.1             all          Mono GAC tool
+ii  mono-mcs                                       3.2.8+dfsg-4ubuntu1.1             all          Mono C# 2.0 / 3.0 / 4.0 / 5.0  compiler for CLI 2.0 / 4.0 / 4.5
+ii  mono-runtime                                   3.2.8+dfsg-4ubuntu1.1             amd64        Mono runtime - default version
+ii  mono-runtime-common                            3.2.8+dfsg-4ubuntu1.1             amd64        Mono runtime - common files
+ii  mono-runtime-sgen                              3.2.8+dfsg-4ubuntu1.1             amd64        Mono runtime - SGen
+ii  mono-xbuild                                    3.2.8+dfsg-4ubuntu1.1             all          MSBuild-compatible build system for Mono
+`
