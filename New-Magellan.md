@@ -244,8 +244,9 @@ RECV FROM SCALE: S1440029
 ...
 ```
 
-# Building on Ubuntu 14.04LTS
-`
+### Building on Ubuntu 14.04LTS
+These are the mono-related packages I have installed on a 14.04 host the compiles successfully. I naively thought that `apt-get install mono-xbuild` would grab everything I'd need in resolving dependencies. It did not come particularly close.
+```
 $ dpkg -l | grep mono
 ii  fonts-ubuntu-font-family-console               0.80-0ubuntu6                     all          Ubuntu Font Family Linux console fonts, sans-serif monospace
 
@@ -289,4 +290,4 @@ ii  mono-runtime                                   3.2.8+dfsg-4ubuntu1.1        
 ii  mono-runtime-common                            3.2.8+dfsg-4ubuntu1.1             amd64        Mono runtime - common files
 ii  mono-runtime-sgen                              3.2.8+dfsg-4ubuntu1.1             amd64        Mono runtime - SGen
 ii  mono-xbuild                                    3.2.8+dfsg-4ubuntu1.1             all          MSBuild-compatible build system for Mono
-`
+```
