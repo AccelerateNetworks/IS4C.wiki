@@ -7,7 +7,7 @@ There are a few options that may require attention before you begin creating ord
 
 The next stop is Batch Types. The batch type editor has a column named *SO Eligible*. If an item is on sale in a Special Order Eligible batch it will be added to the order at the sale price rather than calculating any form of discount. This setting is not relevant on non-sale, price change batches.
 
-Next, the Special Order Discounts page defines pricing rules for each member type. The choices are *mark up from cost* and *mark down from retail*. Either is specified with a percentage (and zero is allowed). If an item retails for $10, using 10% mark down from cost will price the item at $9. If an item costs $5 then using a 50% markup from cost will price the item at $7.50.
+Next, the Special Order Discounts page defines pricing rules for each member type. The choices are *mark up from cost* and *mark down from retail*. Either is specified with a percentage (and zero is allowed). If an item retails for $10, using 10% mark down from retail will price the item at $9. If an item costs $5 then using a 50% markup from cost will price the item at $7.50.
 
 Finally, there's a specific user permission related to special orders. All users with a valid username and password are allowed to create special orders. However, these users will not see any price related information. Only user accounts assigned the special order permission class will be able to see and edit an items price in the order.
 
