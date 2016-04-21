@@ -17,16 +17,24 @@ Devs tracking master directly are pretty much going to have to fend for themselv
 
 For stores doing local development but looking for more stability, merging version branches is the recommended route. For example, to upgrade to 1.3:
 ```
-git fetch upstream
+git branch test-1.3 master
+git checkout test-1.3
 git merge upstream/version-1.3
 ```
-Noting the current commit before merging is still a good idea. There's no way for upstream to guarantee this kind of merge won't conflict with local changes.
+This assumes local development is happening on `master` and `upstream` is the main CORE-POS repo. Creating a new branch before merging means you can revert to the pre-upgrade environment via `git checkout master`. When the testing branch has been sufficiently validated the final steps to upgrade `master` will be:
+```
+git checkout master
+git merge test-1.3
+```
+Note that it's virtually impossible to ensure this process will be free from merge conflicts. It's the developers responsibility to understand what they've changed. It's **really, really** important to follow [[Coding Standards]] for tabs (4 spaces) and newlines (UNIX-style) in your own development to avoid conflicts based on whitespace.
 
 For stores tracking versions without any local code changes, upgrading should be as simple as checking out the next version. For example, to upgrade to 1.3:
 ```
 git fetch upstream
 git checkout version-1.3 upstream/version-1.3
 ```
+To get minor bugfix updates during the life of the version branch, run `git pull upstream/version-1.3`.
+
 Downgrading should be a matter of checking out the previous branch. Continuing the example:
 ```
 git checkout version-1.2
