@@ -40,13 +40,10 @@ CORE expects cash drawers to be connected to receipt printers. Any drawer that i
   * Supported via Datacap middleware.
   * Supports EMV (currently Windows-only)
   * Will support multiple processors
-  * No real-world deployments
   * Requires an extra hardware dongle to use with non-Windows lanes.
 * Ingenico iSC250
   * Very alpha native support. Getting a native integration certified to handle EMV may be a giant headache.
   * Currently supported by Datacap middleware for non-EMV transactions
     * Will support EMV
     * Will support multiple processors
-    * No real-world deployments
-    * Signature capture support isn't quite done
     * Requires an extra hardware dongle to use with non-Windows lanes
