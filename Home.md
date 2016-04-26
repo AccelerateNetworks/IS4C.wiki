@@ -20,6 +20,7 @@ reporting and data management.
 ## Documentation
 * [[Installation]] 
 * [[Supported Hardware]]
+  * [[Integrated Card Processing]]
 * [[User Documentation]]
 * [[Admin Documentation]]
 * [[Developer Documentation]]
