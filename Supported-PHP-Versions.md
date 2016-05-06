@@ -19,3 +19,6 @@ One option is to upgrade your system. Among the major players:
 3rd party repos with newer versions are often an option for other, older mainstream distro releases.
 
 Alternately, you can build PHP from source. A `config56.nice` script is included in the `scripts` directory. This requires installing a compiler toolchain and the relevant -dev or -devel packages. If you're comfortable with the standard `./configure`, `make`, `make install` process it's not a particularly difficult from-scratch build.
+
+### Why not support earlier versions?
+PHP 5.5 is the oldest version that's actively supported by the PHP project itself. While there are some distros that backport security fixes, there are also now LTS oriented releases that include PHP 5.5 or higher. The larger PHP community is moving on - for example, the minimum for Drupal, Symfony, and Laravel is all now 5.5.9 - and that includes the ecosystem of library packages. 
