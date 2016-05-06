@@ -1,4 +1,4 @@
-CORE currently supports PHP 5.3.3 or higher. PHP version 5.5 or higher is recommended.
+CORE currently supports PHP version 5.5. Earlier versions may still work outside of specific tools or features but such versions are considered unsupported.
 
 ### What does "unsupported" mean?
 Unsupported means issues stemming from using an older version of PHP will not be fixed upstream. Advice on potential workarounds may be offered but in most cases upgrading to a modern version of PHP is a better path.
