@@ -13,6 +13,7 @@ CORE-POS is a web based system. It requires a web server,
 a database server, and PHP.
 * PHP must be version 5.3+. Version 5.5+ is recommended
   * PHP 7 should work but has not been thoroughly tested yet.
+  * [[Supported PHP Versions]]
 * Apache2+ is the primary webserver in production usage. CORE-POS does
   not rely on any Apache-specific features so other web servers will
   likely work if desired. Nginx is known to work on Linux.
