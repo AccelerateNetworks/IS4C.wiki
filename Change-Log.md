@@ -1,3 +1,4 @@
+* [Version 2.1](#210-20160506)
 * [Version 2.0](#200-20160331)
 * [Version 1.10](#1100-20160121)
 * [Version 1.9](#190-20151217)
@@ -26,6 +27,93 @@
 * [Version 0.9.4](#094-20131206)
 * [Version 0.9.3](#093-20131127)
 * [Version 0.9.2](#092-20131115)
+
+## 2.1.0-2016.05.06
+Additions:
+* New 2-up sign layout with giant price font
+* Overhauled scanner-scale driver (see #682)
+* Tags w/o prices layout for signing variably
+  priced items.
+* Whether batches can apply to single vs all
+  stores can be restricted based on batch type.
+* Non-admin users can access the site map if
+  they have the "sitemap" permission.
+* Lane mode that purposely does not check for
+  schema incompatibilities (see #655)
+* Receive All function to quickly mark an entire
+  purchase order received-as-ordered.
+* Inventory cache rebuilds can be triggered by a
+  user on a limited basis that only examines the
+  requested items rather than all items.
+* New task to locate pricing discrepancies between
+  stores
+* Lane uses the same BaseLogger interface as
+  Office. Log format and naming will be more consistent
+  going forward.
+* Card-type selection screen supported on iSC250
+* Departments column dept_wicable to store default
+  WIC eligibility
+
+Improvements:
+* ShelfAudit consistently uses storeID zero
+  in non-HQ mode
+* Cent symbol used on signs when price is
+  under $1
+* Open PLU finder can locate single available
+  service scale PLUs
+* Lane DA command allows 0%
+* Trends report supports multi-store.
+* Product updates log per-store changes
+* Movement by price report shows $0.01 items
+  by real price point
+* Saving members makes a single call to the REST API
+  which should avoid many (but not all) situations
+  where order of modules matters. (see #681)
+* Customer counts report supports multi-store.
+* Single product movement supports multi-store
+* Deleting vendor SKU mappings no longer requires
+  an entire page reload
+* Edit items from advanced search saves more
+  efficiently
+* Linea scanner supported on batch & shrink entry
+* Gift cards are configurable when using Paycards
+  plugin
+* Inventory tools account for current day's
+  shrink activity
+
+Fixes:
+* Total row aligned properly on department
+  movement report
+* Corrected links in batch editor
+* Corrected model name in batch tag creation
+* Voiding items following price override
+  (see #677)
+* Delete batches with weird characters in the name
+* SameDayReporting pulls records from multiple
+  stores correctly.
+* Run-time parse errors are logged
+* PriceCheck lane plugin works again
+* Datepicker on receipt lookup displays correctly
+* Fixed an error occuring when member search
+  returned exactly one result
+* Use correct XML path to get card balance from
+  auth responses
+* Avoid overly large strings when transfer()ing
+  data (see #704)
+* DB driver detection chooses a default that
+  actually exists
+* Saving vendor delivery schedule (see #712)
+* Fix special character errors in product list
+  (see #720)
+* Fix error in PLU SKU report IN clauses
+* ActiveX transactions are voidable (if the
+  card type supports it)
+
+Dev:
+* Added debug script to locate broken modules
+  (see #683)
+* Sample configure script to provide guidance
+  for building PHP from scratch.
 
 ## 2.0.0-2016.03.31
 The big feature here is official support for managing
