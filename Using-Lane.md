@@ -3,6 +3,7 @@
   * [[Cashier Handbook]]
   * [[Keyboard Commands]]
   * [[Touchscreen Lane]]
+  * [[Integrated Card Usage]]
 
 * Configuration
   * [[POS Receipt Configuration]]
