@@ -62,6 +62,7 @@ under your web server root.
 ```
 $ cd /path/to/webroot
 $ git clone https://github.com/CORE-POS/IS4C.git
+$ git checkout version-2.1
 ```
 
 If you are using your own fork, substitute your fork's URL in the clone step. To
