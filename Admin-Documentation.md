@@ -5,5 +5,6 @@ This section discusses configuration, maintenance, and other information about t
 * [[Configuration]] - where is configuration information stored and how is it edited
 * [[User Authentication]] - securing access to the software
 * [[Scheduled Tasks]] - routine tasks that should almost always be enabled
+* [[Charge Accounts]] - allowing customers or staff to run a tab
 * [[Updating CORE]] - how to update CORE itself
 * [[Monitoring]] - built-in tools to view system status and generate notifications
