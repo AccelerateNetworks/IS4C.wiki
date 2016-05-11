@@ -173,8 +173,7 @@ Windows setup tends to be more annoying. You need a PHP binaries and Apache bina
     * Run "net start Apache2.2" or "net start Apache2.4" to start the service
   * If errors occur, make sure you have the [VC9 Runtime](http://www.microsoft.com/en-us/download/details.aspx?id=29) installed.
 * PHP binaries are found at [windows.php.net](http://windows.php.net/download/). Again you need a matching VC version; you also need the thread-safe version. You also want a PHP version compiled against the same version of OpenSSL as Apache. This is usually 0.9.8 or 1.1.0.
-  * For PHP 5.3, every version I've tried up to the latest, 5.3.29 works fine.
-  * For PHP 5.4 <= 5.4.25 are alright. Version 5.4.26 and higher have trouble loading the php_curl extension. Copy the libssh2.dll included with PHP into Apache's bin directory. Copying libssh2.dll is also necessary for PHP 5.5 and 5.6.
+  * For PHP 5.4.26 and higher have trouble loading the php_curl extension. Copy the libssh2.dll included with PHP into Apache's bin directory. Copying libssh2.dll is also necessary for PHP 5.5 and 5.6.
   * Installing PHP
     * Download a PHP binary, unzip it, and place it at C:\ (you don't *have* to put it there, but complex paths can cause problems later on)
     * Find your Apache config file (e.g., "C:\Apache2\conf\httpd.conf" or "C:\Apache24\conf\httpd.conf")
