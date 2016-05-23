@@ -19,7 +19,7 @@ NewMagellan is a .NET 4.0 application.
         * Type "msbuild"
     * Non-Windows
         * Install mono and related development packages,
-          e.g. mono-devel. If "dmcs --version" returns
+          e.g. mono-devel. If "mcs --version" returns
           3.2.8+, you're probably fine.
         * Open a terminal and navigate to this folder
         * Type "xbuild"
