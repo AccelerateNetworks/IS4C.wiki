@@ -13,7 +13,25 @@ ID Tech Sign&Pay support credit, debit, and EBT. The customer can swipe their ca
 Verifone VX805 supports credit, debit, EBT, gift, and optionally EMV. The customer cannot swipe their card at any time. The cashier must initiate the exchange by specifying an amount and card type (if the cashier specifies the type as EMV, the customer does get a credit/debit choice). Digital signature capture is not supported although future Datacap-based devices may have this feature. Manual card entry works well.
 
 ### Set up: ID Tech
-This works on Windows or Linux. Build [[New-Magellan]] as normal. In ports.conf enter one of the following:
+*You can use the HW DRIVER tab of the install/config page to avoid fiddling with any of this manually*
+
+This works on Windows or Linux. Build [[New-Magellan]] as normal. In ini.json enter one of the following:
+```
+    "NewMagellanPorts":[
+        {
+            "_comment": "Windows Config",
+            "module":"SPH_SignAndPay_USB",
+            "port":"USB"
+        },
+        {
+            "_comment": "Linux Config",
+            "module":"SPH_SignAndPay_USB",
+            "port":"/dev/hidraw0"
+        }
+    ]
+```
+
+If you're not using ini.json, ports.conf is still supported. Enter one of the following:
 ```
 # Windows
 USB SPH_SignAndPay_USB
@@ -24,12 +42,60 @@ USB SPH_SignAndPay_USB
 Actual device file may differ in a given Linux installation. Using the SPH_SignAndPay_Native or SPH_SignAndPay_Auto modules is not recommended unless you want to dig into how the driver works.
 
 ### Set up: Verifone VX805
-This currently works on Linux. Make note of the Datacap section when building [[New-Magellan]]. The Verifone USB drivers and one or both Datacap controls should be installed before building (or re-building). Use one of these for ports.conf:
+*You can use the HW DRIVER tab of the install/config page to avoid fiddling with any of this manually*
+
+This currently works on Windows. Make note of the Datacap section when building [[New-Magellan]]. The Verifone USB drivers and one or both Datacap controls should be installed before building (or re-building). Use one of these for ini.json:
 ```
+    "NewMagellanPorts":[
+        {
+            "_comment": "Non-EMV Config",
+            "module":"SPH_Datacap_PDCX",
+            "port":"VX805_MERCURY_E2E:9"
+        },
+        {
+            "_comment": "EMV Config",
+            "module":"SPH_Datacap_EMVX",
+            "port":"VX805_MERCURY_E2E:9"
+        }
+    ]
+```
+
+If you're not using ini.json, ports.conf is still supported. Enter one of the following:
+```
+# Non-EMV
 VX805_MERCURY_E2E:9 SPH_Datacap_PDCX
+# EMV
 VX805_MERCURY_E2E:9 SPH_Datacap_EMVX
 ```
-EMV is not supported yet in production but should work in test mode.
+If your device is not on COM9 replace 9 with the appropriate port number.
+
+### Set up: Ingenico iSC250
+*You can use the HW DRIVER tab of the install/config page to avoid fiddling with any of this manually*
+
+This currently works on Windows. Make note of the Datacap section when building [[New-Magellan]]. The Jungo USB drivers and one or both Datacap controls should be installed before building (or re-building). The device's communication setting should be USB<>Serial. Use one of these for ini.json:
+```
+    "NewMagellanPorts":[
+        {
+            "_comment": "Non-EMV Config",
+            "module":"SPH_Datacap_PDCX",
+            "port":"INGENICOISC250_MERCURY_E2E:6"
+        },
+        {
+            "_comment": "EMV Config",
+            "module":"SPH_Datacap_EMVX",
+            "port":"INGENICOISC250_MERCURY_E2E:6"
+        }
+    ]
+```
+
+If you're not using ini.json, ports.conf is still supported. Enter one of the following:
+```
+# Non-EMV
+INGENICOISC250_MERCURY_E2E:6 SPH_Datacap_PDCX
+# EMV
+INGENICOISC250_MERCURY_E2E:6 SPH_Datacap_EMVX
+```
+If your device is not on COM6 replace 6 with the appropriate port number.
 
 ### Configuration
 Again, the Paycards plugin has a lot of settings. While you're enabling the Paycards plugin make sure the QuickMenus plugin is also enabled.
