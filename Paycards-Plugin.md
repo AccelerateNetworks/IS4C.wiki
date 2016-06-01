@@ -6,7 +6,7 @@ The Paycards plugin handles integrated card transactions. It has many settings. 
 * First Data is a spec credit only implementation that has never been used.
 
 ### MercuryE2E & Hardware Options
-MercuryE2E uses end-to-end hardware based encryption are requires a card reader terminal. The currently supported devices as the ID Tech Sign&Pay (IDFA-3153M) and Verifone VX805. Both are supported by the [[Hardware Driver]] but function slightly differently. Some settings apply regardless of hardware while others apply in only one setup or the other.
+MercuryE2E uses end-to-end hardware based encryption are requires a card reader terminal. The currently supported devices are the ID Tech Sign&Pay (IDFA-3153M) and Verifone VX805. Both are supported by the [[Hardware Driver]] but function slightly differently. Some settings apply regardless of hardware while others apply in only one setup or the other.
 
 ID Tech Sign&Pay support credit, debit, and EBT. The customer can swipe their card at any time during the transaction as well as choose what type of card they're using. Digital signature capture is also supported. The device does not and will not support EMV. It has manual card entry in theory but is pretty buggy.
 
@@ -69,7 +69,7 @@ VX805_MERCURY_E2E:9 SPH_Datacap_EMVX
 ```
 If your device is not on COM9 replace 9 with the appropriate port number.
 
-### Set up: Ingenico iSC250
+### Set up: Ingenico iSC250 (Beta)
 *You can use the HW DRIVER tab of the install/config page to avoid fiddling with any of this manually*
 
 This currently works on Windows. Make note of the Datacap section when building [[New-Magellan]]. The Jungo USB drivers and one or both Datacap controls should be installed before building (or re-building). The device's communication setting should be USB<>Serial. Use one of these for ini.json:
