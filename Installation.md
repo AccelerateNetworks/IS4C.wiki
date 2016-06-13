@@ -14,6 +14,7 @@ a database server, and PHP.
 * PHP must be version 5.5+.
   * PHP 7 should work but has not been thoroughly tested yet.
   * [[Supported PHP Versions]]
+* [Composer](https://getcomposer.org/) is needed to manage plugin packages.
 * Apache2+ is the primary webserver in production usage. CORE-POS does
   not rely on any Apache-specific features so other web servers will
   likely work if desired. Nginx is known to work on Linux.
@@ -120,27 +121,6 @@ To link lane(s) to Office, go to the Office install/config page. Enter the numbe
 
 ## Linking Components: Lane => Office
 To link a lane back to Office, go to the lane's install/config page. Enter Office's IP and MySQL credentials in the *Server* database section. Use Office's *transactional* database name for the lane's server database name setting. Note that the firewall on Office must allow connections to MySQL on port 3306 and the MySQL user account on the server must be configured to allow remote access. Use the GRANT command in MySQL to create user accounts or add remote access to an existing account.
-
-## Composer
-[Composer](https://getcomposer.org/) is a package manager for PHP. Composer can install additional libraries to enhance different pieces of CORE's functionality. At present none of these libraries are required and may be ignored entirely unless you need a specific enhancement.
-
-The following packages add bits of functionality:
-* **phpmailer/phpmailer** is required to send HTML-formatted emails. The principal uses are prettier emailed receipts from the lane and prettier scheduled emails in Office.
-* **phpoffice/phpexcel** provides report download links in Office 2007+ format (XLSX) instead of the older style (XLS).
-* **mailchimp/mailchimp** is required for Office' MailChimpSync plugin which synchronizes member email addresses with MailChimp.
-* **sabre/vobject** is required to provide iCal-compatible feeds for Office' Calendar plugin.
-* **endroid/qrcode** is required to accept payments at the lane via BitCoin (no one has actually done this so consider it alpha functionality).
-* **php-xpdf/php-xpdf** is required to import invoice information from PDF files. This requires a lot of vendor-specific customization and is still pretty hit-or-miss.
-* **itbz/fpdf** lets lane receipts be "printed" to PDF files.
-
-The following packages are probably only relevant to developers:
-* **components/jquery** provides an up-to-date version of jQuery
-* **components/bootstrap** provides an up-to-date version of Bootstrap
-* **components/bootstrap-default** provides an up-to-date version of Bootstrap's default theme.
-* **psr/log** gives Office logging classes a proper PSR-3 class hierarchy
-* **phpunit/phpunit** is used to run unit tests. If your distro package manager can install this, the duplicate copy here is irrelevant unless the distro version is really, REALLY old.
-* **squizlabs/php_codesniffer** provides really verbose output about Office plugins' include-safety.
-* **adodb/adodb-php** does next to nothing until composer actually becomes required and the copy in the normal code base gets removed.
 
 ## Performance Tuning
 CORE should work just fine without any special tuning but this section includes a handful of ideas. Optimizing the performance of PHP, Apache, and MySQL are all well-worn topics and most advice online is good. The only major difference in the case of POS is that network time is not a major consideration so something like gzip compression that uses extra CPU to reduce the request body size may not be a good tradeoff.
