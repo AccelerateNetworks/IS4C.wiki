@@ -85,7 +85,7 @@ $ composer require vendor-name/package-name
 ```
 
 ## Installing Office
-First [Download CORE](#Download-CORE) and [Install Dependencies](#Installing-Dependencies) as described above. 
+First [Download CORE](#downloading-core) and [Install Dependencies](#installing-dependencies) as described above. 
 * Locate the directory named **fannie** in the downloaded folder. 
   Inside **fannie** is a file named **config.php.dist**.
   Make a copy of this named **config.php**.
