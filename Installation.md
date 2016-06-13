@@ -72,7 +72,7 @@ maintain a reference in your fork to the upstream project, type:
 $ git remote add uptream https://github.com/CORE-POS/IS4C.git
 ```
 
-## Installing Depedencies
+## Installing Dependencies
 If necessary first install [Composer](https://getcomposer.org/) on your system, then
 ```
 $ cd /path/to/webroot/IS4C
