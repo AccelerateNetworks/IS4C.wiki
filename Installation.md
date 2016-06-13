@@ -106,7 +106,7 @@ First [Download CORE](#downloading-core) and [Install Dependencies](#installing-
   specific tables or views will be noted on screen.
 
 ## Installing Lane
-First [Download CORE](#Download-CORE) as described above. 
+First [Download CORE](#downloading-core) and [Install Dependencies](#installing-dependencies) as described above. 
 * Locate the directory named **pos/is4c-nf** in the downloaded folder. 
   Inside **pos/is4c-nf** is a file named **ini.php.dist**.
   Make a copy of this named **ini.php**.
