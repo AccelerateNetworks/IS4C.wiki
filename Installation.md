@@ -72,6 +72,18 @@ maintain a reference in your fork to the upstream project, type:
 $ git remote add uptream https://github.com/CORE-POS/IS4C.git
 ```
 
+## Installing Depedencies
+If necessary first install [Composer](https://getcomposer.org/) on your system, then
+```
+$ cd /path/to/webroot/IS4C
+$ cp composer.json.dist composer.json
+$ composer install
+```
+This will create a `vendor` directory containing all the default dependencies. To install additional plugin packages use the `require` command, e.g.
+```
+$ composer require vendor-name/package-name
+```
+
 ## Installing Office
 First [Download CORE](#Download-CORE) as described above. 
 * Locate the directory named **fannie** in the downloaded folder. 
