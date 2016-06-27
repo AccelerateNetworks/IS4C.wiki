@@ -1,9 +1,18 @@
-The result of a successful swipe, split by the `<FS>` (`\0x1c`)
-```
-0, T01, 1.35, 000000, OK, 0APPROVED00000088888888, 01, 40300000120482022, 48011061901HERZFELD/FINNIAN 0, 13120160625005408, , , , CARDBIN=414709
-```
+There are several transaction commands, they are all pretty similar. Here is the structure of `T00` (Do Credit). Fields are, as usual, [[separated by a `<FS>` character|Pax API: Control Characters]].
 
-Broken down:
+* `T00` (the command)
+* `1.36` (The API version we're using)
+* [[Transaction Type|Pax API: Transaction Types]], usually `01`.
+* [[Amount|Pax API: Amount Information]], can just be the the amount with no decimal. Eg. to charge $1, you would specify `100`.
+* [[Account Information|Pax API: Account Information]]. Can be left blank.
+* [[Trace Information|Pax API: Trace Information]].
+* [[AVS Information|Pax API: AVS Information]].
+* [[Cashier Information|Pax API: Cashier Information]].
+* [[Commercial Information|Pax API: Commercial Information]].
+* [[MOTO/E-Commerce|Pax API: MOTO/E-Commerce Information]]
+* [[Additional Infromation|Pax API: Additional Information]]
+
+The response, `T01`, comes back similarly:
 * Status: `0`
 * Command: `T01`
 * Version: `1.35`
