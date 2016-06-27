@@ -1,6 +1,6 @@
 A structure for sending amount information. [[Field separator|Pax API: Control Characters]] is `<US>`. The following fields should be sent:
 
-* **Transaction Amount** (Format `$$$$$$CC`, unless the transaction type is LOYALTY, in which case this is number of points).
+* **Transaction Amount** (required) Format `$$$$$$CC`, unless the transaction type is LOYALTY, in which case this is number of points.
 * **Tip Amount** Can be left empty
 * **Cash Back Amount** If left empty "and the switch on terminal turn on", the terminal will prompt the user to enter it.
 * **Merchant Fee** The merchant surcharge fee for debit or EBT transactions. Should be left empty for other transaction types or if a merchant fee is not used.
