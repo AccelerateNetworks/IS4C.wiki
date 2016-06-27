@@ -3,3 +3,4 @@ This is based off `PAX_Interface_Between_PC_and_Terminal V1.35 20160119.pdf`. An
 Menu:
  * [[Pax API: Commands]]
  * [[Pax API: Control Characters]]
+ * [[Pax API: Transaction Types]]
