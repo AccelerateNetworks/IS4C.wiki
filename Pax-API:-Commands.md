@@ -11,7 +11,7 @@
  * **Cancel** (`A14`, `A15`): Terminate previous command.
  * **Reset** (`A16`, `A17`): This command is used to set the terminal to the idle state and reset terminal’s internal logic and ready for the next transaction.
  * **Update Resource File** (`A18`, `A19`): This command is used to update the resource file like idle image, EMV parameters.
- * **Do Signature** (`A20`, `A21`): This command is used to do signature. (Depends on hardware configuration).
+ * **[[Do Signature|Pax API: Do Signature]]** (`A20`, `A21`): This command is used to do signature. (Depends on hardware configuration).
  * **Delete Image** (`A22`, `A23`): This command is used to delete the image. (Depends on hardware configuration).
  * **Show message center-aligned** (`A24`, `A25`): Show message center-aligned.
  * **Reboot** (`A26`, `A27`): To reboot.
