@@ -1,39 +1,3 @@
-# Pax API
-This is based off `PAX_Interface_Between_PC_and_Terminal V1.35 20160119.pdf`. Any references to page numbers refer to that document unless otherwise specified. This document is under NDA and we can't share it. Because, as everyone knows, the best way to encourage people to use your product is to make the docs difficult to get.
-
-## Control Characters
-This is the table of control characters used, from page 29:
-
-| Name | Hex    | Dec  | Description |
-|------|--------|------|-------------|
-| STX  | `0x02` | `02` | The start of the transaction message request or response |
-| ETX  | `0x03` | `03` | The end of the transaction message request or response |
-| ACK  | `0x06` | `06` | - |
-| NAK  | `0x15` | -    | - |
-| ENQ  | `0x05` | -    | - |
-| FS   | `0x1C` | `28` | - |
-| US   | `0x1F` | `31` | The Unit separator that used to separate certain sub-fields in Extend Data |
-| GS   | `0x1D` | -    | The Group separator that used to separate a group filed |
-| RS   | `0x1E` | -    | Record Separator |
-| EOT  | `0x04` | `04` | - |
-| COMMA | `0x2C` | - | - |
-| COLON | `0x3A` | - | - |
-| &#124;| `0x7C` | - | Group separator for PassThru Data. |
-
-## Transaction Types
-| Value | Transaction Type |
-|---|---|
-| `00` | Menu |
-| `01` | Sale/Redeem |
-| `02` | Return |
-| `03` | Auth |
-| `04` | Postauth |
-| `05` | Forced |
-| `06` | Adjust |
-| `07` | Withdrawal |
-
-## Example
-
 The result of a successful swipe, split by the `<FS>` (`\0x1c`)
 ```
 0, T01, 1.35, 000000, OK, 0APPROVED00000088888888, 01, 40300000120482022, 48011061901HERZFELD/FINNIAN 0, 13120160625005408, , , , CARDBIN=414709
