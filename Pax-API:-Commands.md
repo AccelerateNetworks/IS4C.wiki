@@ -30,7 +30,7 @@
  * **Complete Contactless EMV** (`A52`, `A53`): Complete the contactless EMV transaction.
  * **Set SAF Parameters** (`A54`, `A55`): Set parameters for Store & Forward(SAF).
  * **Show TextBox** (`A56`, `A57`): Show TextBox on terminal.
-* **Transaction Commands**
+* **[[Transaction Commands|Pax API: Transaction Commands]]**
  * **Do Credit** (`T00`, `T01`): Do credit payment transaction.
  * **Do Debit** (`T02`, `T03`): Do debit payment transaction.
  * **Do EBT** (`T04`, `T05`): Do EBT payment transaction
